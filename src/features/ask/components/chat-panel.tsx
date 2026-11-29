@@ -48,7 +48,7 @@ async function askQuestion(
   raw: string,
   getContext: () => StudyContext,
   ctrl: AbortController,
-  onThinkingChange?: (thinking: boolean) => void,
+  onThinkingChange?: (thinking: boolean, ok?: boolean) => void,
 ) {
   const text = raw.trim().slice(0, MESSAGE_MAX_CHARS);
   const store = useAskStore.getState();
@@ -66,7 +66,7 @@ async function askQuestion(
   if (!result.ok) store.fail(id, result.error);
   else if (ctrl.signal.aborted && !answer?.text) store.fail(id, 'interrupted');
   useAskStore.setState({ streaming: false });
-  onThinkingChange?.(false);
+  onThinkingChange?.(false, result.ok);
 }
 
 function Thinking() {
@@ -101,9 +101,9 @@ function Bubble({ msg, thinking }: { msg: ChatMessage; thinking: boolean }) {
       <div className="pixel-border-sm max-w-[92%] bg-paper px-3 py-2 break-words">
         <span className="sr-only">{name}: </span>
         {msg.text ? <RichText text={msg.text} /> : thinking ? <Thinking /> : null}
-        {msg.error && (
+        {(msg.error || (!msg.text && !thinking)) && (
           <p className={`text-text-soft ${msg.text ? 'mt-2 border-t-2 border-dashed border-line/30 pt-2' : ''}`}>
-            {ERROR_COPY[msg.error]}
+            {ERROR_COPY[msg.error ?? 'interrupted']}
           </p>
         )}
       </div>
@@ -116,7 +116,8 @@ export interface ChatPanelProps {
   getContext: () => StudyContext;
   /** a small animated mascot, rendered by the app shell (features don't import each other's components) */
   avatar?: ReactNode;
-  onThinkingChange?: (thinking: boolean) => void;
+  /** `ok` is false when the answer failed (rate limit, offline…) */
+  onThinkingChange?: (thinking: boolean, ok?: boolean) => void;
 }
 
 /** Ask Mochi: a small chat where answers stream in, in the mascot's own voice. */

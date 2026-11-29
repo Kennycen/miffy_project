@@ -124,6 +124,25 @@ describe('ChatPanel', () => {
     expect(sent.map((m) => m.text)).not.toContain('a5');
   });
 
+  it('an answer left empty by a reload says it was cut off', () => {
+    act(() => {
+      useAskStore.getState().add({ role: 'user', text: 'hi' }, 1);
+      useAskStore.getState().add({ role: 'mochi', text: '' }, 2);
+    });
+    renderPanel();
+    expect(screen.getByText(/got cut off/i)).toBeTruthy();
+  });
+
+  it('tells the shell whether the answer worked', async () => {
+    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: 'upstream' }, { status: 502 })));
+    const onThinkingChange = vi.fn();
+    render(<ChatPanel getContext={() => context} onThinkingChange={onThinkingChange} />);
+    await userEvent.type(screen.getByRole('textbox', { name: /ask mochi/i }), 'hi{Enter}');
+    await screen.findByText(/thinking cap slipped/i);
+    expect(onThinkingChange).toHaveBeenNthCalledWith(1, true);
+    expect(onThinkingChange).toHaveBeenNthCalledWith(2, false, false);
+  });
+
   it('a quick chip sends right away', async () => {
     const fetchMock = vi.fn(async () => new Response(textStream('You’re doing great ♡')));
     vi.stubGlobal('fetch', fetchMock);

@@ -24,12 +24,15 @@ export function AskMochi() {
     return () => window.clearTimeout(id);
   }, [avatar]);
 
-  const onThinkingChange = (thinking: boolean) => {
+  const onThinkingChange = (thinking: boolean, ok = true) => {
     const now = Date.now();
     const mascot = useMascotStore.getState();
     if (thinking) {
       setAvatar('focus');
       mascot.say('Let me think…', now, THINK_MS);
+    } else if (!ok) {
+      setAvatar('idle');
+      mascot.say('Hmm, let’s try that again in a bit ♡', now, 4000);
     } else {
       setAvatar('happy');
       useMascotStore.setState({ happyUntil: now + HAPPY_MS });
