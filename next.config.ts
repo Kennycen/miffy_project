@@ -1,7 +1,8 @@
 import type { NextConfig } from "next";
 
 const nextConfig: NextConfig = {
-  /* config options here */
+  // CLAUDE.md is our single agent guide; don't let `next dev` re-create AGENTS.md
+  agentRules: false,
   experimental: {
     agentFeedback: true,
   },

@@ -1,8 +1,8 @@
 import type { Metadata, Viewport } from 'next';
 import { Pixelify_Sans, Press_Start_2P } from 'next/font/google';
-import { AppProviders } from '@/components/app/AppProviders';
-import { THEMES } from '@/lib/storage/schema';
-import { SETTINGS_KEY } from '@/store/useSettingsStore';
+import { AppProviders } from '@/app/_components/app-providers';
+import { THEMES } from '@/features/settings/schema';
+import { SETTINGS_KEY } from '@/features/settings/store';
 import './globals.css';
 
 const pixelify = Pixelify_Sans({ variable: '--font-pixelify', subsets: ['latin'] });
@@ -11,7 +11,6 @@ const pressStart = Press_Start_2P({ variable: '--font-press-start', subsets: ['l
 export const metadata: Metadata = {
   title: 'Mochi Study ♡',
   description: 'A cozy pixel study timer with Mochi the bunny: pomodoro, tasks, and gentle encouragement.',
-  icons: { icon: '/icon.svg' },
 };
 
 export const viewport: Viewport = {

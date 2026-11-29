@@ -1,0 +1,101 @@
+/* Theme tokens. Every UI color comes from here; switch with <html data-theme="…">.
+   To add a theme: add a block below, add its id to THEMES in features/settings/schema.ts,
+   and a swatch in features/settings/components/theme-picker.tsx. Mochi's palette never changes. */
+:root,
+[data-theme='strawberry'] {
+  --bg: #ffeef2;
+  --bg-2: #ffdfe7;
+  --paper: #fffdf7;
+  --paper-2: #fff6e5;
+  --text: #4a3f55;
+  --text-soft: #6e6079;
+  --line: #4a3f55;
+  --shadow: #eba9b9;
+  --accent: #f7b6c2;
+  --accent-strong: #e86a8a;
+  --accent-text: #4a3f55;
+  --focus: #f7b6c2;
+  --break: #a8d5ba;
+  --long: #a9d4f5;
+  --sky-1: #ffe1ea;
+  --sky-2: #ffebf0;
+  --sky-3: #fff6e5;
+  --ground: #f2d9be;
+  --ground-2: #e9c9a6;
+  color-scheme: light;
+}
+[data-theme='matcha'] {
+  --bg: #ecf6e8;
+  --bg-2: #dbeed9;
+  --paper: #fffdf7;
+  --paper-2: #f4f9ee;
+  --shadow: #a3cfae;
+  --accent: #a8d5ba;
+  --accent-strong: #4f9a6f;
+  --sky-1: #dcf0e1;
+  --sky-2: #e8f6eb;
+  --sky-3: #f6fbf1;
+  --ground: #d9e8c4;
+  --ground-2: #c4daa9;
+}
+[data-theme='blueberry'] {
+  --bg: #eaf3fc;
+  --bg-2: #d6e8f8;
+  --paper: #fffdf7;
+  --paper-2: #f1f7fd;
+  --shadow: #a2c6e8;
+  --accent: #a9d4f5;
+  --accent-strong: #4f8fcc;
+  --sky-1: #d4e9fa;
+  --sky-2: #e3f0fb;
+  --sky-3: #f3f8fd;
+  --ground: #dfe6c8;
+  --ground-2: #cad6ad;
+}
+[data-theme='lavender'] {
+  --bg: #f3eefc;
+  --bg-2: #e6dcf7;
+  --paper: #fffdf7;
+  --paper-2: #f8f4fd;
+  --shadow: #bfaae6;
+  --accent: #cdb8f0;
+  --accent-strong: #8c6bcf;
+  --sky-1: #e5dbf7;
+  --sky-2: #eee7fa;
+  --sky-3: #f8f4fd;
+  --ground: #ecd9e8;
+  --ground-2: #dcc3d7;
+}
+[data-theme='lemon'] {
+  --bg: #fff7dc;
+  --bg-2: #ffedb8;
+  --paper: #fffdf7;
+  --paper-2: #fff8e3;
+  --shadow: #efcd7f;
+  --accent: #ffe9a3;
+  --accent-strong: #e0982e;
+  --sky-1: #ffe8c2;
+  --sky-2: #fff0d4;
+  --sky-3: #fff8e8;
+  --ground: #f6dcb0;
+  --ground-2: #ecc78c;
+}
+[data-theme='night'] {
+  --bg: #2b2a4c;
+  --bg-2: #322f57;
+  --paper: #3a3862;
+  --paper-2: #302e55;
+  --text: #fff6e5;
+  --text-soft: #d3cbe8;
+  --line: #17162e;
+  --shadow: #1d1c38;
+  --accent: #ffd98a;
+  --accent-strong: #ffc15e;
+  --accent-text: #2b2a4c;
+  --sky-1: #1f1e3d;
+  --sky-2: #29284d;
+  --sky-3: #35335e;
+  --ground: #4d4a7d;
+  --ground-2: #403e6c;
+  color-scheme: dark;
+}

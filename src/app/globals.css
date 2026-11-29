@@ -1,6 +1,7 @@
 @import 'tailwindcss';
-@import '../styles/pixel.css';
+@import './themes.css';
 
+/* ───────────── Design tokens → Tailwind utilities (bg-paper, text-text-soft, font-pixel, …) */
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-2: var(--bg-2);
@@ -19,7 +20,12 @@
   --color-ground: var(--ground);
   --color-ground-2: var(--ground-2);
 
-  /* fixed brand palette */
+  --font-pixel: var(--font-pixelify), ui-monospace, monospace;
+  --font-press: var(--font-press-start), ui-monospace, monospace;
+}
+
+@theme {
+  /* fixed brand palette (same in every theme) */
   --color-cream: #fff6e5;
   --color-ink: #4a3f55;
   --color-blush: #f7b6c2;
@@ -30,14 +36,225 @@
   --color-lavender: #cdb8f0;
   --color-berry: #e86a8a;
 
-  --font-pixel: var(--font-pixelify), ui-monospace, monospace;
-  --font-press: var(--font-press-start), ui-monospace, monospace;
-
   /* no rounded corners anywhere */
-  --radius-sm: 0;
-  --radius: 0;
-  --radius-md: 0;
-  --radius-lg: 0;
-  --radius-xl: 0;
-  --radius-full: 0;
+  --radius-*: initial;
+
+  /* stepped animations only (animate-float, animate-twinkle, …) */
+  --animate-float: float 2.4s steps(2) infinite;
+  --animate-twinkle: twinkle 1.2s steps(3) infinite;
+  --animate-drift: drift 60s steps(120) infinite;
+  --animate-pop: pop 0.3s steps(3) both;
+
+  @keyframes float {
+    0%,
+    100% {
+      transform: translateY(0);
+    }
+    50% {
+      transform: translateY(-4px);
+    }
+  }
+  @keyframes twinkle {
+    0%,
+    100% {
+      opacity: 0;
+      transform: scale(0.5);
+    }
+    50% {
+      opacity: 1;
+      transform: scale(1);
+    }
+  }
+  @keyframes drift {
+    from {
+      transform: translateX(-10%);
+    }
+    to {
+      transform: translateX(110%);
+    }
+  }
+  @keyframes pop {
+    from {
+      transform: scale(0.6);
+      opacity: 0;
+    }
+    to {
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+}
+
+/* ───────────── Pixel utilities
+   Borders are layered box-shadows so corners step instead of rounding.
+   `-sm` variants use a 2px line instead of 4px. */
+@utility pixel-box {
+  --px: 4px;
+  margin: var(--px);
+  box-shadow:
+    0 calc(var(--px) * -1) 0 0 var(--line),
+    0 var(--px) 0 0 var(--line),
+    calc(var(--px) * -1) 0 0 0 var(--line),
+    var(--px) 0 0 0 var(--line),
+    var(--px) calc(var(--px) * 2) 0 0 var(--shadow),
+    calc(var(--px) * 2) var(--px) 0 0 var(--shadow);
+}
+@utility pixel-box-sm {
+  --px: 2px;
+  margin: var(--px);
+  box-shadow:
+    0 -2px 0 0 var(--line),
+    0 2px 0 0 var(--line),
+    -2px 0 0 0 var(--line),
+    2px 0 0 0 var(--line),
+    2px 4px 0 0 var(--shadow),
+    4px 2px 0 0 var(--shadow);
+}
+/* outline only, no drop shadow */
+@utility pixel-border {
+  --px: 4px;
+  margin: var(--px);
+  box-shadow:
+    0 -4px 0 0 var(--line),
+    0 4px 0 0 var(--line),
+    -4px 0 0 0 var(--line),
+    4px 0 0 0 var(--line);
+}
+@utility pixel-border-sm {
+  --px: 2px;
+  margin: var(--px);
+  box-shadow:
+    0 -2px 0 0 var(--line),
+    0 2px 0 0 var(--line),
+    -2px 0 0 0 var(--line),
+    2px 0 0 0 var(--line);
+}
+/* inset field (inputs, wells) */
+@utility pixel-inset {
+  margin: 2px;
+  box-shadow:
+    0 -2px 0 0 var(--line),
+    0 2px 0 0 var(--line),
+    -2px 0 0 0 var(--line),
+    2px 0 0 0 var(--line),
+    inset 2px 2px 0 0 color-mix(in srgb, var(--line) 18%, transparent);
+}
+/* button press: drop 2px and lose the drop shadow. Pair with pixel-box / pixel-box-sm. */
+@utility pixel-press {
+  cursor: pointer;
+  &:hover:not(:disabled) {
+    filter: brightness(1.04);
+  }
+  &:active:not(:disabled),
+  &[aria-pressed='true'] {
+    transform: translateY(2px);
+    box-shadow:
+      0 calc(var(--px) * -1) 0 0 var(--line),
+      0 var(--px) 0 0 var(--line),
+      calc(var(--px) * -1) 0 0 0 var(--line),
+      var(--px) 0 0 0 var(--line);
+  }
+  &:disabled {
+    opacity: 0.55;
+    cursor: not-allowed;
+  }
+}
+@utility pixel-stripes {
+  background-image: repeating-linear-gradient(
+    90deg,
+    var(--accent-strong) 0 8px,
+    color-mix(in srgb, var(--accent-strong) 80%, white) 8px 16px
+  );
+}
+@utility pixelated {
+  image-rendering: pixelated;
+  image-rendering: crisp-edges;
+}
+@utility pixel-range {
+  appearance: none;
+  background: transparent;
+  height: 24px;
+  &::-webkit-slider-runnable-track {
+    height: 8px;
+    background: var(--paper-2);
+    box-shadow:
+      0 -2px 0 0 var(--line),
+      0 2px 0 0 var(--line),
+      -2px 0 0 0 var(--line),
+      2px 0 0 0 var(--line);
+  }
+  &::-moz-range-track {
+    height: 8px;
+    background: var(--paper-2);
+    box-shadow:
+      0 -2px 0 0 var(--line),
+      0 2px 0 0 var(--line),
+      -2px 0 0 0 var(--line),
+      2px 0 0 0 var(--line);
+  }
+  &::-webkit-slider-thumb {
+    appearance: none;
+    width: 16px;
+    height: 20px;
+    margin-top: -6px;
+    border: 0;
+    background: var(--accent);
+    box-shadow:
+      0 -2px 0 0 var(--line),
+      0 2px 0 0 var(--line),
+      -2px 0 0 0 var(--line),
+      2px 0 0 0 var(--line);
+  }
+  &::-moz-range-thumb {
+    width: 16px;
+    height: 20px;
+    border: 0;
+    border-radius: 0;
+    background: var(--accent);
+    box-shadow:
+      0 -2px 0 0 var(--line),
+      0 2px 0 0 var(--line),
+      -2px 0 0 0 var(--line),
+      2px 0 0 0 var(--line);
+  }
+}
+
+/* ───────────── Base */
+@layer base {
+  html {
+    background: var(--bg);
+  }
+  body {
+    color: var(--text);
+    background-color: var(--bg);
+    /* soft gingham picnic-blanket pattern */
+    background-image:
+      linear-gradient(90deg, color-mix(in srgb, var(--bg-2) 70%, transparent) 50%, transparent 50%),
+      linear-gradient(color-mix(in srgb, var(--bg-2) 70%, transparent) 50%, transparent 50%);
+    background-size: 48px 48px;
+    font-size: 18px;
+    line-height: 1.4;
+  }
+  canvas {
+    image-rendering: pixelated;
+  }
+  ::selection {
+    background: var(--accent);
+    color: var(--accent-text);
+  }
+  /* pixel-style focus ring */
+  :focus-visible {
+    outline: 3px dashed var(--accent-strong);
+    outline-offset: 5px;
+  }
+  dialog::backdrop {
+    background: color-mix(in srgb, var(--line) 45%, transparent);
+  }
+  @media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+      animation: none !important;
+    }
+  }
 }

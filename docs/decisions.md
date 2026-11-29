@@ -1,0 +1,23 @@
+# Decisions
+
+Append new entries at the bottom. Format: date, decision, why.
+
+1. **2026-11-29: pnpm over npm.** The plan asked for it. Faster installs, shared store, strict
+   dependency resolution. `pnpm-workspace.yaml` lists packages allowed to run install scripts.
+2. **2026-11-29: Mochi is an original character.** The owner asked for a pet identical to a
+   reference image of an existing copyrighted character; we keep an original design (lop ears,
+   sage scarf, cream fur, blush) instead. Never draw look-alikes of existing characters.
+3. **2026-11-29: Timestamp-based timer.** `endsAt - now` stays correct when `setInterval` is
+   throttled in background tabs and across reloads.
+4. **2026-11-29: Synthesized chime in Phase 1.** Web Audio bell avoids audio licensing until
+   Phase 2 brings Howler and CC0 files.
+5. **2026-11-29: Feature-folder structure.** Next.js is unopinionated; grouping by feature keeps
+   related UI, store, schema, and tests together. Routes stay thin in `app/`.
+6. **2026-11-29: CSS lives in `src/app/`.** Global CSS is only imported by the root layout, so it
+   sits beside it. Pixel styles are Tailwind v4 `@utility` classes (prefixed `pixel-` to avoid
+   clashing with Tailwind's `px-*` padding utilities).
+7. **2026-11-29: kebab-case filenames**, matching Next.js docs examples; components stay PascalCase.
+8. **2026-11-29: CLAUDE.md is the single agent guide.** AGENTS.md was renamed;
+   `agentRules: false` stops `next dev` re-creating it.
+9. **2026-11-29: Extra libs approved implicitly:** `@dnd-kit/utilities` (part of dnd-kit) and
+   `@testing-library/user-event` (RTL companion). Owner informed.

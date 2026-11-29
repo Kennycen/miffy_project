@@ -1,0 +1,57 @@
+# Architecture
+
+## Layers
+```
+app/ (routes, shell)  →  features/* (UI + state per feature)  →  components/ui + lib (shared)
+```
+- `app/` holds routes and the shell only. `app/_components/study-app.tsx` composes features.
+- `features/<name>/` owns components, zustand store, zod schema, and tests for one domain.
+- `components/ui/` is the pixel UI kit; it knows nothing about features.
+- `lib/` is framework-agnostic: storage helpers, sprite parser/renderer, audio, hooks.
+
+## Rendering & hydration
+Pages are statically prerendered (`cacheComponents`). Everything stateful is client-side:
+1. `layout.tsx` inline `<head>` script reads `mochi-settings` from localStorage and sets
+   `<html data-theme>` before first paint (no theme flash).
+2. `AppProviders` calls `hydrateStores()` after mount: settings, tasks, stats, then timer, then
+   one `tick()` so a session that ended while the tab was closed completes and is logged.
+3. `StudyApp` shows a loading line until `useAppReady().ready`, so server and client markup match.
+
+## Timer
+- `features/timer/engine.ts`: pure functions (`start`, `pause`, `resume`, `reset`, `skip`,
+  `setMode`, `tick`, `getRemaining`, `nextMode`). Remaining = `endsAt - now`.
+  They return `{ state, event }`; events are `completed | skipped | abandoned`.
+- `features/timer/store.ts`: wraps the engine with `Date.now()`, logs events to the stats store,
+  increments the active task's `doneSessions` on completed focus, and exposes `signal` (latest
+  event + sequence number) for UI side effects.
+- `features/timer/use-timer.ts`: mounted once in StudyApp. Ticks every 250ms while running and
+  on `visibilitychange`, updates the document title, returns derived clock/progress.
+- StudyApp reacts to `signal`: chime, notification, celebrate animation, live-region text.
+
+## Stores (localStorage keys)
+| Store | Key | Persisted |
+|---|---|---|
+| `features/settings/store.ts` | `mochi-settings` | theme, durations, longBreakEvery, autoStartNext, sound, notifications, dailyGoalMinutes |
+| `features/timer/store.ts` | `mochi-timer` | TimerState |
+| `features/tasks/store.ts` | `mochi-tasks` | tasks |
+| `features/stats/store.ts` | `mochi-stats` | sessions, lastWaveDay |
+
+`lib/storage/persist.ts` → `persistOptions()` gives every store: `skipHydration`, versioned
+`migrate`, and a `merge` that zod-validates and backs up corrupt blobs to `<key>:backup:<ts>`.
+
+## Mascot
+`features/mascot/state.ts` → `deriveMascotState()` maps timer status + temporary windows
+(celebrate 4.5s after a focus completes, wave on first visit of the day) to an animation.
+`use-frame-ticker.ts` runs requestAnimationFrame capped at the state's fps (≤ 6), frozen on
+frame 0 for reduced motion. `sprite-canvas.tsx` draws parsed frames at an integer scale × rounded
+devicePixelRatio.
+
+## Styling
+- `app/themes.css`: CSS variables per `[data-theme]`.
+- `app/globals.css`: maps variables to Tailwind colors (`bg-paper`, `text-text-soft`), disables
+  radius tokens, defines stepped `animate-*` and pixel `@utility` classes:
+  `pixel-box(-sm)`, `pixel-border(-sm)`, `pixel-inset`, `pixel-press`, `pixel-stripes`, `pixel-range`, `pixelated`.
+
+## Testing
+Unit/component tests sit next to the code (`*.test.ts(x)`, Vitest + jsdom, setup in
+`vitest.setup.ts`). E2E in `e2e/` runs against a production build on port 3100.
