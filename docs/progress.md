@@ -23,7 +23,7 @@ Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
   Space/S/R shortcuts, completed/skipped/abandoned session logging.
 - Tasks: add/edit/delete/complete, drag reorder (dnd-kit), course tag + color, current task,
   est vs done hearts, done list.
-- Mochi: 5 states, kind speech bubbles, celebrate sparkles, flower pot grows with today's sessions.
+- Mochi (redesigned: white, round head, upright ears, sage scarf): 5 states, kind speech bubbles, celebrate sparkles, flower pot grows with today's sessions.
 - Settings drawer: theme, durations, long-break interval, auto-start, sound, notifications, daily goal.
 - Pulled forward from Phase 3: daily goal progress bar (minutes today / goal).
 - Tests: 34 unit/component (Vitest), 3 e2e (Playwright). CI workflow in `.github/workflows/ci.yml`.

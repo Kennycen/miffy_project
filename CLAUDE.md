@@ -1,7 +1,7 @@
 # Mochi Study — agent guide
 
 Cozy pixel-art study web app for college students: Pomodoro timer, task list, and **Mochi**, an
-original lop-eared bunny mascot that reacts to study sessions. Local-first (localStorage), no account.
+original white bunny mascot (upright ears, sage scarf) that reacts to study sessions. Local-first (localStorage), no account.
 
 **Start every session by reading [docs/progress.md](docs/progress.md)** (current phase, what's next),
 then the doc for the area you touch. Update `docs/progress.md` before you finish a milestone.

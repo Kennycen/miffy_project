@@ -21,3 +21,6 @@ Append new entries at the bottom. Format: date, decision, why.
    `agentRules: false` stops `next dev` re-creating it.
 9. **2026-11-29: Extra libs approved implicitly:** `@dnd-kit/utilities` (part of dnd-kit) and
    `@testing-library/user-event` (RTL companion). Owner informed.
+10. **2026-11-29: Mochi redesign: white fur, round head, upright ears.** Owner's request. These
+    are generic bunny traits; Mochi stays original via the sage scarf, pink inner ears, blush,
+    pink nose, "w" smile, and chubby body. No dress, bow, or "x" mouth.

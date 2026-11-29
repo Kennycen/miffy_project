@@ -1,25 +1,25 @@
 # Mochi (mascot)
 
-Mochi is an **original** small lop-eared bunny. Keep her distinct from existing characters:
-long floppy ears hanging past the chin, cream fur, sage knitted scarf, blush cheeks, pink nose,
-round mochi-shaped body, simple dot eyes. No dresses, bows, or upright-ear white-bunny designs.
+Mochi is an **original** small white bunny: round head, upright ears with pink inner stripes,
+sage knitted scarf (her signature), blush cheeks, pink nose, "w" smile, chubby mochi-shaped body.
+Keep her distinct from existing characters: no dresses, no bows, no "x" mouth, and always the scarf.
 
 ## Palette (6 colors + transparent) — `src/lib/sprites/palette.ts`
 | Char | Color | Use |
 |---|---|---|
 | `.` | transparent | |
 | `o` | `#4A3F55` | outline |
-| `f` | `#FFF1DC` | fur |
-| `s` | `#F2D9BE` | shadow fur, ear inner, knit stitches |
+| `f` | `#FFFFFF` | fur (white) |
+| `s` | `#E9E1EC` | shadow fur, knit stitches |
 | `g` | `#A8D5BA` | scarf, plant leaves |
-| `c` | `#F7B6C2` | cheeks, book cover, pot rim |
+| `c` | `#F7B6C2` | cheeks, inner ears, book cover, pot rim |
 | `n` | `#E86A8A` | nose, hearts, pot, flower |
 
 ## Sprites — `src/features/mascot/sprites/`
 Each file exports `string[][]` (frames → 32 rows of 32 chars). Flower stages are 16x16.
 | State | Trigger | Frames |
 |---|---|---|
-| idle | timer idle/paused | 6 @ 2fps: blink, ear flicks |
+| idle | timer idle/paused | 6 @ 2fps: blink, ear dips |
 | focus | focus running | 6 @ 2fps: reading a pink book, page flip |
 | break | break running | 4 @ 2fps: napping, floating z's |
 | celebrate | focus completed (4.5s) | 4 @ 6fps: hop + heart, sparkles in scene |
