@@ -2,11 +2,13 @@
 
 import { useEffect, useState } from 'react';
 import { PixelModal } from '@/components/ui/pixel-modal';
+import { CHARACTER } from '@/features/mascot/character';
 
 const SHORTCUTS = [
   ['Space', 'Start or pause the timer'],
   ['S', 'Skip to the next session'],
   ['R', 'Reset the current session'],
+  ['/', `Ask ${CHARACTER.name} a question`],
   ['?', 'Show these shortcuts'],
   ['Esc', 'Close a window'],
 ] as const;

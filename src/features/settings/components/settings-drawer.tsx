@@ -207,6 +207,13 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
             </div>
             <p className="text-sm text-text-soft">{CHARACTER.name} pops in to play now and then, even during focus.</p>
           </div>
+          <PixelToggle
+            id="smart-lines"
+            label="Smart speech bubbles"
+            description={`${CHARACTER.name} writes a few lines about what you’re studying (uses Gemini, when it’s set up).`}
+            checked={s.smartLines}
+            onChange={(v) => s.update({ smartLines: v })}
+          />
         </Section>
 
         <Section title="Your data">

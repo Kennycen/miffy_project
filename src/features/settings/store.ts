@@ -21,9 +21,10 @@ export const defaultSettings: Settings = {
   notifications: false,
   dailyGoalMinutes: 120,
   surprises: 'sometimes',
+  smartLines: true,
 };
 
-export const SETTINGS_VERSION = 3;
+export const SETTINGS_VERSION = 4;
 
 /** Keyed by the version each step upgrades from. */
 export const SETTINGS_MIGRATIONS: MigrationMap = {
@@ -34,6 +35,8 @@ export const SETTINGS_MIGRATIONS: MigrationMap = {
   },
   // v2 → v3: surprise pop-ups (Mochi playtime)
   2: (s) => ({ surprises: 'sometimes', ...(s as object) }),
+  // v3 → v4: Gemini smart lines (Ask Mochi)
+  3: (s) => ({ smartLines: true, ...(s as object) }),
 };
 
 interface SettingsActions {
@@ -74,6 +77,7 @@ export const useSettingsStore = create<SettingsStore>()(
           notifications,
           dailyGoalMinutes,
           surprises,
+          smartLines,
         }) => ({
           theme,
           durations,
@@ -83,6 +87,7 @@ export const useSettingsStore = create<SettingsStore>()(
           notifications,
           dailyGoalMinutes,
           surprises,
+          smartLines,
         }),
       }),
       storage: createJSONStorage(() => localStorage),

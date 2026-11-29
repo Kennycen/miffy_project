@@ -6,6 +6,10 @@ import { deriveMascotState, pickMessage } from '@/features/mascot/state';
 import { useMascotStore } from '@/features/mascot/store';
 import { CHARACTER } from '@/features/mascot/character';
 import { MochiRoom } from './mochi-room';
+import { AskMochi, ASK_TITLE } from './ask-mochi';
+import { contextKey } from '@/features/ask/context';
+import { useAskStore } from '@/features/ask/store';
+import { useExamStore } from '@/features/exam/store';
 import { useSettingsStore } from '@/features/settings/store';
 import { AmbientMixer } from '@/features/sound/components/ambient-mixer';
 import { MusicPlayer } from '@/features/music/components/music-player';
@@ -36,6 +40,9 @@ export function StudyApp() {
   const sessions = useStatsStore((s) => s.sessions);
   const dailyGoal = useSettingsStore((s) => s.dailyGoalMinutes);
   const tasks = useTasksStore((s) => s.tasks);
+  const exam = useExamStore((s) => s.exam);
+  const smartLines = useSettingsStore((s) => s.smartLines);
+  const aiLines = useAskStore((s) => s.lines);
   const { celebrateUntil, waveUntil, happyUntil, munchUntil, override, at } = useMascotStore();
   const [rotate, setRotate] = useState(0);
   const [wallNow, setWallNow] = useState(() => Date.now());
@@ -83,6 +90,12 @@ export function StudyApp() {
         useTimerStore.getState().skip();
       } else if (e.key === 'r' || e.key === 'R') {
         useTimerStore.getState().reset();
+      } else if (e.key === '/') {
+        const box = document.querySelector<HTMLTextAreaElement>('[data-ask-box]');
+        if (box && !box.disabled) {
+          e.preventDefault();
+          box.focus();
+        }
       }
     };
     window.addEventListener('keydown', onKey);
@@ -101,15 +114,30 @@ export function StudyApp() {
     hour: new Date(now).getHours(),
   });
 
+  const activeTask = tasks.find((t) => t.id === timer.activeTaskId);
+  // Gemini-written lines for this task/course/exam, if a batch exists and still fits (features/ask)
+  const aiKey = contextKey({
+    localTime: '',
+    mode: timer.mode,
+    status: timer.status,
+    task: activeTask?.title,
+    course: activeTask?.tag?.name,
+    exam: exam ? { name: exam.name, daysLeft: 0 } : undefined,
+    sessionsToday: 0,
+    minutesToday: 0,
+  });
+  const aiBatch = smartLines && aiLines?.contextKey === aiKey ? aiLines.lines : undefined;
+
   const message = useMemo(() => {
     if (override && override.until > now) return override.text;
     if (mascotState === 'idle' && timer.status === 'paused') return pickMessage('paused', rotate);
-    return pickMessage(mascotState, rotate + timer.cycleCount);
-  }, [override, now, mascotState, timer.status, rotate, timer.cycleCount]);
+    const pool =
+      mascotState === 'focus' || mascotState === 'break' || mascotState === 'idle' ? aiBatch?.[mascotState] : undefined;
+    return pickMessage(mascotState, rotate + timer.cycleCount, pool);
+  }, [override, now, mascotState, timer.status, rotate, timer.cycleCount, aiBatch]);
 
   const today = completedFocusToday(sessions, now);
   const minutesToday = today.reduce((m, s) => m + s.durationMs / 60_000, 0);
-  const activeTask = tasks.find((t) => t.id === timer.activeTaskId);
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">
@@ -153,6 +181,9 @@ export function StudyApp() {
         </div>
 
         <div className="flex flex-col gap-8">
+          <PixelCard title={ASK_TITLE} icon="?" labelId="ask-title">
+            <AskMochi />
+          </PixelCard>
           <PixelCard title="to-do.txt" icon="✎" labelId="tasks-title">
             <TaskList activeTaskId={timer.activeTaskId} onSetCurrent={actions.setActiveTask} />
           </PixelCard>

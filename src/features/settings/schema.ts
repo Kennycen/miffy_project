@@ -22,5 +22,7 @@ export const settingsSchema = z.object({
   dailyGoalMinutes: z.number().int().min(0).max(1440),
   /** how often Mochi pops up by surprise */
   surprises: z.enum(SURPRISE_FREQUENCIES),
+  /** let Gemini write speech-bubble lines that fit what you're studying (needs GEMINI_API_KEY on the server) */
+  smartLines: z.boolean(),
 });
 export type Settings = z.infer<typeof settingsSchema>;

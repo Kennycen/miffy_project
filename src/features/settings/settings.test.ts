@@ -24,6 +24,15 @@ describe('settings migrations', () => {
 
   it('defaults to sometimes', () => {
     expect(defaultSettings.surprises).toBe('sometimes');
-    expect(SETTINGS_VERSION).toBe(3);
+    expect(SETTINGS_VERSION).toBe(4);
+  });
+
+  it('v3 settings gain smart lines, on by default', () => {
+    const v3: Record<string, unknown> = { ...defaultSettings, theme: 'matcha' };
+    delete v3.smartLines;
+    const parsed = settingsSchema.parse(runMigrations(v3, 3, SETTINGS_VERSION, SETTINGS_MIGRATIONS));
+    expect(parsed.smartLines).toBe(true);
+    expect(parsed.theme).toBe('matcha');
+    expect(defaultSettings.smartLines).toBe(true);
   });
 });

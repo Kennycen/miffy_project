@@ -4,6 +4,7 @@ import { useEffect, type ReactNode } from 'react';
 import { AudioSync } from '@/features/sound/components/audio-sync';
 import { useSettingsStore } from '@/features/settings/store';
 import { AppHeader } from './app-header';
+import { AskEffects } from './ask-effects';
 import { hydrateStores, useAppReady } from './hydrate-stores';
 import { MochiSurprise } from '@/features/mascot/components/mochi-surprise';
 import { Onboarding } from '@/features/onboarding/components/onboarding';
@@ -49,6 +50,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       </footer>
       <Onboarding />
       <SessionEffects />
+      <AskEffects />
       <MochiSurprise />
       <AudioSync />
     </>
