@@ -16,7 +16,7 @@ function inline(text: string): ReactNode[] {
 const BULLET = /^\s*(?:[-*•]|\d+[.)])\s+/;
 
 /**
- * A tiny renderer for Mochi's answers: paragraphs, "- " / "1." lists, and **bold**.
+ * A tiny renderer for Miffy's answers: paragraphs, "- " / "1." lists, and **bold**.
  * Kept deliberately small (no markdown library) because the prompt asks for plain text.
  */
 export function RichText({ text }: { text: string }) {

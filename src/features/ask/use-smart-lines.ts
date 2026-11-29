@@ -15,18 +15,19 @@ import { useAskStore } from './store';
 export function useSmartLines(trigger: string | null) {
   const enabled = useAskStore((s) => s.enabled);
   const on = useSettingsStore((s) => s.smartLines);
+  const companion = useSettingsStore((s) => s.companion);
   useEffect(() => {
     if (!enabled || !on || trigger === null) return;
     const now = Date.now();
     const ctx = readStudyContext(now);
-    const key = contextKey(ctx);
+    const key = contextKey(ctx, companion);
     const { lines, lastLinesRequestAt } = useAskStore.getState();
     if (!shouldFetchLines(lines, key, lastLinesRequestAt, now)) return;
     useAskStore.setState({ lastLinesRequestAt: now });
-    void fetchLines(ctx).then((batch) => {
+    void fetchLines(ctx, companion).then((batch) => {
       if (batch) useAskStore.getState().setLines({ contextKey: key, createdAt: now, lines: batch });
     });
-  }, [enabled, on, trigger]);
+  }, [enabled, on, trigger, companion]);
 }
 
 /** Asks the server once whether Gemini is set up. */

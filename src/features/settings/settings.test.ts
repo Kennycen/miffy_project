@@ -24,7 +24,20 @@ describe('settings migrations', () => {
 
   it('defaults to sometimes', () => {
     expect(defaultSettings.surprises).toBe('sometimes');
-    expect(SETTINGS_VERSION).toBe(4);
+    expect(SETTINGS_VERSION).toBe(5);
+  });
+
+  it('v4 settings keep the bunny as their companion', () => {
+    const v4: Record<string, unknown> = { ...defaultSettings, theme: 'lemon' };
+    delete v4.companion;
+    const parsed = settingsSchema.parse(runMigrations(v4, 4, SETTINGS_VERSION, SETTINGS_MIGRATIONS));
+    expect(parsed.companion).toBe('miffy');
+    expect(parsed.theme).toBe('lemon');
+    expect(defaultSettings.companion).toBe('miffy');
+  });
+
+  it('rejects an unknown companion', () => {
+    expect(settingsSchema.safeParse({ ...defaultSettings, companion: 'dragon' }).success).toBe(false);
   });
 
   it('v3 settings gain smart lines, on by default', () => {

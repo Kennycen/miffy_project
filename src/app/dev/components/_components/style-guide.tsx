@@ -6,6 +6,8 @@ import { Mascot, SpeechBubble } from '@/features/mascot/components/mascot';
 import { useSurpriseStore } from '@/features/mascot/surprise-store';
 import type { SurpriseKind } from '@/features/mascot/surprise';
 import { SpriteCanvas } from '@/features/mascot/components/sprite-canvas';
+import { CompanionPicker } from '@/features/mascot/components/companion-picker';
+import { useCompanion } from '@/features/mascot/use-companion';
 import { PixelButton } from '@/components/ui/pixel-button';
 import { PixelCard } from '@/components/ui/pixel-card';
 import { PixelIcon, type IconName } from '@/components/ui/pixel-icon';
@@ -38,8 +40,10 @@ const ICONS: IconName[] = [
 ];
 const STATES = Object.keys(ANIMATIONS) as MascotState[];
 
-/** /dev/components: every pixel component + every Mochi frame, for art review. */
+/** /dev/components: every pixel component + every frame of the picked companion, for art review. */
 export function StyleGuide() {
+  const companion = useCompanion();
+  const anims = companion.animations;
   const [modal, setModal] = useState(false);
   const [toggle, setToggle] = useState(true);
   const [slider, setSlider] = useState(40);
@@ -47,11 +51,11 @@ export function StyleGuide() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-pixel text-2xl">♡ mochi style guide</h1>
+        <h1 className="font-pixel text-2xl">♡ study burrow style guide</h1>
         <ThemePicker />
       </header>
 
-      <PixelCard title="mochi.surprises" icon="★" labelId="surprises">
+      <PixelCard title="companion.surprises" icon="★" labelId="surprises">
         <div className="flex flex-wrap gap-3">
           {(['peekaboo', 'boop', 'stretch', 'water'] as SurpriseKind[]).map((k) => (
             <PixelButton key={k} size="sm" onClick={() => useSurpriseStore.getState().show(k)}>
@@ -61,8 +65,9 @@ export function StyleGuide() {
         </div>
       </PixelCard>
 
-      <PixelCard title="mochi.sprites" icon="✿" labelId="sprites">
+      <PixelCard title={`${companion.name.toLowerCase()}.sprites`} icon="✿" labelId="sprites">
         <div className="flex flex-col gap-8">
+          <CompanionPicker />
           <div className="flex flex-wrap gap-8">
             {STATES.map((s) => (
               <figure key={s} className="flex flex-col items-center gap-2">
@@ -76,17 +81,28 @@ export function StyleGuide() {
           {STATES.map((s) => (
             <div key={s} className="flex flex-col gap-2">
               <h3 className="text-sm font-bold text-text-soft">
-                {s.toUpperCase()}: {ANIMATIONS[s].frames.length} FRAMES @ {ANIMATIONS[s].fps} FPS
+                {s.toUpperCase()}: {anims[s].frames.length} FRAMES @ {anims[s].fps} FPS
               </h3>
               <div className="flex flex-wrap gap-3">
-                {ANIMATIONS[s].frames.map((f, i) => (
+                {anims[s].frames.map((f, i) => (
                   <div key={i} className="pixel-inset bg-paper-2 p-1">
-                    <SpriteCanvas frame={f} scale={3} label={`${s} frame ${i + 1}`} />
+                    <SpriteCanvas frame={f} legend={companion.palette} scale={3} label={`${s} frame ${i + 1}`} />
                   </div>
                 ))}
               </div>
             </div>
           ))}
+          <div className="flex flex-col gap-2">
+            <h3 className="text-sm font-bold text-text-soft">TREAT ({companion.treat.toUpperCase()})</h3>
+            <div className="pixel-inset w-fit bg-paper-2 p-1">
+              <SpriteCanvas
+                frame={companion.treatSprite}
+                legend={companion.palette}
+                scale={4}
+                label={companion.treat}
+              />
+            </div>
+          </div>
           <div className="flex flex-col gap-2">
             <h3 className="text-sm font-bold text-text-soft">FLOWER (GROWS WITH TODAY&apos;S SESSIONS)</h3>
             <div className="flex flex-wrap items-end gap-4">

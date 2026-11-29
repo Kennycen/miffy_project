@@ -5,7 +5,8 @@ import { useShallow } from 'zustand/react/shallow';
 import { useSettingsStore } from '@/features/settings/store';
 import { useTimerStore } from './store';
 import { formatClock, getProgress, getRemaining, MODE_LABEL } from './engine';
-import { CHARACTER } from '@/features/mascot/character';
+import { getCompanion } from '@/features/mascot/companions';
+import { APP_NAME } from '@/lib/brand';
 
 const TICK_MS = 250;
 
@@ -55,12 +56,13 @@ export function useTimerTicker(): void {
   }, [now]);
 
   const clock = formatClock(getRemaining(timer, now, config));
+  const emoji = useSettingsStore((s) => getCompanion(s.companion).emoji);
   useEffect(() => {
     document.title =
       timer.status === 'idle'
-        ? `${CHARACTER.appName} ♡`
-        : `🐰 ${clock} ${MODE_LABEL[timer.mode]}${timer.status === 'paused' ? ' (paused)' : ''}`;
-  }, [clock, timer.mode, timer.status]);
+        ? `${APP_NAME} ♡`
+        : `${emoji} ${clock} ${MODE_LABEL[timer.mode]}${timer.status === 'paused' ? ' (paused)' : ''}`;
+  }, [clock, timer.mode, timer.status, emoji]);
 }
 
 /** Display values for timer UI. Safe to use in many components. */

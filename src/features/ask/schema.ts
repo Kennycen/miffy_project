@@ -12,7 +12,7 @@ export type AskError = (typeof ASK_ERRORS)[number];
 
 export const chatMessageSchema = z.object({
   id: z.string(),
-  role: z.enum(['user', 'mochi']),
+  role: z.enum(['user', 'miffy']),
   text: z.string().max(20_000),
   at: z.number(),
   error: z.enum(ASK_ERRORS).optional(),

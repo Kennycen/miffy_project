@@ -4,7 +4,7 @@ import { useSmartLines, useAskStatus } from '@/features/ask/use-smart-lines';
 import { useTimerStore } from '@/features/timer/store';
 
 /**
- * App-wide Ask Mochi wiring: checks once whether Gemini is set up, and asks for a fresh batch of
+ * App-wide Ask Miffy wiring: checks once whether Gemini is set up, and asks for a fresh batch of
  * bubble lines when a focus session starts or the current task changes.
  */
 export function AskEffects() {

@@ -7,10 +7,10 @@ import type { MascotState } from './sprites';
  * "Make it a different animal" in docs/mascot.md. Everything a user reads about the
  * mascot (name, screen-reader labels, speech lines) comes from this object.
  * The look itself lives in the sprite files (features/mascot/sprites/*.ts) and the
- * AI personality lives in prompts/mochi-persona.md.
+ * AI personality lives in prompts/miffy-persona.md.
  */
 
-const name = 'Mochi';
+const name = 'Miffy';
 const treat = 'strawberry';
 
 export type MessageKind = MascotState | 'abandoned' | 'paused' | 'pet' | 'tickle' | 'treat' | 'surprise';
@@ -22,21 +22,22 @@ export const CHARACTER = {
   pronouns: { subject: 'she', object: 'her', possessive: 'her' },
   /** one-paragraph description: for docs, AI prompts, and anyone redrawing the sprites */
   look:
-    'A small, chubby white bunny with a round head, tall upright ears with pink inner stripes, blush cheeks, ' +
-    'a pink nose, a "w" smile, and a sage-green knitted scarf she always wears.',
+    'A small white bunny with tall upright plain ears (no bow) and a less-rounded head with a ' +
+    'flat chin that sits straight on her shoulders (no visible neck), two dot eyes, ' +
+    'a small dash mouth, a wide blue dress with shoulders, and small white hands just below ' +
+    'her head at the sides of the dress.',
   /** the one thing that makes her recognizable at a glance (keep one when you redesign!) */
-  signature: 'sage knitted scarf',
+  signature: 'blue dress',
   /** what "Give a treat" feeds her; the sprite is sprites/strawberry.ts */
   treat,
-  appName: `${name} Study`,
 
   /** Screen-reader labels for each animation. Describe what the sprite shows. */
   labels: {
     idle: `${name} the bunny, idling and blinking`,
-    focus: `${name} reading a little book`,
+    focus: `${name} reading a little orange book`,
     break: `${name} napping`,
     celebrate: `${name} hopping with a heart`,
-    wave: `${name} waving hello`,
+    wave: `${name} waving hello with her white hand`,
     sleepy: `${name} yawning sleepily`,
     walk: `${name} waddling around`,
     happy: `${name} smiling happily`,

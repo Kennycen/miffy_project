@@ -1,4 +1,4 @@
-// Mochi — original pixel bunny. One char per pixel; see LEGEND in @/lib/sprites/palette.ts.
+// Miffy — original pixel bunny. One char per pixel; see LEGEND in @/lib/sprites/palette.ts.
 // Authored by hand (pixel coordinates); keep frames 32x32 (flower: 16x16).
 
 export const flower: string[][] = [

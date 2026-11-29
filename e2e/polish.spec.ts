@@ -1,11 +1,11 @@
 import { expect, test } from '@playwright/test';
 
-test('first visit shows Mochi onboarding once', async ({ page }) => {
+test('first visit shows Miffy onboarding once', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => localStorage.clear());
   await page.reload();
   const dialog = page.getByRole('dialog');
-  await expect(dialog).toContainText('Hi, I’m Mochi!');
+  await expect(dialog).toContainText('Hi, I’m Miffy!');
   await dialog.getByRole('button', { name: 'Next', exact: true }).click();
   await dialog.getByRole('button', { name: 'Next', exact: true }).click();
   await dialog.getByRole('button', { name: 'Let’s study', exact: true }).click();
@@ -18,7 +18,7 @@ test('first visit shows Mochi onboarding once', async ({ page }) => {
 test('? opens keyboard shortcuts; backup downloads', async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() =>
-    localStorage.setItem('mochi-onboarding', JSON.stringify({ state: { done: true }, version: 1 })),
+    localStorage.setItem('miffy-onboarding', JSON.stringify({ state: { done: true }, version: 1 })),
   );
   await page.reload();
   await page.keyboard.press('?');
@@ -29,7 +29,7 @@ test('? opens keyboard shortcuts; backup downloads', async ({ page }) => {
   const download = page.waitForEvent('download');
   await page.getByRole('button', { name: 'Download backup' }).click();
   const file = await download;
-  expect(file.suggestedFilename()).toMatch(/^mochi-study-backup-\d{4}-\d{2}-\d{2}\.json$/);
+  expect(file.suggestedFilename()).toMatch(/^study-burrow-backup-\d{4}-\d{2}-\d{2}\.json$/);
 });
 
 test('style guide is hidden in production', async ({ page }) => {

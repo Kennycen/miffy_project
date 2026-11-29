@@ -33,28 +33,29 @@ beforeEach(() => {
 });
 
 describe('ChatPanel', () => {
-  it('explains kindly when Ask Mochi is not set up', () => {
+  it('explains kindly when Ask Miffy is not set up', () => {
     useAskStore.setState({ enabled: false });
     renderPanel();
     expect(screen.getByText(/isn’t switched on yet/i)).toBeTruthy();
-    expect((screen.getByRole('textbox', { name: /ask mochi/i }) as HTMLTextAreaElement).disabled).toBe(true);
+    expect((screen.getByRole('textbox', { name: /ask miffy/i }) as HTMLTextAreaElement).disabled).toBe(true);
   });
 
   it('sends a question and shows the streamed answer', async () => {
     const fetchMock = vi.fn(async () => new Response(textStream('Osmosis is ', 'water moving ♡')));
     vi.stubGlobal('fetch', fetchMock);
     renderPanel();
-    await userEvent.type(screen.getByRole('textbox', { name: /ask mochi/i }), 'What is osmosis?');
+    await userEvent.type(screen.getByRole('textbox', { name: /ask miffy/i }), 'What is osmosis?');
     await userEvent.click(screen.getByRole('button', { name: /^send/i }));
     expect(await screen.findByText('Osmosis is water moving ♡')).toBeTruthy();
     expect(screen.getByText('What is osmosis?')).toBeTruthy();
     const [url, init] = fetchMock.mock.calls[0] as unknown as [string, RequestInit];
-    expect(url).toBe('/api/mochi/chat');
+    expect(url).toBe('/api/miffy/chat');
     expect(JSON.parse(init.body as string)).toEqual({
       messages: [{ role: 'user', text: 'What is osmosis?' }],
       context,
+      companion: 'miffy',
     });
-    expect((screen.getByRole('textbox', { name: /ask mochi/i }) as HTMLTextAreaElement).value).toBe('');
+    expect((screen.getByRole('textbox', { name: /ask miffy/i }) as HTMLTextAreaElement).value).toBe('');
   });
 
   it('shows a kind nap message on a rate limit and keeps the box usable', async () => {
@@ -63,9 +64,9 @@ describe('ChatPanel', () => {
       vi.fn(async () => Response.json({ error: 'rate_limited' }, { status: 429 })),
     );
     renderPanel();
-    await userEvent.type(screen.getByRole('textbox', { name: /ask mochi/i }), 'hi{Enter}');
+    await userEvent.type(screen.getByRole('textbox', { name: /ask miffy/i }), 'hi{Enter}');
     expect(await screen.findByText(/little nap/i)).toBeTruthy();
-    expect((screen.getByRole('textbox', { name: /ask mochi/i }) as HTMLTextAreaElement).disabled).toBe(false);
+    expect((screen.getByRole('textbox', { name: /ask miffy/i }) as HTMLTextAreaElement).disabled).toBe(false);
   });
 
   it('says so when the connection drops', async () => {
@@ -74,7 +75,7 @@ describe('ChatPanel', () => {
       vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))),
     );
     renderPanel();
-    await userEvent.type(screen.getByRole('textbox', { name: /ask mochi/i }), 'hi{Enter}');
+    await userEvent.type(screen.getByRole('textbox', { name: /ask miffy/i }), 'hi{Enter}');
     expect(await screen.findByText(/can’t reach/i)).toBeTruthy();
   });
 
@@ -92,7 +93,7 @@ describe('ChatPanel', () => {
     });
     vi.stubGlobal('fetch', fetchMock);
     renderPanel();
-    const box = screen.getByRole('textbox', { name: /ask mochi/i });
+    const box = screen.getByRole('textbox', { name: /ask miffy/i });
     await userEvent.type(box, 'first{Enter}');
     expect(await screen.findByText('Thinking about')).toBeTruthy();
     await userEvent.type(box, 'second{Enter}');
@@ -107,14 +108,14 @@ describe('ChatPanel', () => {
     act(() => {
       for (let i = 0; i < 6; i++) {
         useAskStore.getState().add({ role: 'user', text: `q${i}` }, i * 2);
-        const id = useAskStore.getState().add({ role: 'mochi', text: `a${i}` }, i * 2 + 1);
+        const id = useAskStore.getState().add({ role: 'miffy', text: `a${i}` }, i * 2 + 1);
         if (i === 5) useAskStore.getState().fail(id, 'upstream');
       }
     });
     const fetchMock = vi.fn(async () => new Response(textStream('ok')));
     vi.stubGlobal('fetch', fetchMock);
     renderPanel();
-    await userEvent.type(screen.getByRole('textbox', { name: /ask mochi/i }), 'next{Enter}');
+    await userEvent.type(screen.getByRole('textbox', { name: /ask miffy/i }), 'next{Enter}');
     await screen.findByText('ok');
     const init = (fetchMock.mock.calls[0] as unknown as [string, RequestInit])[1];
     const sent = JSON.parse(init.body as string).messages as { role: string; text: string }[];
@@ -127,17 +128,20 @@ describe('ChatPanel', () => {
   it('an answer left empty by a reload says it was cut off', () => {
     act(() => {
       useAskStore.getState().add({ role: 'user', text: 'hi' }, 1);
-      useAskStore.getState().add({ role: 'mochi', text: '' }, 2);
+      useAskStore.getState().add({ role: 'miffy', text: '' }, 2);
     });
     renderPanel();
     expect(screen.getByText(/got cut off/i)).toBeTruthy();
   });
 
   it('tells the shell whether the answer worked', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: 'upstream' }, { status: 502 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json({ error: 'upstream' }, { status: 502 })),
+    );
     const onThinkingChange = vi.fn();
     render(<ChatPanel getContext={() => context} onThinkingChange={onThinkingChange} />);
-    await userEvent.type(screen.getByRole('textbox', { name: /ask mochi/i }), 'hi{Enter}');
+    await userEvent.type(screen.getByRole('textbox', { name: /ask miffy/i }), 'hi{Enter}');
     await screen.findByText(/thinking cap slipped/i);
     expect(onThinkingChange).toHaveBeenNthCalledWith(1, true);
     expect(onThinkingChange).toHaveBeenNthCalledWith(2, false, false);
@@ -157,14 +161,14 @@ describe('ChatPanel', () => {
     vi.stubGlobal('fetch', fetchMock);
     renderPanel();
     await userEvent.click(screen.getByRole('button', { name: /explain it/i }));
-    expect((screen.getByRole('textbox', { name: /ask mochi/i }) as HTMLTextAreaElement).value).toBe('Explain simply: ');
+    expect((screen.getByRole('textbox', { name: /ask miffy/i }) as HTMLTextAreaElement).value).toBe('Explain simply: ');
     expect(fetchMock).not.toHaveBeenCalled();
   });
 
-  it('renders simple lists and bold from Mochi', async () => {
+  it('renders simple lists and bold from Miffy', async () => {
     act(() => {
       useAskStore.getState().add({ role: 'user', text: 'plan?' }, 1);
-      useAskStore.getState().add({ role: 'mochi', text: 'Try this:\n- **Read** ch. 4\n- Take notes' }, 2);
+      useAskStore.getState().add({ role: 'miffy', text: 'Try this:\n- **Read** ch. 4\n- Take notes' }, 2);
     });
     renderPanel();
     const list = screen.getByRole('list');

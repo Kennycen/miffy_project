@@ -5,7 +5,7 @@ import { dayKey } from '@/features/stats/aggregate';
 import { persistOptions } from '@/lib/storage/persist';
 import { MAX_CATCHES_PER_DAY } from './surprise';
 
-export const PLAY_KEY = 'mochi-play';
+export const PLAY_KEY = 'miffy-play';
 
 const playSchema = z.object({
   catchDay: z.string().optional(),

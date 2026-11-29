@@ -1,4 +1,4 @@
-/** A batch of AI-written speech-bubble lines, grouped by when Mochi says them. */
+/** A batch of AI-written speech-bubble lines, grouped by when Miffy says them. */
 export interface LineBatch {
   focus: string[];
   break: string[];

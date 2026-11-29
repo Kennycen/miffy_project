@@ -6,11 +6,10 @@ import { useSettingsStore } from '@/features/settings/store';
 import { AppHeader } from './app-header';
 import { AskEffects } from './ask-effects';
 import { hydrateStores, useAppReady } from './hydrate-stores';
-import { MochiSurprise } from '@/features/mascot/components/mochi-surprise';
+import { MiffySurprise } from '@/features/mascot/components/miffy-surprise';
 import { Onboarding } from '@/features/onboarding/components/onboarding';
 import { SessionEffects } from './session-effects';
 import { ShortcutsHelp } from './shortcuts-help';
-import { CHARACTER } from '@/features/mascot/character';
 
 /**
  * Loads persisted state after mount, then renders the app shell. Everything below
@@ -36,7 +35,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   if (!ready) {
     return (
       <div className="grid min-h-dvh place-items-center">
-        <p className="animate-float font-pixel text-lg text-text-soft">{CHARACTER.name.toLowerCase()} is waking up…</p>
+        <p className="animate-float font-pixel text-lg text-text-soft">your study buddy is waking up…</p>
       </div>
     );
   }
@@ -51,7 +50,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       <Onboarding />
       <SessionEffects />
       <AskEffects />
-      <MochiSurprise />
+      <MiffySurprise />
       <AudioSync />
     </>
   );

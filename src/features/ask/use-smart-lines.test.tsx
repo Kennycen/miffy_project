@@ -19,7 +19,7 @@ describe('useSmartLines', () => {
     const { rerender } = renderHook(({ t }) => useSmartLines(t), { initialProps: { t: 'focus|t1' as string | null } });
     await waitFor(() => expect(useAskStore.getState().lines?.lines).toEqual(batch));
     expect(fetchMock).toHaveBeenCalledTimes(1);
-    expect((fetchMock.mock.calls[0] as unknown as [string])[0]).toBe('/api/mochi/lines');
+    expect((fetchMock.mock.calls[0] as unknown as [string])[0]).toBe('/api/miffy/lines');
     rerender({ t: 'focus|t2' });
     expect(fetchMock).toHaveBeenCalledTimes(1); // less than 10 minutes since the last request
   });

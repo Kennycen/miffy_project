@@ -13,7 +13,7 @@ import { PixelToggle } from '@/components/ui/pixel-toggle';
 import { SURPRISE_FREQUENCIES, type SurpriseFrequency } from '@/features/mascot/surprise';
 import { DataSection } from './data-section';
 import { ThemePicker } from './theme-picker';
-import { CHARACTER } from '@/features/mascot/character';
+import { useCompanion } from '@/features/mascot/use-companion';
 
 const SURPRISE_LABEL: Record<SurpriseFrequency, string> = { off: 'Off', sometimes: 'Sometimes', often: 'Often' };
 
@@ -59,8 +59,18 @@ function MinutesInput({ mode, label }: { mode: Mode; label: string }) {
   );
 }
 
-export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () => void }) {
+export function SettingsDrawer({
+  open,
+  onClose,
+  companionPicker,
+}: {
+  open: boolean;
+  onClose: () => void;
+  /** Settings → Companion picker, passed in by the app shell (it's a mascot component) */
+  companionPicker?: React.ReactNode;
+}) {
   const s = useSettingsStore();
+  const { name } = useCompanion();
   const [notifNote, setNotifNote] = useState<string | null>(null);
 
   const activePreset = PRESETS.find(
@@ -162,7 +172,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
           <PixelToggle
             id="notifs"
             label="Notify when a session ends"
-            description={`Handy when ${CHARACTER.name} is in a background tab.`}
+            description={`Handy when ${name} is in a background tab.`}
             checked={s.notifications}
             onChange={async (v) => {
               setNotifNote(null);
@@ -188,7 +198,8 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
           />
         </Section>
 
-        <Section title={CHARACTER.name}>
+        <Section title="Companion">
+          {companionPicker}
           <div className="flex flex-col gap-2">
             <span id="surprises-label">Surprise pop-ups</span>
             <div role="radiogroup" aria-labelledby="surprises-label" className="flex flex-wrap gap-3">
@@ -205,12 +216,12 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
                 </PixelButton>
               ))}
             </div>
-            <p className="text-sm text-text-soft">{CHARACTER.name} pops in to play now and then, even during focus.</p>
+            <p className="text-sm text-text-soft">{name} pops in to play now and then, even during focus.</p>
           </div>
           <PixelToggle
             id="smart-lines"
             label="Smart speech bubbles"
-            description={`${CHARACTER.name} writes a few lines about what you’re studying (uses Gemini, when it’s set up).`}
+            description={`${name} writes a few lines about what you’re studying (uses Gemini, when it’s set up).`}
             checked={s.smartLines}
             onChange={(v) => s.update({ smartLines: v })}
           />

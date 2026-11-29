@@ -2,20 +2,20 @@ import { z } from 'zod';
 
 /** Every localStorage key the app owns. Keep in sync when adding a persisted store. */
 export const STORAGE_KEYS = [
-  'mochi-settings',
-  'mochi-timer',
-  'mochi-tasks',
-  'mochi-stats',
-  'mochi-room',
-  'mochi-exam',
-  'mochi-music',
-  'mochi-onboarding',
-  'mochi-play',
-  'mochi-ask',
+  'miffy-settings',
+  'miffy-timer',
+  'miffy-tasks',
+  'miffy-stats',
+  'miffy-room',
+  'miffy-exam',
+  'miffy-music',
+  'miffy-onboarding',
+  'miffy-play',
+  'miffy-ask',
 ] as const;
 
 const envelopeSchema = z.object({
-  app: z.literal('mochi-study'),
+  app: z.literal('miffy-study'),
   format: z.literal(1),
   exportedAt: z.string(),
   data: z.record(z.string(), z.unknown()),
@@ -33,7 +33,7 @@ export function exportData(storage: Storage, now = new Date()): Backup {
       // skip unreadable entries
     }
   }
-  return { app: 'mochi-study', format: 1, exportedAt: now.toISOString(), data };
+  return { app: 'miffy-study', format: 1, exportedAt: now.toISOString(), data };
 }
 
 /**
@@ -51,7 +51,7 @@ export function importData(
     return { ok: false, error: 'That file isn’t valid JSON.' };
   }
   const result = envelopeSchema.safeParse(parsed);
-  if (!result.success) return { ok: false, error: 'That file isn’t a Mochi Study backup.' };
+  if (!result.success) return { ok: false, error: 'That file isn’t a Study Burrow backup.' };
   const keys = Object.keys(result.data.data).filter((k): k is (typeof STORAGE_KEYS)[number] =>
     (STORAGE_KEYS as readonly string[]).includes(k),
   );

@@ -4,12 +4,12 @@ test.beforeEach(async ({ page }) => {
   await page.goto('/');
   await page.evaluate(() => {
     localStorage.clear();
-    localStorage.setItem('mochi-onboarding', JSON.stringify({ state: { done: true }, version: 1 }));
+    localStorage.setItem('miffy-onboarding', JSON.stringify({ state: { done: true }, version: 1 }));
   });
   await page.reload();
 });
 
-test('completes a short custom session, logs it, and Mochi celebrates', async ({ page }) => {
+test('completes a short custom session, logs it, and Miffy celebrates', async ({ page }) => {
   // add a task and make it current
   await page.getByLabel('New task').fill('Read chapter 3');
   await page.getByLabel('New task').press('Enter');
@@ -22,16 +22,16 @@ test('completes a short custom session, logs it, and Mochi celebrates', async ({
   await expect(page.getByTestId('clock')).toHaveAttribute('data-value', '00:06');
 
   await page.getByRole('button', { name: 'Start' }).click();
-  await expect(page.getByRole('img', { name: 'Mochi reading a little book' })).toBeVisible();
+  await expect(page.getByRole('img', { name: 'Miffy reading a little orange book' })).toBeVisible();
   await expect(page).toHaveTitle(/🐰 00:0\d Focus/);
 
-  await expect(page.getByRole('img', { name: 'Mochi hopping with a heart' })).toBeVisible({ timeout: 15_000 });
+  await expect(page.getByRole('img', { name: 'Miffy hopping with a heart' })).toBeVisible({ timeout: 15_000 });
   await expect(page.getByTestId('announcer')).toContainText('Focus session complete');
   await expect(page.getByRole('button', { name: 'Short Break' })).toHaveAttribute('aria-pressed', 'true');
 
   const stored = await page.evaluate(() => ({
-    stats: JSON.parse(localStorage.getItem('mochi-stats')!).state.sessions,
-    tasks: JSON.parse(localStorage.getItem('mochi-tasks')!).state.tasks,
+    stats: JSON.parse(localStorage.getItem('miffy-stats')!).state.sessions,
+    tasks: JSON.parse(localStorage.getItem('miffy-tasks')!).state.tasks,
   }));
   expect(stored.stats).toHaveLength(1);
   expect(stored.stats[0]).toMatchObject({ mode: 'focus', completed: true });

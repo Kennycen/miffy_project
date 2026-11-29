@@ -13,7 +13,7 @@ import { useReducedMotion } from '@/lib/hooks/use-reduced-motion';
 import { RoomDecor } from '@/features/room/components/room-decor';
 import { RoomShop } from '@/features/room/components/room-shop';
 import { useRoomStore } from '@/features/room/store';
-import { CHARACTER } from '@/features/mascot/character';
+import { useCompanion } from '@/features/mascot/use-companion';
 
 const SPARKLES = [
   { left: '18%', top: '18%', delay: '0s' },
@@ -23,8 +23,8 @@ const SPARKLES = [
   { left: '86%', top: '52%', delay: '0.6s' },
 ];
 
-/** Mochi's room: wall, floor, decor bought with stars, the flower that grows with today's sessions. */
-export function MochiRoom({
+/** The companion's room: wall, floor, decor bought with stars, the flower that grows with today's sessions. */
+export function MiffyRoom({
   state,
   message,
   sessionsToday,
@@ -39,14 +39,15 @@ export function MochiRoom({
   dailyGoal: number;
   now: number;
 }) {
+  const { name } = useCompanion();
   const stage = Math.min(FLOWER_STAGES.length - 1, sessionsToday);
   const stars = useRoomStore((s) => s.stars);
   const [shopOpen, setShopOpen] = useState(false);
   const [hearts, setHearts] = useState(0);
   // hearts float away with a CSS animation; without motion they'd stay stuck, so skip them
   const reduced = useReducedMotion();
-  const mochiRef = useRef<HTMLButtonElement>(null);
-  const wander = useWander(state === 'idle', mochiRef);
+  const miffyRef = useRef<HTMLButtonElement>(null);
+  const wander = useWander(state === 'idle', miffyRef);
   const shown: MascotState = wander.walking && state === 'idle' ? 'walk' : state;
 
   const pet = () => {
@@ -59,7 +60,7 @@ export function MochiRoom({
 
   return (
     <div className="flex flex-col">
-      <div className="relative h-72 overflow-hidden" aria-label={`${CHARACTER.name}’s room`}>
+      <div className="relative h-72 overflow-hidden" aria-label={`${name}’s room`}>
         {/* wallpaper bands */}
         <div aria-hidden className="absolute inset-0 flex flex-col">
           <div className="h-1/3" style={{ background: 'var(--sky-1)' }} />
@@ -81,9 +82,9 @@ export function MochiRoom({
         </div>
         <RoomDecor layer="floor" now={now} />
         <button
-          ref={mochiRef}
+          ref={miffyRef}
           type="button"
-          aria-label={`Pet ${CHARACTER.name}`}
+          aria-label={`Pet ${name}`}
           onClick={pet}
           className="absolute bottom-9 -translate-x-1/2 cursor-pointer"
           style={{

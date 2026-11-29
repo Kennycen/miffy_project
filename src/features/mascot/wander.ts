@@ -1,4 +1,4 @@
-/** Mochi's floor, as % of the room width (keeps her clear of the flower pot at 17%). */
+/** Miffy's floor, as % of the room width (keeps her clear of the flower pot at 17%). */
 export const WANDER_MIN = 20;
 export const WANDER_MAX = 80;
 const MIN_STEP = 10;
@@ -13,7 +13,7 @@ export interface Walk {
   restMs: number;
 }
 
-/** Plan Mochi's next little walk. Pure: pass `Math.random` from an effect. */
+/** Plan Miffy's next little walk. Pure: pass `Math.random` from an effect. */
 export function nextWalk(currentX: number, rand: () => number): Walk {
   const from = Math.min(WANDER_MAX, Math.max(WANDER_MIN, currentX));
   const leftLen = Math.max(0, from - MIN_STEP - WANDER_MIN);

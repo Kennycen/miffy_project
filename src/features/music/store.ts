@@ -18,7 +18,7 @@ export const useMusicStore = create<MusicStore>()(
     }),
     {
       ...persistOptions<MusicStore, MusicState>({
-        name: 'mochi-music',
+        name: 'miffy-music',
         version: 1,
         schema: musicStateSchema,
         partialize: ({ source, focusPlaylist, breakPlaylist, youtubeUrl, autoSwitch, pauseWithTimer }) => ({

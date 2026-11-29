@@ -1,7 +1,7 @@
 import { linesRequestSchema } from '@/lib/gemini/api';
 import { cleanLines, LINE_COUNTS } from '@/lib/gemini/lines';
 import { parseBody } from '@/lib/gemini/parse';
-import { readPersona } from '@/lib/gemini/persona';
+import { PERSONA_FILES, readPersona } from '@/lib/gemini/persona';
 import { buildSystemPrompt } from '@/lib/gemini/prompt';
 import { createRateLimiter } from '@/lib/gemini/rate-limit';
 import { classifyError, errorResponse, geminiClient, geminiConfig, visitorKey } from '@/lib/gemini/server';
@@ -29,7 +29,11 @@ export async function POST(request: Request) {
       model: config.model,
       contents: [{ role: 'user', parts: [{ text: 'Write the lines now.' }] }],
       config: {
-        systemInstruction: buildSystemPrompt(await readPersona(), body.context, 'lines'),
+        systemInstruction: buildSystemPrompt(
+          await readPersona(PERSONA_FILES[body.companion], body.companion),
+          body.context,
+          'lines',
+        ),
         responseMimeType: 'application/json',
         responseJsonSchema: SCHEMA,
         maxOutputTokens: 600,

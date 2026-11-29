@@ -1,15 +1,13 @@
 import type { NextConfig } from 'next';
 
 const nextConfig: NextConfig = {
-  // CLAUDE.md is our single agent guide; don't let `next dev` re-create AGENTS.md
+  // CLAUDE.md is our single agent guide. `next dev` writes AGENTS.md when `agentRules` or
+  // `experimental.agentFeedback` is on; keep both off.
   agentRules: false,
-  experimental: {
-    agentFeedback: true,
-  },
   cacheComponents: true,
-  // Mochi's hand-written persona is read with fs at request time; make sure Vercel ships it
+  // Miffy's hand-written persona is read with fs at request time; make sure Vercel ships it
   outputFileTracingIncludes: {
-    '/api/mochi/*': ['./prompts/**/*'],
+    '/api/miffy/*': ['./prompts/**/*'],
   },
   async headers() {
     return [

@@ -2,19 +2,21 @@
 
 import { useEffect, useState } from 'react';
 import { PixelModal } from '@/components/ui/pixel-modal';
-import { CHARACTER } from '@/features/mascot/character';
+import { useCompanion } from '@/features/mascot/use-companion';
 
-const SHORTCUTS = [
-  ['Space', 'Start or pause the timer'],
-  ['S', 'Skip to the next session'],
-  ['R', 'Reset the current session'],
-  ['/', `Ask ${CHARACTER.name} a question`],
-  ['?', 'Show these shortcuts'],
-  ['Esc', 'Close a window'],
-] as const;
+const shortcuts = (name: string) =>
+  [
+    ['Space', 'Start or pause the timer'],
+    ['S', 'Skip to the next session'],
+    ['R', 'Reset the current session'],
+    ['/', `Ask ${name} a question`],
+    ['?', 'Show these shortcuts'],
+    ['Esc', 'Close a window'],
+  ] as const;
 
 /** Press "?" anywhere (outside text fields) to see keyboard shortcuts. */
 export function ShortcutsHelp() {
+  const { name } = useCompanion();
   const [open, setOpen] = useState(false);
   useEffect(() => {
     const onKey = (e: KeyboardEvent) => {
@@ -36,7 +38,7 @@ export function ShortcutsHelp() {
       </button>
       <PixelModal open={open} onClose={() => setOpen(false)} title="keyboard shortcuts">
         <dl className="grid grid-cols-[auto_1fr] items-center gap-x-6 gap-y-3">
-          {SHORTCUTS.map(([key, what]) => (
+          {shortcuts(name).map(([key, what]) => (
             <div key={key} className="contents">
               <dt>
                 <kbd className="pixel-border-sm inline-block min-w-12 bg-paper-2 px-2 py-1 text-center text-sm font-bold">

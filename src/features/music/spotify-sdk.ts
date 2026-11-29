@@ -1,6 +1,6 @@
 'use client';
 
-import { CHARACTER } from '@/features/mascot/character';
+import { APP_NAME } from '@/lib/brand';
 
 /**
  * Minimal Spotify Web Playback SDK wrapper (Premium only). The SDK script is loaded on
@@ -68,7 +68,7 @@ export async function createSpotifyPlayer(handlers: {
   const Spotify = await loadSdk();
   let deviceId = '';
   const player = new Spotify.Player({
-    name: CHARACTER.appName,
+    name: APP_NAME,
     volume: 0.6,
     getOAuthToken: (cb) => void fetchToken().then((t) => t && cb(t)),
   });

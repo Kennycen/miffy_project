@@ -1,23 +1,23 @@
-# Mochi Playtime Implementation Plan
+# Miffy Playtime Implementation Plan
 
 > **For agentic workers:** REQUIRED SUB-SKILL: Use superpowers:subagent-driven-development (recommended) or superpowers:executing-plans to implement this plan task-by-task. Steps use checkbox (`- [ ]`) syntax for tracking.
 
-**Goal:** Mochi wanders her room, can be petted and fed, and pops up in the middle of the screen with surprises.
+**Goal:** Miffy wanders her room, can be petted and fed, and pops up in the middle of the screen with surprises.
 
 **Architecture:** Pure, rand/now-injected logic (`wander.ts`, `surprise.ts`, `deriveMascotState`) with unit tests;
-short-lived reactions in the existing non-persisted `useMascotStore`; one new persisted store (`mochi-play`) for the
-daily catch cap; settings v3 adds `surprises`. `MochiSurprise` mounts once in `AppProviders`.
+short-lived reactions in the existing non-persisted `useMascotStore`; one new persisted store (`miffy-play`) for the
+daily catch cap; settings v3 adds `surprises`. `MiffySurprise` mounts once in `AppProviders`.
 
 **Tech Stack:** Next 16 / React 19, zustand persist, zod, Tailwind v4 utilities, Vitest + RTL.
 
-**Spec:** `docs/superpowers/specs/2026-11-29-mochi-playtime-design.md`
+**Spec:** `docs/superpowers/specs/2026-11-29-miffy-playtime-design.md`
 
 ## Global Constraints
 
 - No new dependencies. Work on `main`, one commit at the end (project: one commit per milestone).
 - No `Date.now()`/`Math.random()` in render; inject `now`/`rand` into pure functions.
 - Sprites 32x32 (`strawberry` 16x16), mascot `LEGEND` chars only, 2–6 frames, fps ≤ 6, ≤ 6 colors.
-- Mochi always has the sage scarf; upright pink-lined ears; no bows/dresses/"x" mouth.
+- Miffy always has the sage scarf; upright pink-lined ears; no bows/dresses/"x" mouth.
 - No border-radius; integer scales; `steps()` animations; theme tokens only; respect reduced motion.
 - Copy kind, sentence case. Real buttons, visible focus. Pop-up never moves focus.
 - Features don't import other features' components (stores ok).
@@ -96,35 +96,35 @@ Create `src/features/settings/settings.test.ts`, `src/features/mascot/play-store
 
 - `settingsSchema.surprises: z.enum(['off','sometimes','often'])`, default `'sometimes'`, store `version: 3`, migration `2: (s) => ({ surprises: 'sometimes', ...s })`; partialize includes it. Export `SURPRISE_FREQUENCIES` from schema.
 - `useRoomStore.spend(n: number): boolean` — false and no change if `stars < n` or n ≤ 0.
-- `usePlayStore` key `mochi-play`, v1, `{ catchDay?: string; catchesToday: number }`; `recordCatch(now): boolean` (day via `dayKey`; resets count on new day; false at `MAX_CATCHES_PER_DAY`); `canCatch(now): boolean`.
+- `usePlayStore` key `miffy-play`, v1, `{ catchDay?: string; catchesToday: number }`; `recordCatch(now): boolean` (day via `dayKey`; resets count on new day; false at `MAX_CATCHES_PER_DAY`); `canCatch(now): boolean`.
 
 - [ ] Step 1: tests: `runMigrations({…v2 settings without surprises}, 2, 3, map)` passes `settingsSchema` with `surprises==='sometimes'` and keeps theme (export the migrations map as `SETTINGS_MIGRATIONS`);
       `spend(1)` at 0★ → false, stars 0; at 2★ two spends → true,true, third → false; `recordCatch` ×5 true, 6th false; next day (now + 24h) true again with count 1. Run → FAIL.
-- [ ] Step 2: implement; add `'mochi-play'` to `STORAGE_KEYS` and `usePlayStore.persist.rehydrate()` to `hydrateStores`. Run `pnpm test` → PASS (backup tests may enumerate keys: update expectations).
+- [ ] Step 2: implement; add `'miffy-play'` to `STORAGE_KEYS` and `usePlayStore.persist.rehydrate()` to `hydrateStores`. Run `pnpm test` → PASS (backup tests may enumerate keys: update expectations).
 
 ### Task 5: Room — wandering, petting, treats
 
-**Files:** Modify `src/app/_components/mochi-room.tsx`, `study-app.tsx`; Create `src/app/_components/mochi-room.test.tsx`
+**Files:** Modify `src/app/_components/miffy-room.tsx`, `study-app.tsx`; Create `src/app/_components/miffy-room.test.tsx`
 
-**Interfaces:** Consumes Task 1–4. `MochiRoom` keeps its props; it decides `walk` locally: when `state === 'idle'` and not reduced motion, an effect loops `nextWalk(x, Math.random)` → sets `{x, facing, walking}`; while walking, shown state is `walk`, else `state`. Wrapper style `left: ${x}%`, `transition: left ${durationMs}ms steps(${max(2, round(|Δ|/2))})`, canvas `scaleX(-1)` when facing left. Leaving idle stops at current x.
+**Interfaces:** Consumes Task 1–4. `MiffyRoom` keeps its props; it decides `walk` locally: when `state === 'idle'` and not reduced motion, an effect loops `nextWalk(x, Math.random)` → sets `{x, facing, walking}`; while walking, shown state is `walk`, else `state`. Wrapper style `left: ${x}%`, `transition: left ${durationMs}ms steps(${max(2, round(|Δ|/2))})`, canvas `scaleX(-1)` when facing left. Leaving idle stops at current x.
 
-- [ ] Step 1: tests (RTL): button "Pet Mochi" exists and click sets `useMascotStore.happyUntil > 0`; "Give a treat (1★)" disabled at 0★ with text "Earn a star first ♡"; with 2★ click → stars 1 and `munchUntil > 0`. Run → FAIL.
-- [ ] Step 2: implement: Mochi wrapped in `<button aria-label="Pet Mochi" className="… focus-visible:outline-…">`; on pet, show 2 pixel hearts (`animate-float-up`, new stepped keyframe in `globals.css`, hidden for reduced motion); treat button beside "Decorate". Run → PASS.
+- [ ] Step 1: tests (RTL): button "Pet Miffy" exists and click sets `useMascotStore.happyUntil > 0`; "Give a treat (1★)" disabled at 0★ with text "Earn a star first ♡"; with 2★ click → stars 1 and `munchUntil > 0`. Run → FAIL.
+- [ ] Step 2: implement: Miffy wrapped in `<button aria-label="Pet Miffy" className="… focus-visible:outline-…">`; on pet, show 2 pixel hearts (`animate-float-up`, new stepped keyframe in `globals.css`, hidden for reduced motion); treat button beside "Decorate". Run → PASS.
 - [ ] Step 3: screenshot home in 2 themes (strawberry, night), self-critique against frontend-design rules.
 
 ### Task 6: Surprise pop-up + settings + dev trigger
 
-**Files:** Create `src/features/mascot/components/mochi-surprise.tsx`, `mochi-surprise.test.tsx`; Modify `src/app/_components/app-providers.tsx`, `src/features/settings/components/settings-drawer.tsx`, `src/app/dev/components/_components/style-guide.tsx`
+**Files:** Create `src/features/mascot/components/miffy-surprise.tsx`, `miffy-surprise.test.tsx`; Modify `src/app/_components/app-providers.tsx`, `src/features/settings/components/settings-drawer.tsx`, `src/app/dev/components/_components/style-guide.tsx`
 
-**Interfaces (Produces):** `MochiSurprise({ rand?: () => number })` (rand default `Math.random`, used only in effects/handlers); `triggerSurprise(kind?: SurpriseKind)` exported from `mochi-surprise.tsx` via a tiny zustand store `useSurpriseStore { open: SurpriseKind | null; show(kind); close() }` (non-persisted, same file or `surprise-store.ts`).
+**Interfaces (Produces):** `MiffySurprise({ rand?: () => number })` (rand default `Math.random`, used only in effects/handlers); `triggerSurprise(kind?: SurpriseKind)` exported from `miffy-surprise.tsx` via a tiny zustand store `useSurpriseStore { open: SurpriseKind | null; show(kind); close() }` (non-persisted, same file or `surprise-store.ts`).
 
-- [ ] Step 1: tests (fake timers): `show('peekaboo')` renders dialog "mochi.exe", clicking the box Mochi is in (`aria-label="Catch Mochi"`) → +1★, text "Gotcha! +1★"; Esc closes; auto-close after `SURPRISE_IDLE_MS` for boop; with a focused `<input>` before show, `document.activeElement` is still the input after show; scheduler does not open while `dialog[open]` exists and opens after it is removed (advance 5 s checks). Run → FAIL.
-- [ ] Step 2: implement per spec "Surprise pop-ups" (5 s interval check, 30 s retry when blocked, `nextSurpriseAt` reset on frequency change and after each show; reads `useOnboardingStore.done`, `document.querySelector('dialog[open]')`, `document.hidden`). Fixed, centered, `pixel-box bg-paper`, `animate-pop` (none for reduced motion), `role="dialog" aria-modal="false" aria-labelledby`, polite live region "Mochi popped in!". Mount in `AppProviders` after `<SessionEffects/>`.
-- [ ] Step 3: settings drawer: section "Mochi" with radiogroup "Surprise pop-ups" Off / Sometimes / Often (same pattern as chime radios). Style guide: buttons to trigger each surprise kind.
+- [ ] Step 1: tests (fake timers): `show('peekaboo')` renders dialog "miffy.exe", clicking the box Miffy is in (`aria-label="Catch Miffy"`) → +1★, text "Gotcha! +1★"; Esc closes; auto-close after `SURPRISE_IDLE_MS` for boop; with a focused `<input>` before show, `document.activeElement` is still the input after show; scheduler does not open while `dialog[open]` exists and opens after it is removed (advance 5 s checks). Run → FAIL.
+- [ ] Step 2: implement per spec "Surprise pop-ups" (5 s interval check, 30 s retry when blocked, `nextSurpriseAt` reset on frequency change and after each show; reads `useOnboardingStore.done`, `document.querySelector('dialog[open]')`, `document.hidden`). Fixed, centered, `pixel-box bg-paper`, `animate-pop` (none for reduced motion), `role="dialog" aria-modal="false" aria-labelledby`, polite live region "Miffy popped in!". Mount in `AppProviders` after `<SessionEffects/>`.
+- [ ] Step 3: settings drawer: section "Miffy" with radiogroup "Surprise pop-ups" Off / Sometimes / Often (same pattern as chime radios). Style guide: buttons to trigger each surprise kind.
 - [ ] Step 4: `pnpm vitest run` → PASS; screenshot each kind, self-critique.
 
 ### Task 7: Docs, verification, commit
 
 - [ ] Update `docs/mascot.md` (states table, strawberry), `docs/architecture.md` (play store row, settings v3, surprise scheduler), `docs/decisions.md` (append: pop-ups during focus by Kenny's choice; strawberry; no stars for pets), `docs/progress.md` (M7 Playtime ✅, notes, branch now `main`).
 - [ ] `pnpm check` → all pass; `pnpm build` → success; `pnpm test:e2e` → pass (onboarding/existing specs still green with surprises; if a pop-up could intercept clicks in e2e, specs set `surprises: 'off'`).
-- [ ] Commit on `main`: `git add -A src docs e2e && git commit -m "Phase 6: Mochi playtime — wandering, petting, treats, surprise pop-ups"` (with Co-Authored-By line). Do not push without asking.
+- [ ] Commit on `main`: `git add -A src docs e2e && git commit -m "Phase 6: Miffy playtime — wandering, petting, treats, surprise pop-ups"` (with Co-Authored-By line). Do not push without asking.

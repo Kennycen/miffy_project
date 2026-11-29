@@ -45,6 +45,10 @@ describe('contextKey', () => {
     expect(contextKey(base)).not.toBe(contextKey({ ...base, course: 'CHEM' }));
     expect(contextKey(base)).not.toBe(contextKey({ ...base, exam: { name: 'Final', daysLeft: 9 } }));
   });
+  it('changes with the companion, so a swap stops reusing the old voice', () => {
+    expect(contextKey(base, 'hamster')).not.toBe(contextKey(base, 'miffy'));
+    expect(contextKey(base)).toBe(contextKey(base, 'miffy'));
+  });
   it('ignores the clock, mode and minutes', () => {
     expect(contextKey(base)).toBe(contextKey({ ...base, mode: 'short', localTime: 'x', minutesToday: 99 }));
   });

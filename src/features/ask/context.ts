@@ -1,4 +1,5 @@
 import { differenceInCalendarDays, format, parse } from 'date-fns';
+import { DEFAULT_COMPANION, type CompanionId } from '@/lib/companion-ids';
 import type { StudyContext } from '@/lib/gemini/api';
 import type { LinesCache } from './schema';
 
@@ -32,9 +33,11 @@ export function buildStudyContext(input: StudyInputs, now: number): StudyContext
   return ctx;
 }
 
-/** A batch of bubble lines is reused while the task, course and exam stay the same. */
-export function contextKey(ctx: StudyContext): string {
-  return JSON.stringify([ctx.task ?? '', ctx.course ?? '', ctx.exam?.name ?? '']);
+/** A batch of bubble lines is reused while the companion, task, course and exam stay the same. */
+export function contextKey(ctx: StudyContext, companion: CompanionId = DEFAULT_COMPANION): string {
+  const key = [ctx.task ?? '', ctx.course ?? '', ctx.exam?.name ?? ''];
+  // the bunny's key stays as before so saved batches keep working
+  return JSON.stringify(companion === DEFAULT_COMPANION ? key : [...key, companion]);
 }
 
 /** Ask for new lines only when the context changed or the batch is stale, and never more than every 10 min. */

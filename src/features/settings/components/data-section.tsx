@@ -4,7 +4,7 @@ import { useRef, useState } from 'react';
 import { PixelButton } from '@/components/ui/pixel-button';
 import { exportData, importData, resetData } from '@/lib/storage/backup';
 
-/** Back up, restore, or wipe everything Mochi stores in this browser. */
+/** Back up, restore, or wipe everything Miffy stores in this browser. */
 export function DataSection() {
   const fileRef = useRef<HTMLInputElement>(null);
   const [note, setNote] = useState<string | null>(null);
@@ -15,7 +15,7 @@ export function DataSection() {
     const blob = new Blob([JSON.stringify(backup, null, 2)], { type: 'application/json' });
     const a = document.createElement('a');
     a.href = URL.createObjectURL(blob);
-    a.download = `mochi-study-backup-${backup.exportedAt.slice(0, 10)}.json`;
+    a.download = `study-burrow-backup-${backup.exportedAt.slice(0, 10)}.json`;
     a.click();
     URL.revokeObjectURL(a.href);
     setNote('Backup downloaded.');

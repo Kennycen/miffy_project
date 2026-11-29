@@ -4,9 +4,9 @@ import { useEffect, useMemo, useState } from 'react';
 import { PixelCard } from '@/components/ui/pixel-card';
 import { deriveMascotState, pickMessage } from '@/features/mascot/state';
 import { useMascotStore } from '@/features/mascot/store';
-import { CHARACTER } from '@/features/mascot/character';
-import { MochiRoom } from './mochi-room';
-import { AskMochi, ASK_TITLE } from './ask-mochi';
+import { useCompanion } from '@/features/mascot/use-companion';
+import { MiffyRoom } from './miffy-room';
+import { AskMiffy, askTitle } from './ask-miffy';
 import { contextKey } from '@/features/ask/context';
 import { useAskStore } from '@/features/ask/store';
 import { useExamStore } from '@/features/exam/store';
@@ -33,7 +33,7 @@ function isTypingTarget(t: EventTarget | null): boolean {
   return t.isContentEditable || ['INPUT', 'TEXTAREA', 'SELECT'].includes(t.tagName);
 }
 
-/** The main study screen: Mochi's room, the timer, tasks, and the sound mixer. */
+/** The main study screen: Miffy's room, the timer, tasks, and the sound mixer. */
 export function StudyApp() {
   const timer = useTimer();
   const actions = useTimerStore.getState();
@@ -42,6 +42,7 @@ export function StudyApp() {
   const tasks = useTasksStore((s) => s.tasks);
   const exam = useExamStore((s) => s.exam);
   const smartLines = useSettingsStore((s) => s.smartLines);
+  const companion = useCompanion();
   const aiLines = useAskStore((s) => s.lines);
   const { celebrateUntil, waveUntil, happyUntil, munchUntil, override, at } = useMascotStore();
   const [rotate, setRotate] = useState(0);
@@ -116,25 +117,29 @@ export function StudyApp() {
 
   const activeTask = tasks.find((t) => t.id === timer.activeTaskId);
   // Gemini-written lines for this task/course/exam, if a batch exists and still fits (features/ask)
-  const aiKey = contextKey({
-    localTime: '',
-    mode: timer.mode,
-    status: timer.status,
-    task: activeTask?.title,
-    course: activeTask?.tag?.name,
-    exam: exam ? { name: exam.name, daysLeft: 0 } : undefined,
-    sessionsToday: 0,
-    minutesToday: 0,
-  });
+  const aiKey = contextKey(
+    {
+      localTime: '',
+      mode: timer.mode,
+      status: timer.status,
+      task: activeTask?.title,
+      course: activeTask?.tag?.name,
+      exam: exam ? { name: exam.name, daysLeft: 0 } : undefined,
+      sessionsToday: 0,
+      minutesToday: 0,
+    },
+    companion.id,
+  );
   const aiBatch = smartLines && aiLines?.contextKey === aiKey ? aiLines.lines : undefined;
 
   const message = useMemo(() => {
     if (override && override.until > now) return override.text;
-    if (mascotState === 'idle' && timer.status === 'paused') return pickMessage('paused', rotate);
+    if (mascotState === 'idle' && timer.status === 'paused')
+      return pickMessage('paused', rotate, undefined, companion.id);
     const pool =
       mascotState === 'focus' || mascotState === 'break' || mascotState === 'idle' ? aiBatch?.[mascotState] : undefined;
-    return pickMessage(mascotState, rotate + timer.cycleCount, pool);
-  }, [override, now, mascotState, timer.status, rotate, timer.cycleCount, aiBatch]);
+    return pickMessage(mascotState, rotate + timer.cycleCount, pool, companion.id);
+  }, [override, now, mascotState, timer.status, rotate, timer.cycleCount, aiBatch, companion.id]);
 
   const today = completedFocusToday(sessions, now);
   const minutesToday = today.reduce((m, s) => m + s.durationMs / 60_000, 0);
@@ -143,8 +148,8 @@ export function StudyApp() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">
       <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-8">
-          <PixelCard title={`${CHARACTER.name.toLowerCase()}.room`} icon="✿" bodyClassName="p-0" labelId="room-title">
-            <MochiRoom
+          <PixelCard title={`${companion.name.toLowerCase()}.room`} icon="✿" bodyClassName="p-0" labelId="room-title">
+            <MiffyRoom
               state={mascotState}
               message={message}
               sessionsToday={today.length}
@@ -184,8 +189,8 @@ export function StudyApp() {
         </div>
 
         <div className="flex flex-col gap-8">
-          <PixelCard title={ASK_TITLE} icon="?" labelId="ask-title">
-            <AskMochi />
+          <PixelCard title={askTitle(companion.name)} icon="?" labelId="ask-title">
+            <AskMiffy />
           </PixelCard>
           <PixelCard title="sounds.mix" icon="♪" labelId="sounds-title">
             <AmbientMixer />

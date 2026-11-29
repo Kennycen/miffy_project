@@ -15,7 +15,7 @@ const WINDOWS: Record<Exclude<SurpriseFrequency, 'off'>, [number, number]> = {
   often: [5 * MIN, 12 * MIN],
 };
 
-/** When Mochi should pop in next, or null when surprises are off. */
+/** When Miffy should pop in next, or null when surprises are off. */
 export function nextSurpriseAt(now: number, frequency: SurpriseFrequency, rand: () => number): number | null {
   if (frequency === 'off') return null;
   const [lo, hi] = WINDOWS[frequency];

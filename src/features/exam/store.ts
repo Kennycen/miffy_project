@@ -21,7 +21,7 @@ export const useExamStore = create<ExamStore>()(
     }),
     {
       ...persistOptions<ExamStore, ExamState>({
-        name: 'mochi-exam',
+        name: 'miffy-exam',
         version: 1,
         schema: examStateSchema,
         partialize: ({ exam }) => ({ exam }),

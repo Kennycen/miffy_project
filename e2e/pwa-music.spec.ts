@@ -6,7 +6,7 @@ test('works without Spotify configured', async ({ request, page }) => {
 
   await page.goto('/');
   await page.evaluate(() =>
-    localStorage.setItem('mochi-onboarding', JSON.stringify({ state: { done: true }, version: 1 })),
+    localStorage.setItem('miffy-onboarding', JSON.stringify({ state: { done: true }, version: 1 })),
   );
   await page.reload();
   await page.getByRole('radio', { name: 'Spotify' }).click();
@@ -20,7 +20,7 @@ test('works without Spotify configured', async ({ request, page }) => {
 
 test('is installable: manifest, icons, service worker', async ({ request, page }) => {
   const manifest = await (await request.get('/manifest.webmanifest')).json();
-  expect(manifest).toMatchObject({ name: 'Mochi Study', display: 'standalone', start_url: '/' });
+  expect(manifest).toMatchObject({ name: 'Study Burrow', display: 'standalone', start_url: '/' });
   for (const icon of manifest.icons) expect((await request.get(icon.src)).ok()).toBe(true);
   await page.goto('/');
   await expect

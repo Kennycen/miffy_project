@@ -3,7 +3,6 @@
 import { useEffect, useState } from 'react';
 import { ChatPanel } from '@/features/ask/components/chat-panel';
 import { readStudyContext } from '@/features/ask/read-context';
-import { CHARACTER } from '@/features/mascot/character';
 import { Mascot } from '@/features/mascot/components/mascot';
 import type { MascotState } from '@/features/mascot/sprites';
 import { useMascotStore } from '@/features/mascot/store';
@@ -12,10 +11,10 @@ const THINK_MS = 60_000;
 const HAPPY_MS = 1500;
 
 /**
- * Ask Mochi window: the chat (features/ask) plus a little Mochi who reads while she thinks
+ * Ask Miffy window: the chat (features/ask) plus a little Miffy who reads while she thinks
  * and hops when the answer lands. Her room's speech bubble follows along.
  */
-export function AskMochi() {
+export function AskMiffy() {
   const [avatar, setAvatar] = useState<MascotState>('idle');
 
   useEffect(() => {
@@ -49,4 +48,4 @@ export function AskMochi() {
   );
 }
 
-export const ASK_TITLE = `ask.${CHARACTER.name.toLowerCase()}`;
+export const askTitle = (name: string) => `ask.${name.toLowerCase()}`;

@@ -21,7 +21,7 @@ import {
 } from '../surprise';
 import { useSurpriseStore } from '../surprise-store';
 import { Mascot, SpeechBubble } from './mascot';
-import { CHARACTER } from '../character';
+import { useCompanion } from '../use-companion';
 
 const CHECK_EVERY_MS = 5000;
 const RETRY_BLOCKED_MS = 30_000;
@@ -37,10 +37,10 @@ const OPENING: Record<SurpriseKind, string> = {
 };
 
 /**
- * Mochi pops into the middle of the screen now and then (Settings → Mochi).
+ * The companion pops into the middle of the screen now and then (Settings → Companion).
  * Mounted once in the app shell; never takes focus and never shows over a dialog.
  */
-export function MochiSurprise({ rand = Math.random }: { rand?: () => number }) {
+export function MiffySurprise({ rand = Math.random }: { rand?: () => number }) {
   const frequency = useSettingsStore((s) => s.surprises);
   const open = useSurpriseStore((s) => s.open);
   const [round, setRound] = useState(0);
@@ -74,6 +74,7 @@ export function MochiSurprise({ rand = Math.random }: { rand?: () => number }) {
 }
 
 function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number }) {
+  const { name } = useCompanion();
   const reduced = useReducedMotion();
   const close = useSurpriseStore((s) => s.close);
   const [text, setText] = useState(OPENING[kind]);
@@ -125,7 +126,7 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
     setDone(true);
   };
 
-  const catchMochi = () => {
+  const catchMiffy = () => {
     const now = Date.now();
     if (usePlayStore.getState().recordCatch(now)) {
       useRoomStore.getState().earn(1);
@@ -136,7 +137,7 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
   return (
     <div className="pointer-events-none fixed inset-0 z-40 grid place-items-center p-4">
       <p className="sr-only" aria-live="polite">
-        {CHARACTER.name} popped in!
+        {name} popped in!
       </p>
       <div
         role="dialog"
@@ -146,7 +147,7 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
       >
         <header className="flex items-center justify-between border-b-4 border-line bg-accent px-3 py-1.5 text-accent-text">
           <h2 id="surprise-title" className="font-pixel text-base leading-none">
-            {CHARACTER.name.toLowerCase()}.exe
+            {name.toLowerCase()}.exe
           </h2>
           <button
             type="button"
@@ -162,7 +163,7 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
           <SpeechBubble text={text} />
 
           <div className="relative pixel-inset h-56 w-full overflow-hidden">
-            {/* a tiny stage that matches Mochi's room */}
+            {/* a tiny stage that matches Miffy's room */}
             <div aria-hidden className="absolute inset-0 flex flex-col">
               <div className="h-1/3" style={{ background: 'var(--sky-1)' }} />
               <div className="h-1/3" style={{ background: 'var(--sky-2)' }} />
@@ -176,8 +177,8 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
                   <button
                     key={i}
                     type="button"
-                    aria-label={i === slot ? `Catch ${CHARACTER.name}` : 'Empty burrow'}
-                    onClick={i === slot ? catchMochi : undefined}
+                    aria-label={i === slot ? `Catch ${name}` : 'Empty burrow'}
+                    onClick={i === slot ? catchMiffy : undefined}
                     className="absolute bottom-3 h-32 w-20 -translate-x-1/2 cursor-pointer sm:w-24"
                     style={{ left }}
                   >

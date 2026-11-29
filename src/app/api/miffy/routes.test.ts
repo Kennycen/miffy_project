@@ -40,7 +40,7 @@ const context = {
 let ip = 0;
 function req(body: unknown, rawBody?: string) {
   ip += 1;
-  return new Request('http://localhost/api/mochi/x', {
+  return new Request('http://localhost/api/miffy/x', {
     method: 'POST',
     headers: { 'content-type': 'application/json', 'x-forwarded-for': `10.0.0.${ip}` },
     body: rawBody ?? JSON.stringify(body),
@@ -59,7 +59,7 @@ beforeEach(() => {
 });
 afterEach(() => vi.unstubAllEnvs());
 
-describe('GET /api/mochi/status', () => {
+describe('GET /api/miffy/status', () => {
   it('reports enabled when a key is set', async () => {
     expect(await (await status()).json()).toEqual({ enabled: true });
   });
@@ -69,7 +69,7 @@ describe('GET /api/mochi/status', () => {
   });
 });
 
-describe('POST /api/mochi/chat', () => {
+describe('POST /api/miffy/chat', () => {
   it('streams the answer as plain text', async () => {
     sdk.generateContentStream.mockResolvedValue(chunks('Osmosis is ', 'water moving ♡'));
     const res = await chat(req(chatBody));
@@ -82,15 +82,25 @@ describe('POST /api/mochi/chat', () => {
     expect(call.config.systemInstruction).toContain('Read ch. 4');
   });
 
-  it('maps Mochi turns to the model role', async () => {
+  it('maps Miffy turns to the model role', async () => {
     sdk.generateContentStream.mockResolvedValue(chunks('ok'));
     const messages = [
       { role: 'user', text: 'hi' },
-      { role: 'mochi', text: 'hello ♡' },
+      { role: 'miffy', text: 'hello ♡' },
       { role: 'user', text: 'quiz me' },
     ];
     await (await chat(req({ messages, context }))).text();
     expect(sdk.generateContentStream.mock.calls[0][0].contents[1].role).toBe('model');
+  });
+
+  it("speaks as the picked companion (Pip's persona for the hamster)", async () => {
+    sdk.generateContentStream.mockResolvedValue(chunks('squeak'));
+    await (await chat(req({ ...chatBody, companion: 'hamster' }))).text();
+    expect(sdk.generateContentStream.mock.calls[0][0].config.systemInstruction).toContain('Pip');
+  });
+
+  it('rejects an unknown companion', async () => {
+    expect((await chat(req({ ...chatBody, companion: '../../etc/passwd' }))).status).toBe(400);
   });
 
   it('returns 503 without a key', async () => {
@@ -109,7 +119,7 @@ describe('POST /api/mochi/chat', () => {
       undefined,
     ],
     ['a message over 1000 chars', { messages: [{ role: 'user', text: 'x'.repeat(1001) }], context }, undefined],
-    ['last turn not from the user', { messages: [{ role: 'mochi', text: 'hi' }], context }, undefined],
+    ['last turn not from the user', { messages: [{ role: 'miffy', text: 'hi' }], context }, undefined],
     ['missing context', { messages: chatBody.messages }, undefined],
   ])('returns 400 for %s and never calls Gemini', async (_name, body, raw) => {
     const res = await chat(req(body, raw));
@@ -120,7 +130,7 @@ describe('POST /api/mochi/chat', () => {
   it('limits one visitor to 6 questions a minute', async () => {
     sdk.generateContentStream.mockImplementation(async () => chunks('ok'));
     const fixed = () =>
-      new Request('http://localhost/api/mochi/chat', {
+      new Request('http://localhost/api/miffy/chat', {
         method: 'POST',
         headers: { 'x-forwarded-for': '9.9.9.9' },
         body: JSON.stringify(chatBody),
@@ -150,7 +160,7 @@ describe('POST /api/mochi/chat', () => {
   });
 });
 
-describe('POST /api/mochi/lines', () => {
+describe('POST /api/miffy/lines', () => {
   it('returns a cleaned batch of lines', async () => {
     sdk.generateContent.mockResolvedValue({
       text: JSON.stringify({ focus: [' Go go! ', 'Ch. 4 is cozy'], break: ['Stretch~'], idle: ['Ready?'] }),
@@ -161,6 +171,12 @@ describe('POST /api/mochi/lines', () => {
       lines: { focus: ['Go go!', 'Ch. 4 is cozy'], break: ['Stretch~'], idle: ['Ready?'] },
     });
     expect(sdk.generateContent.mock.calls[0][0].config.responseMimeType).toBe('application/json');
+  });
+
+  it("writes lines in the picked companion's voice", async () => {
+    sdk.generateContent.mockResolvedValue({ text: JSON.stringify({ focus: ['a'], break: ['b'], idle: ['c'] }) });
+    await lines(req({ context, companion: 'hamster' }));
+    expect(sdk.generateContent.mock.calls[0][0].config.systemInstruction).toContain('Pip');
   });
 
   it('returns 502 when the model sends junk', async () => {
@@ -175,7 +191,7 @@ describe('POST /api/mochi/lines', () => {
   it('allows one batch per visitor every 5 minutes', async () => {
     sdk.generateContent.mockResolvedValue({ text: JSON.stringify({ focus: ['a'], break: ['b'], idle: ['c'] }) });
     const fixed = () =>
-      new Request('http://localhost/api/mochi/lines', {
+      new Request('http://localhost/api/miffy/lines', {
         method: 'POST',
         headers: { 'x-forwarded-for': '8.8.8.8' },
         body: JSON.stringify({ context }),

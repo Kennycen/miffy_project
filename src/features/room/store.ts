@@ -51,7 +51,7 @@ export const useRoomStore = create<RoomStore>()(
     }),
     {
       ...persistOptions<RoomStore, RoomState>({
-        name: 'mochi-room',
+        name: 'miffy-room',
         version: 1,
         schema: roomStateSchema,
         partialize: ({ stars, owned, placed }) => ({ stars, owned, placed }),

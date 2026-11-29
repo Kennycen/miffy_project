@@ -1,13 +1,18 @@
-/* Mochi Study service worker: offline app shell + audio cached on first use.
+/* Study Burrow service worker: offline app shell + audio cached on first use.
    Hand-written (no build plugin) so it works with Turbopack. Bump VERSION to invalidate. */
 const VERSION = 'v1';
-const SHELL = `mochi-shell-${VERSION}`;
-const AUDIO = `mochi-audio-${VERSION}`;
-const ASSETS = `mochi-assets-${VERSION}`;
+const SHELL = `miffy-shell-${VERSION}`;
+const AUDIO = `miffy-audio-${VERSION}`;
+const ASSETS = `miffy-assets-${VERSION}`;
 const PRECACHE = ['/', '/stats', '/manifest.webmanifest', '/icon.svg', '/icons/icon-192.png'];
 
 self.addEventListener('install', (event) => {
-  event.waitUntil(caches.open(SHELL).then((c) => c.addAll(PRECACHE)).then(() => self.skipWaiting()));
+  event.waitUntil(
+    caches
+      .open(SHELL)
+      .then((c) => c.addAll(PRECACHE))
+      .then(() => self.skipWaiting()),
+  );
 });
 
 self.addEventListener('activate', (event) => {

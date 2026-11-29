@@ -1,6 +1,6 @@
 /* Theme tokens. Every UI color comes from here; switch with <html data-theme="…">.
    To add a theme: add a block below, add its id to THEMES in features/settings/schema.ts,
-   and a swatch in features/settings/components/theme-picker.tsx. Mochi's palette never changes. */
+   and a swatch in features/settings/components/theme-picker.tsx. Miffy's palette never changes. */
 :root,
 [data-theme='strawberry'] {
   --bg: #ffeef2;

@@ -34,6 +34,6 @@ export const ANIMATIONS: Record<MascotState, Animation> = {
 };
 
 export const FLOWER_STAGES = flower;
-/** 16x16 treat Mochi munches. */
+/** 16x16 treat Miffy munches. */
 export const STRAWBERRY = strawberry;
 export const SPRITE_SIZE = 32;

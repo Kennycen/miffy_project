@@ -2,15 +2,12 @@
 
 import { useEffect, useRef, useState, type ReactNode } from 'react';
 import { PixelButton } from '@/components/ui/pixel-button';
-import { CHARACTER } from '@/features/mascot/character';
+import { currentCompanion, useCompanion } from '@/features/mascot/use-companion';
 import { MAX_TURNS, MESSAGE_MAX_CHARS, type StudyContext } from '@/lib/gemini/api';
 import { streamChat } from '../client';
 import type { AskError, ChatMessage } from '../schema';
 import { useAskStore } from '../store';
 import { RichText } from './rich-text';
-
-const name = CHARACTER.name;
-const They = CHARACTER.pronouns.subject.replace(/^./, (c) => c.toUpperCase());
 
 /** Kind words for every way an answer can fail. */
 export const ERROR_COPY: Record<AskError, string> = {
@@ -18,7 +15,7 @@ export const ERROR_COPY: Record<AskError, string> = {
   upstream: 'My thinking cap slipped off. Could you ask again?',
   offline: 'I can’t reach the internet right now. Check your connection?',
   interrupted: 'Oops, I got cut off there.',
-  not_configured: `Ask ${name} isn’t switched on yet.`,
+  not_configured: 'Chat isn’t switched on yet.',
   bad_request: 'Hmm, I couldn’t read that one. Try a shorter question?',
 };
 
@@ -36,7 +33,7 @@ function history(messages: ChatMessage[]) {
     .filter((m) => !m.error && m.text.trim())
     .slice(-MAX_TURNS)
     .map((m) => ({ role: m.role, text: m.text.slice(0, MESSAGE_MAX_CHARS) }));
-  while (turns.length > 1 && turns[0].role === 'mochi') turns.shift();
+  while (turns.length > 1 && turns[0].role === 'miffy') turns.shift();
   return turns;
 }
 
@@ -56,11 +53,13 @@ async function askQuestion(
   const now = Date.now();
   store.add({ role: 'user', text }, now);
   const turns = history(useAskStore.getState().messages);
-  const id = store.add({ role: 'mochi', text: '' }, now + 1);
+  const id = store.add({ role: 'miffy', text: '' }, now + 1);
   useAskStore.setState({ streaming: true });
   onThinkingChange?.(true);
-  const result = await streamChat({ messages: turns, context: getContext() }, ctrl.signal, (chunk) =>
-    useAskStore.getState().append(id, chunk),
+  const result = await streamChat(
+    { messages: turns, context: getContext(), companion: currentCompanion().id },
+    ctrl.signal,
+    (chunk) => useAskStore.getState().append(id, chunk),
   );
   const answer = useAskStore.getState().messages.find((m) => m.id === id);
   if (!result.ok) store.fail(id, result.error);
@@ -70,6 +69,7 @@ async function askQuestion(
 }
 
 function Thinking() {
+  const { name } = useCompanion();
   return (
     <span className="inline-flex items-center gap-1.5 py-1" role="status">
       <span className="sr-only">{name} is thinking</span>
@@ -86,6 +86,7 @@ function Thinking() {
 }
 
 function Bubble({ msg, thinking }: { msg: ChatMessage; thinking: boolean }) {
+  const { name } = useCompanion();
   if (msg.role === 'user') {
     return (
       <li className="flex justify-end">
@@ -120,8 +121,10 @@ export interface ChatPanelProps {
   onThinkingChange?: (thinking: boolean, ok?: boolean) => void;
 }
 
-/** Ask Mochi: a small chat where answers stream in, in the mascot's own voice. */
+/** Ask Miffy: a small chat where answers stream in, in the mascot's own voice. */
 export function ChatPanel({ getContext, avatar, onThinkingChange }: ChatPanelProps) {
+  const { name, pronouns } = useCompanion();
+  const They = pronouns.subject.replace(/^./, (c) => c.toUpperCase());
   const messages = useAskStore((s) => s.messages);
   const enabled = useAskStore((s) => s.enabled);
   const streaming = useAskStore((s) => s.streaming);

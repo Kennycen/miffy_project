@@ -13,10 +13,6 @@ describe('CHARACTER', () => {
   it('is the single source of speech lines', () => {
     expect(MESSAGES).toBe(CHARACTER.lines);
   });
-
-  it('names the app after the character', () => {
-    expect(CHARACTER.appName).toContain(CHARACTER.name);
-  });
 });
 
 describe('pickMessage with AI lines', () => {

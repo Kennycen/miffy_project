@@ -10,7 +10,7 @@ type OnboardingStore = OnboardingState & { finish: () => void; restart: () => vo
 export const useOnboardingStore = create<OnboardingStore>()(
   persist((set) => ({ done: false, finish: () => set({ done: true }), restart: () => set({ done: false }) }), {
     ...persistOptions<OnboardingStore, OnboardingState>({
-      name: 'mochi-onboarding',
+      name: 'miffy-onboarding',
       version: 1,
       schema,
       partialize: ({ done }) => ({ done }),

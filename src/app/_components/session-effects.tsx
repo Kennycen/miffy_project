@@ -56,7 +56,7 @@ export function SessionEffects() {
         }
       }
     } else if (event.kind === 'abandoned' && event.mode === 'focus') {
-      mascot.say(pickMessage('abandoned', 0), now);
+      mascot.say(pickMessage('abandoned', 0, undefined, useSettingsStore.getState().companion), now);
     }
   }, [signal]);
 

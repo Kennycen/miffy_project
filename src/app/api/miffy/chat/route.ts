@@ -1,6 +1,6 @@
 import { chatRequestSchema } from '@/lib/gemini/api';
 import { parseBody } from '@/lib/gemini/parse';
-import { readPersona } from '@/lib/gemini/persona';
+import { PERSONA_FILES, readPersona } from '@/lib/gemini/persona';
 import { buildSystemPrompt } from '@/lib/gemini/prompt';
 import { createRateLimiter } from '@/lib/gemini/rate-limit';
 import { classifyError, errorResponse, geminiClient, geminiConfig, visitorKey } from '@/lib/gemini/server';
@@ -11,7 +11,7 @@ const limiter = createRateLimiter([
   { windowMs: 86_400_000, max: 60 },
 ]);
 
-/** Ask Mochi: streams her answer back as plain text, chunk by chunk. */
+/** Ask the companion: streams the answer back as plain text, chunk by chunk, in the picked companion's voice. */
 export async function POST(request: Request) {
   const config = geminiConfig();
   if (!config) return errorResponse('not_configured');
@@ -19,13 +19,17 @@ export async function POST(request: Request) {
   if (!body) return errorResponse('bad_request');
   if (!limiter.hit(visitorKey(request.headers), Date.now())) return errorResponse('rate_limited');
 
-  const systemInstruction = buildSystemPrompt(await readPersona(), body.context, 'chat');
+  const systemInstruction = buildSystemPrompt(
+    await readPersona(PERSONA_FILES[body.companion], body.companion),
+    body.context,
+    'chat',
+  );
   let iterator: AsyncIterator<{ text?: string }>;
   let first: IteratorResult<{ text?: string }>;
   try {
     const stream = await geminiClient(config.apiKey).models.generateContentStream({
       model: config.model,
-      contents: body.messages.map((m) => ({ role: m.role === 'mochi' ? 'model' : 'user', parts: [{ text: m.text }] })),
+      contents: body.messages.map((m) => ({ role: m.role === 'miffy' ? 'model' : 'user', parts: [{ text: m.text }] })),
       config: { systemInstruction, maxOutputTokens: 1024, temperature: 0.8, abortSignal: request.signal },
     });
     iterator = stream[Symbol.asyncIterator]();

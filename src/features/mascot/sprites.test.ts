@@ -4,7 +4,7 @@ import { LEGEND } from '@/lib/sprites/palette';
 import { parseFrame, SpriteError, validateFrame } from '@/lib/sprites/parse';
 import { backingScale } from '@/lib/sprites/render';
 
-describe('Mochi sprites', () => {
+describe('Miffy sprites', () => {
   for (const [state, anim] of Object.entries(ANIMATIONS)) {
     it(`${state}: every frame is 32x32 and uses only legend chars`, () => {
       expect(anim.frames.length).toBeGreaterThanOrEqual(2);
@@ -26,10 +26,10 @@ describe('Mochi sprites', () => {
     for (const s of ['walk', 'happy', 'munch', 'peek']) expect(ANIMATIONS).toHaveProperty(s);
   });
 
-  it('uses at most 6 colors per sprite', () => {
+  it('uses at most 8 colors per sprite', () => {
     for (const anim of Object.values(ANIMATIONS)) {
       const colors = new Set(anim.frames.flat().join('').replaceAll('.', ''));
-      expect(colors.size).toBeLessThanOrEqual(6);
+      expect(colors.size).toBeLessThanOrEqual(8);
     }
   });
 });

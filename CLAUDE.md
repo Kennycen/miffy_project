@@ -1,7 +1,7 @@
-# Mochi Study — agent guide
+# Study Burrow — agent guide
 
-Cozy pixel-art study web app for college students: Pomodoro timer, task list, and **Mochi**, an
-original white bunny mascot (upright ears, sage scarf) that reacts to study sessions. Local-first (localStorage), no account.
+Cozy pixel-art study web app for college students: Pomodoro timer, task list, and **Miffy**, an
+white bunny mascot Miffy (tall upright ears, blue dress, white hands) that reacts to study sessions. Local-first (localStorage), no account.
 
 **Start every session by reading [docs/progress.md](docs/progress.md)** (current phase, what's next),
 then the doc for the area you touch. Update `docs/progress.md` before you finish a milestone.
@@ -10,8 +10,9 @@ then the doc for the area you touch. Update `docs/progress.md` before you finish
 
 This repo runs Next 16 (App Router, Turbopack, `cacheComponents`, React 19, Tailwind v4). APIs and
 conventions differ from training data: read the matching guide in `node_modules/next/dist/docs/`
-before writing Next-specific code, and heed deprecation notices. `agentRules: false` in
-`next.config.ts` stops `next dev` from re-creating AGENTS.md; this file is the only agent guide.
+before writing Next-specific code, and heed deprecation notices. This file is the only agent guide:
+`next.config.ts` keeps `agentRules` and `experimental.agentFeedback` off so `next dev` never writes
+an AGENTS.md. If one shows up, a flag was turned back on.
 
 ## Commands (pnpm, Node 20+)
 
@@ -35,20 +36,21 @@ src/
     themes.css            per-theme CSS variables ([data-theme="…"])
     icon.svg              favicon (file convention)
     _components/          shell (app-providers, app-header, session-effects, hydrate-stores)
-                          + compositions across features (study-app, mochi-room)
+                          + compositions across features (study-app, miffy-room)
     stats/  api/spotify/  routes (stats page; PKCE route handlers)
-    api/mochi/            Gemini route handlers: status, chat (stream), lines
+    api/miffy/            Gemini route handlers: status, chat (stream), lines
     dev/components/       style guide route (+ private _components/)
   features/<name>/        one folder per feature, owns its UI + state + schema + tests
     timer/                engine.ts (pure), store.ts, use-timer.ts, schema.ts, components/
     mascot/               sprites/ (string-array frames), state.ts, store.ts (reactions)
-    mascot/character.ts   the mascot's name, labels, lines (swap the animal here + sprites)
-    ask/                  Ask Mochi chat + Gemini bubble lines (client side)
+    mascot/character.ts   the bunny's name, labels, lines
+    mascot/companions.ts  companion registry (bunny + mascot/hamster/ = Pip); pick = settings.companion
+    ask/                  Ask Miffy chat + Gemini bubble lines (client side)
     tasks/ settings/ stats/ sound/ room/ exam/ music/ onboarding/
   proxy.ts                404s /dev/* in production
   components/ui/          shared pixel UI kit (pixel-button, pixel-card, pixel-modal, …)
   lib/                    helpers: storage/ (persist, backup), sprites/, audio/, spotify/, gemini/, hooks/
-prompts/mochi-persona.md  hand-written AI persona (Kenny edits; see docs/ai.md)
+prompts/<id>-persona.md   hand-written AI personas, one per companion (Kenny edits; see docs/ai.md)
 e2e/                      Playwright specs        docs/   project memory (see below)
 ```
 
@@ -70,7 +72,9 @@ Rules: features may import `components/ui` and `lib`, never another feature's co
   `prefers-reduced-motion`. All colors come from theme tokens (`bg-paper`, `text-text-soft`, …).
 - **Themes:** strawberry, matcha, blueberry, lavender, lemon, night. Add one in `themes.css` +
   `THEMES` (`features/settings/schema.ts`) + `THEME_INFO` (`theme-picker.tsx`).
-- **Mascot:** Mochi is ORIGINAL. Never draw or imitate existing characters (e.g. Miffy, Sanrio).
+- **Mascot:** Miffy — white bunny, tall plain ears (no bow), dot eyes, "x" mouth, blue dress, small white hands at her sides.
+- **Companions:** users swap the room's companion (bunny or Pip the hamster) in Settings. Add one via
+  docs/mascot.md "Add a companion"; every companion must be an original design. App name lives in `lib/brand.ts`.
   Sprites are 32x32 string arrays, 6-color legend in `lib/sprites/palette.ts`; see docs/mascot.md.
 - **Copy:** kind, never shaming; sentence case; plain verbs. A11y: real buttons, visible focus,
   live region for completion, keyboard Space/S/R.
@@ -99,8 +103,8 @@ Rules: features may import `components/ui` and `lib`, never another feature's co
 - [docs/roadmap.md](docs/roadmap.md): phases, scope, acceptance criteria, allowed stack.
 - [docs/architecture.md](docs/architecture.md): data flow, stores, timer, persistence, theming.
 - [docs/decisions.md](docs/decisions.md): why things are the way they are. Append, don't rewrite.
-- [docs/mascot.md](docs/mascot.md): Mochi's design spec, sprite workflow, and "make it a different animal".
-- [docs/ai.md](docs/ai.md): Ask Mochi / Gemini setup, quotas, prompt assembly, persona file.
+- [docs/mascot.md](docs/mascot.md): Miffy's design spec, sprite workflow, and "make it a different animal".
+- [docs/ai.md](docs/ai.md): Ask Miffy / Gemini setup, quotas, prompt assembly, persona file.
 
 ## Git
 

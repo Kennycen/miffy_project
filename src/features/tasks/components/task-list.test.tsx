@@ -37,7 +37,7 @@ describe('TaskList', () => {
     await user.type(screen.getByLabelText('New task'), '   {Enter}');
     expect(useTasksStore.getState().tasks).toHaveLength(0);
     await user.type(screen.getByLabelText('New task'), 'Essay outline{Enter}');
-    expect(JSON.parse(localStorage.getItem('mochi-tasks')!).state.tasks[0].title).toBe('Essay outline');
+    expect(JSON.parse(localStorage.getItem('miffy-tasks')!).state.tasks[0].title).toBe('Essay outline');
   });
 
   it('reorders tasks', () => {

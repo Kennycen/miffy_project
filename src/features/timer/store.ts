@@ -82,7 +82,7 @@ export const useTimerStore = create<TimerStore>()(
     },
     {
       ...persistOptions<TimerStore, TimerState>({
-        name: 'mochi-timer',
+        name: 'miffy-timer',
         version: 1,
         schema: timerStateSchema,
         partialize: pick,

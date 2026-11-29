@@ -15,7 +15,7 @@ beforeEach(() =>
 );
 
 describe('petting', () => {
-  it('a pet makes Mochi happy for 1.5 s', () => {
+  it('a pet makes Miffy happy for 1.5 s', () => {
     expect(useMascotStore.getState().pet(10_000)).toBe('happy');
     expect(useMascotStore.getState().happyUntil).toBe(11_500);
   });
@@ -37,7 +37,7 @@ describe('petting', () => {
 });
 
 describe('treats', () => {
-  it('feeding makes Mochi munch for 3 s with a treat line', () => {
+  it('feeding makes Miffy munch for 3 s with a treat line', () => {
     useMascotStore.getState().feed(5000);
     const s = useMascotStore.getState();
     expect(s.munchUntil).toBe(8000);

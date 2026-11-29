@@ -5,10 +5,10 @@ beforeEach(() => useAskStore.setState({ messages: [], lines: undefined }));
 
 describe('useAskStore', () => {
   it('adds messages and appends streamed text to one', () => {
-    const id = useAskStore.getState().add({ role: 'mochi', text: '' }, 1);
+    const id = useAskStore.getState().add({ role: 'miffy', text: '' }, 1);
     useAskStore.getState().append(id, 'Hello ');
     useAskStore.getState().append(id, 'there');
-    expect(useAskStore.getState().messages[0]).toMatchObject({ id, role: 'mochi', text: 'Hello there' });
+    expect(useAskStore.getState().messages[0]).toMatchObject({ id, role: 'miffy', text: 'Hello there' });
   });
 
   it('keeps only the last 30 messages', () => {
@@ -20,7 +20,7 @@ describe('useAskStore', () => {
   });
 
   it('marks a message as failed', () => {
-    const id = useAskStore.getState().add({ role: 'mochi', text: '' }, 1);
+    const id = useAskStore.getState().add({ role: 'miffy', text: '' }, 1);
     useAskStore.getState().fail(id, 'rate_limited');
     expect(useAskStore.getState().messages[0].error).toBe('rate_limited');
   });

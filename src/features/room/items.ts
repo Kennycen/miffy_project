@@ -3,7 +3,7 @@ import type { RoomSpriteId } from './sprites';
 /**
  * Shop catalog. Every item has one fixed slot in the room (the grid is fixed so the
  * scene always looks tidy): `x` = % from the left edge, `y` = px from the bottom,
- * `layer` decides draw order (rug under Mochi, everything else around her).
+ * `layer` decides draw order (rug under Miffy, everything else around her).
  */
 export interface RoomItem {
   id: string;

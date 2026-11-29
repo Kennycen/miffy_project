@@ -1,14 +1,23 @@
 'use client';
 
-import { CHARACTER } from '../character';
-import { ANIMATIONS, type MascotState } from '../sprites';
+import type { MascotState } from '../sprites';
+import { useCompanion } from '../use-companion';
 import { SpriteCanvas } from './sprite-canvas';
 import { useFrameTicker } from '../use-frame-ticker';
 
+/** The picked companion playing one animation. */
 export function Mascot({ state, scale = 4 }: { state: MascotState; scale?: number }) {
-  const anim = ANIMATIONS[state];
-  const frame = useFrameTicker(anim.frames.length, anim.fps, state);
-  return <SpriteCanvas frame={anim.frames[frame]} scale={scale} label={CHARACTER.labels[state]} />;
+  const companion = useCompanion();
+  const anim = companion.animations[state];
+  const frame = useFrameTicker(anim.frames.length, anim.fps, `${companion.id}:${state}`);
+  return (
+    <SpriteCanvas
+      frame={anim.frames[frame % anim.frames.length]}
+      legend={companion.palette}
+      scale={scale}
+      label={companion.labels[state]}
+    />
+  );
 }
 
 /** Comic speech bubble in pixel style; announced politely to screen readers. */

@@ -1,7 +1,9 @@
 .next
 node_modules
 pnpm-lock.yaml
-src/components/mascot/sprites/*.ts
+# sprite frames are hand-aligned string grids
+src/features/mascot/sprites/*.ts
+src/features/mascot/hamster/sprites/*.ts
 
 # hand-written AI persona: keep exactly as written
 prompts/

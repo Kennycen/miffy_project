@@ -13,7 +13,7 @@ export async function requestNotificationPermission(): Promise<boolean> {
 export function notify(title: string, body: string): void {
   if (!notificationsSupported() || Notification.permission !== 'granted') return;
   try {
-    new Notification(title, { body, icon: '/icon.svg', tag: 'mochi-timer' });
+    new Notification(title, { body, icon: '/icon.svg', tag: 'miffy-timer' });
   } catch {
     // some mobile browsers only allow notifications from a service worker
   }

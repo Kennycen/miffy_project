@@ -1,11 +1,11 @@
 import type { MetadataRoute } from 'next';
-import { CHARACTER } from '@/features/mascot/character';
+import { APP_NAME, APP_SHORT_NAME } from '@/lib/brand';
 
 export default function manifest(): MetadataRoute.Manifest {
   return {
-    name: CHARACTER.appName,
-    short_name: CHARACTER.name,
-    description: `A cozy pixel study timer with ${CHARACTER.name} the ${CHARACTER.species}.`,
+    name: APP_NAME,
+    short_name: APP_SHORT_NAME,
+    description: 'A cozy pixel study timer with a little study companion.',
     start_url: '/',
     display: 'standalone',
     background_color: '#FFEEF2',

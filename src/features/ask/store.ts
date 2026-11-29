@@ -3,7 +3,7 @@ import { createJSONStorage, persist } from 'zustand/middleware';
 import { persistOptions } from '@/lib/storage/persist';
 import { askStateSchema, type AskError, type AskState, type ChatMessage, type LinesCache } from './schema';
 
-export const ASK_KEY = 'mochi-ask';
+export const ASK_KEY = 'miffy-ask';
 export const MAX_STORED_MESSAGES = 30;
 
 interface AskActions {
@@ -16,7 +16,7 @@ interface AskActions {
   setLines: (cache: LinesCache) => void;
 }
 
-/** Not persisted: is Gemini set up on the server? null until /api/mochi/status answers. */
+/** Not persisted: is Gemini set up on the server? null until /api/miffy/status answers. */
 interface AskRuntime {
   enabled: boolean | null;
   streaming: boolean;

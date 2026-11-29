@@ -4,7 +4,7 @@ import { join } from 'node:path';
 import { describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
-const { DEFAULT_PERSONA, readPersona } = await import('./persona');
+const { DEFAULT_PERSONA, DEFAULT_PERSONAS, PERSONA_FILES, readPersona } = await import('./persona');
 
 describe('readPersona', () => {
   it('reads the file and strips <!-- comments --> meant for the editor', async () => {
@@ -26,6 +26,19 @@ describe('readPersona', () => {
     const file = join(dir, 'p.md');
     writeFileSync(file, '<!-- empty -->\n\n');
     expect(await readPersona(file)).toBe(DEFAULT_PERSONA);
+  });
+
+  it('each companion has its own shipped persona file', async () => {
+    expect(PERSONA_FILES.hamster).toMatch(/hamster-persona\.md$/);
+    const pip = await readPersona(PERSONA_FILES.hamster);
+    expect(pip).toContain('Pip');
+    expect(pip).not.toContain('<!--');
+    expect(await readPersona(PERSONA_FILES.miffy)).toBe(await readPersona());
+  });
+
+  it("falls back to that companion's own built-in persona", async () => {
+    expect(await readPersona('/nope/missing.md', 'hamster')).toBe(DEFAULT_PERSONAS.hamster);
+    expect(DEFAULT_PERSONAS.hamster).toContain('Pip');
   });
 
   it('the shipped persona file sends only the persona, not the editing notes', async () => {

@@ -6,7 +6,7 @@ import type { SessionEvent } from '@/features/timer/engine';
 
 interface StatsState {
   sessions: SessionLog[];
-  /** local yyyy-mm-dd of the last "hello" wave from Mochi */
+  /** local yyyy-mm-dd of the last "hello" wave from Miffy */
   lastWaveDay?: string;
   /** local yyyy-mm-dd when the daily goal was last reached */
   lastGoalDay?: string;
@@ -47,7 +47,7 @@ export const useStatsStore = create<StatsStore>()(
     }),
     {
       ...persistOptions<StatsStore, StatsState>({
-        name: 'mochi-stats',
+        name: 'miffy-stats',
         version: 1,
         schema: statsStateSchema,
         partialize: ({ sessions, lastWaveDay, lastGoalDay }) => ({ sessions, lastWaveDay, lastGoalDay }),

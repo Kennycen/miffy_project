@@ -31,7 +31,7 @@ describe('persistence', () => {
   it('a running session survives a reload', async () => {
     const endsAt = Date.now() + 10 * 60_000;
     localStorage.setItem(
-      'mochi-timer',
+      'miffy-timer',
       JSON.stringify({
         state: { mode: 'focus', status: 'running', endsAt, startedAt: Date.now(), cycleCount: 2 },
         version: 1,
@@ -46,7 +46,7 @@ describe('persistence', () => {
     useSettingsStore.setState({ ...defaultSettings });
     const startedAt = Date.now() - 30 * 60_000;
     localStorage.setItem(
-      'mochi-timer',
+      'miffy-timer',
       JSON.stringify({
         state: { mode: 'focus', status: 'running', endsAt: startedAt + 25 * 60_000, startedAt, cycleCount: 0 },
         version: 1,

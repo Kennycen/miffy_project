@@ -6,7 +6,7 @@ import { useSettingsStore } from '@/features/settings/store';
 import { usePlayStore } from '../play-store';
 import { SURPRISE_IDLE_MS } from '../surprise';
 import { useSurpriseStore } from '../surprise-store';
-import { MochiSurprise } from './mochi-surprise';
+import { MiffySurprise } from './miffy-surprise';
 
 beforeAll(() => {
   vi.stubGlobal(
@@ -34,24 +34,24 @@ const show = (kind: Parameters<ReturnType<typeof useSurpriseStore.getState>['sho
   act(() => useSurpriseStore.getState().show(kind));
 
 describe('surprise pop-up', () => {
-  it('peekaboo: catching Mochi earns a star', () => {
-    render(<MochiSurprise rand={() => 0} />);
+  it('peekaboo: catching Miffy earns a star', () => {
+    render(<MiffySurprise rand={() => 0} />);
     show('peekaboo');
-    expect(screen.getByRole('dialog', { name: 'mochi.exe' })).toBeTruthy();
-    fireEvent.click(screen.getByRole('button', { name: 'Catch Mochi' }));
+    expect(screen.getByRole('dialog', { name: 'miffy.exe' })).toBeTruthy();
+    fireEvent.click(screen.getByRole('button', { name: 'Catch Miffy' }));
     expect(useRoomStore.getState().stars).toBe(1);
     expect(screen.getByText('Gotcha! +1★')).toBeTruthy();
   });
 
   it('Esc closes it', () => {
-    render(<MochiSurprise rand={() => 0} />);
+    render(<MiffySurprise rand={() => 0} />);
     show('boop');
     fireEvent.keyDown(window, { key: 'Escape' });
     expect(screen.queryByRole('dialog')).toBeNull();
   });
 
   it('leaves on its own when ignored', () => {
-    render(<MochiSurprise rand={() => 0} />);
+    render(<MiffySurprise rand={() => 0} />);
     show('water');
     act(() => vi.advanceTimersByTime(SURPRISE_IDLE_MS + 10));
     expect(screen.queryByRole('dialog')).toBeNull();
@@ -61,7 +61,7 @@ describe('surprise pop-up', () => {
     const input = document.createElement('input');
     document.body.appendChild(input);
     input.focus();
-    render(<MochiSurprise rand={() => 0} />);
+    render(<MiffySurprise rand={() => 0} />);
     show('boop');
     expect(document.activeElement).toBe(input);
   });
@@ -70,7 +70,7 @@ describe('surprise pop-up', () => {
     const dialog = document.createElement('dialog');
     dialog.setAttribute('open', '');
     document.body.appendChild(dialog);
-    render(<MochiSurprise rand={() => 0} />);
+    render(<MiffySurprise rand={() => 0} />);
     act(() => vi.advanceTimersByTime(5 * 60_000 + 5_000)); // "often" with rand 0 = 5 min
     expect(useSurpriseStore.getState().open).toBeNull();
     dialog.remove();
@@ -80,7 +80,7 @@ describe('surprise pop-up', () => {
 
   it('stays away when surprises are off', () => {
     useSettingsStore.setState({ surprises: 'off' });
-    render(<MochiSurprise rand={() => 0} />);
+    render(<MiffySurprise rand={() => 0} />);
     act(() => vi.advanceTimersByTime(60 * 60_000));
     expect(useSurpriseStore.getState().open).toBeNull();
   });

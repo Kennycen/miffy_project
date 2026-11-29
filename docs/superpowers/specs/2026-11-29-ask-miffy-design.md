@@ -1,12 +1,12 @@
-# Ask Mochi (Gemini) + swappable character + taste pass — design
+# Ask Miffy (Gemini) + swappable character + taste pass — design
 
 _2026-11-29 · status: draft for Kenny's approval. Items marked "my call" were filled in by Claude._
 
 ## Intent
 
-Make Mochi smarter and more personal. Students can **ask Mochi questions** while studying and get kind, AI-written
-answers, and Mochi's **speech bubbles fit what you're actually studying** (task, course, exam). Kenny wants to
-shape Mochi's behaviour himself by **writing a plain-text persona file**, and wants the mascot built so a developer
+Make Miffy smarter and more personal. Students can **ask Miffy questions** while studying and get kind, AI-written
+answers, and Miffy's **speech bubbles fit what you're actually studying** (task, course, exam). Kenny wants to
+shape Miffy's behaviour himself by **writing a plain-text persona file**, and wants the mascot built so a developer
 or another AI can later **turn her into a different animal** by following written instructions. The UI gets a
 polish pass with the taste skill.
 
@@ -18,25 +18,25 @@ polish pass with the taste skill.
 
 ## Goals
 
-1. **Ask Mochi chat** (`ask.mochi` window): type a question, answer streams in word by word, in Mochi's voice.
+1. **Ask Miffy chat** (`ask.miffy` window): type a question, answer streams in word by word, in Miffy's voice.
    Quick-start chips: "Explain simply", "Quiz me", "Make a study plan", "Cheer me up".
 2. **Smart bubble lines (batches):** one Gemini request writes a small set of lines tailored to the current task,
-   course and exam; Mochi rotates through them. Built-in lines stay as the fallback.
-3. **Persona file Kenny writes by hand:** `prompts/mochi-persona.md`, plain Markdown, read by the server on
-   every request (edit → redeploy). Ships with a starter template in Mochi's original voice.
+   course and exam; Miffy rotates through them. Built-in lines stay as the fallback.
+3. **Persona file Kenny writes by hand:** `prompts/miffy-persona.md`, plain Markdown, read by the server on
+   every request (edit → redeploy). Ships with a starter template in Miffy's original voice.
 4. **Swappable character:** one source of truth `src/features/mascot/character.ts` (name, species, look,
-   signature item, treat, aria labels, built-in lines), plus a step-by-step "Make Mochi a different animal"
+   signature item, treat, aria labels, built-in lines), plus a step-by-step "Make Miffy a different animal"
    guide in `docs/mascot.md` that a dev or an AI can follow.
 5. **Taste pass** over the home screen, the new chat window, and /stats, inside the pixel rules.
-6. **Works with no key:** chat window shows a friendly "Mochi's thinking cap isn't set up yet" state; bubbles use
+6. **Works with no key:** chat window shows a friendly "Miffy's thinking cap isn't set up yet" state; bubbles use
    built-in lines; nothing errors.
 
 ## Non-goals
 
 - No accounts, no server database, no per-user keys, no paid tier handling.
-- No image/file upload to Mochi (text only). No voice.
+- No image/file upload to Miffy (text only). No voice.
 - No markdown library: answers are plain text with a tiny renderer for `- ` lists and `**bold**` (my call).
-- Not renaming localStorage keys (`mochi-*`) when the character changes; that would wipe saved data.
+- Not renaming localStorage keys (`miffy-*`) when the character changes; that would wipe saved data.
 
 ## Anti-goals (failure even if it "works")
 
@@ -54,7 +54,7 @@ polish pass with the taste skill.
 - Default model `gemini-flash-lite-latest` (alias that tracks the newest Flash-Lite), overridable with
   `GEMINI_MODEL` (my call; verified against the real key with a models list once Kenny pastes it).
 - Next 16 route handlers (`src/app/api/...`), `server-only` for server helpers. Persona file read with
-  `fs.readFile(process.cwd() + '/prompts/mochi-persona.md')`; `outputFileTracingIncludes: { '/api/mochi/*':
+  `fs.readFile(process.cwd() + '/prompts/miffy-persona.md')`; `outputFileTracingIncludes: { '/api/miffy/*':
 ['./prompts/**'] }` so Vercel bundles it.
 - New dependency **`@google/genai`** (Kenny approved the SDK). Record in roadmap Stack + decisions.md.
 - Project rules: features don't import other features' components; no `Date.now()`/`Math.random()` in render;
@@ -76,13 +76,13 @@ polish pass with the taste skill.
 
 ## Design
 
-### Server (`src/app/api/mochi/`, helpers in `src/lib/gemini/`)
+### Server (`src/app/api/miffy/`, helpers in `src/lib/gemini/`)
 
 | Route                   | Does                                                               | Returns                                                                                                                                 |
 | ----------------------- | ------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------- |
-| `GET /api/mochi/status` | Is a key configured?                                               | `{ enabled: boolean }` (no-store)                                                                                                       |
-| `POST /api/mochi/chat`  | `{ messages: {role,text}[] (last 10), context }` → streamed answer | `text/plain` stream; errors as JSON `{ error: 'not_configured' \| 'rate_limited' \| 'bad_request' \| 'upstream' }` with 503/429/400/502 |
-| `POST /api/mochi/lines` | `{ context }` → one batch of lines                                 | `{ lines: { focus: string[4], break: string[2], idle: string[2] } }` via JSON response schema                                           |
+| `GET /api/miffy/status` | Is a key configured?                                               | `{ enabled: boolean }` (no-store)                                                                                                       |
+| `POST /api/miffy/chat`  | `{ messages: {role,text}[] (last 10), context }` → streamed answer | `text/plain` stream; errors as JSON `{ error: 'not_configured' \| 'rate_limited' \| 'bad_request' \| 'upstream' }` with 503/429/400/502 |
+| `POST /api/miffy/lines` | `{ context }` → one batch of lines                                 | `{ lines: { focus: string[4], break: string[2], idle: string[2] } }` via JSON response schema                                           |
 
 - `lib/gemini/server.ts` (`server-only`): `geminiConfig()` reads `GEMINI_API_KEY`, `GEMINI_MODEL`; creates client.
 - `lib/gemini/prompt.ts` (pure, tested): `buildSystemPrompt(persona, context, purpose)` = fixed **house rules**
@@ -98,7 +98,7 @@ polish pass with the taste skill.
 
 ### Client (`src/features/ask/`)
 
-- `schema.ts` + `store.ts`: persisted store **`mochi-ask`** (added to `STORAGE_KEYS` + hydrate): last 30 chat
+- `schema.ts` + `store.ts`: persisted store **`miffy-ask`** (added to `STORAGE_KEYS` + hydrate): last 30 chat
   messages, and the cached line batch `{ contextKey, createdAt, lines }`. Not-persisted: `status`, `streaming`.
 - `context.ts` (pure, tested): builds the study context from timer/tasks/exam/stats stores, and a `contextKey`
   (task id + course + exam + mode family) for the cache.
@@ -108,18 +108,18 @@ polish pass with the taste skill.
   2 of 3 rotations use AI lines, 1 uses built-in (keeps her familiar). Celebrate/pet/treat stay built-in.
 - `components/chat-panel.tsx`: message list (`role="log"`, `aria-live="polite"`), textarea (Enter sends,
   Shift+Enter newline), chips, Stop button while streaming, "Clear chat", disabled + friendly copy when not
-  configured, kind error copy ("Mochi needs a little nap, try again in a minute ♡" on 429).
-- Composition `app/_components/ask-mochi.tsx` (shell): wraps `ChatPanel` with a small Mochi avatar that reads
+  configured, kind error copy ("Miffy needs a little nap, try again in a minute ♡" on 429).
+- Composition `app/_components/ask-miffy.tsx` (shell): wraps `ChatPanel` with a small Miffy avatar that reads
   (focus sprite) while an answer streams and goes happy when it lands; also makes the room's speech bubble say
   "Let me think…" while thinking.
-- Settings → Mochi: toggle **"Smart lines (uses Gemini)"**, default on. Settings v3 → v4 migration (tested).
+- Settings → Miffy: toggle **"Smart lines (uses Gemini)"**, default on. Settings v3 → v4 migration (tested).
 - Keyboard: `/` focuses the Ask box (added to the shortcuts help); existing Space/S/R ignore typing targets already.
 
-### Persona file `prompts/mochi-persona.md`
+### Persona file `prompts/miffy-persona.md`
 
 Plain Markdown with commented sections Kenny fills in: **Who you are**, **How you talk**, **Your world**
 (places, friends, favourite things), **What you love helping with**, **Things you never do**. Starter content:
-Mochi's original voice and an original world (Clover Hollow, a sleepy hedgehog, a library-loving owl). Header
+Miffy's original voice and an original world (Clover Hollow, a sleepy hedgehog, a library-loving owl). Header
 comment explains: edit freely, redeploy to apply, the app adds safety rules on top. Max ~8,000 chars read
 (truncated beyond, to protect tokens).
 
@@ -127,7 +127,7 @@ comment explains: edit freely, redeploy to apply, the app adds safety rules on t
 
 - `features/mascot/character.ts`: `CHARACTER = { name, species, pronouns, look (one-paragraph description),
 signature: 'sage knitted scarf', treat: 'strawberry', labels: Record<MascotState,string>, lines: MESSAGES }`.
-  `MESSAGES` and the `LABEL` map move here; user-facing "Mochi" strings in components use `CHARACTER.name`.
+  `MESSAGES` and the `LABEL` map move here; user-facing "Miffy" strings in components use `CHARACTER.name`.
 - `docs/mascot.md` gains **"Make it a different animal"**: a numbered checklist (edit `character.ts`; redraw each
   sprite file using the legend; which rows hold ears/face/body; keep 32x32 and ≤ 6 colors; update palette if
   needed; update persona file; run `pnpm test` + view `/dev/components`; what NOT to rename), plus an
@@ -137,14 +137,14 @@ signature: 'sage knitted scarf', treat: 'strawberry', labels: Record<MascotState
 ### Taste pass (my call on scope)
 
 Load the taste skill and apply it to: header (fix the 375px overflow from known gaps), home layout hierarchy
-(room + timer as the hero, ask.mochi placed under the room, right column tasks → sounds → music), the chat
+(room + timer as the hero, ask.miffy placed under the room, right column tasks → sounds → music), the chat
 window, and /stats. Keep every pixel rule; screenshot before/after with Playwright and self-critique.
 
 ### Docs
 
 `docs/ai.md` (new: setup on Vercel + local, model, free-tier limits, how prompts are assembled, how to edit the
 persona, cost/quota tips), `.env.example` (`GEMINI_API_KEY=`, `GEMINI_MODEL=`), `docs/architecture.md`,
-`docs/decisions.md` entries, `docs/progress.md` milestone **M8 Ask Mochi**, CLAUDE.md folder map.
+`docs/decisions.md` entries, `docs/progress.md` milestone **M8 Ask Miffy**, CLAUDE.md folder map.
 
 ### Testing
 

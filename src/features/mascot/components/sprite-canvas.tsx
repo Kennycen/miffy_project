@@ -5,12 +5,18 @@ import { LEGEND, type Legend } from '@/lib/sprites/palette';
 import { parseFrame, type ParsedFrame } from '@/lib/sprites/parse';
 import { backingScale, drawFrame } from '@/lib/sprites/render';
 
-const cache = new WeakMap<readonly string[], ParsedFrame>();
+// parsed frames, per palette (each companion draws with its own colors)
+const cache = new WeakMap<Legend, WeakMap<readonly string[], ParsedFrame>>();
 function parsed(rows: readonly string[], legend: Legend): ParsedFrame {
-  let p = cache.get(rows);
+  let byRows = cache.get(legend);
+  if (!byRows) {
+    byRows = new WeakMap();
+    cache.set(legend, byRows);
+  }
+  let p = byRows.get(rows);
   if (!p) {
     p = parseFrame(rows, legend);
-    cache.set(rows, p);
+    byRows.set(rows, p);
   }
   return p;
 }

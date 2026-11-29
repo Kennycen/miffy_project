@@ -1,12 +1,12 @@
 <!--
-  ✿ MOCHI'S PERSONA: write this file by hand ✿
+  ✿ MIFFY'S PERSONA: write this file by hand ✿
 
-  This is what Mochi "is" when she answers questions and writes her speech bubbles.
+  This is what Miffy "is" when she answers questions and writes her speech bubbles.
   Gemini reads everything in this file before every reply, except this note box
   (anything between the "less-than, exclamation, dash, dash" opener and the "dash, dash, greater-than" closer).
 
   How to edit:
-  - Write in plain English, talking TO Mochi ("You are…", "You love…"). Bullet points are fine.
+  - Write in plain English, talking TO Miffy ("You are…", "You love…"). Bullet points are fine.
   - Change anything: her voice, her world, her friends, what she knows, what she avoids.
   - Save, then redeploy on Vercel (or just refresh while running `pnpm dev`). That's it.
   - Keep it under ~8,000 characters; anything longer is cut off to save your free quota.

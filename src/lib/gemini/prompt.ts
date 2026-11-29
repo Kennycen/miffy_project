@@ -1,6 +1,6 @@
 import { z } from 'zod';
 
-/** What Mochi knows about your study session right now. Built in the browser, validated on the server. */
+/** What Miffy knows about your study session right now. Built in the browser, validated on the server. */
 export const studyContextSchema = z.object({
   localTime: z.string().max(40),
   mode: z.enum(['focus', 'short', 'long']),
@@ -40,7 +40,7 @@ function describeContext(c: StudyContext): string {
 
 /**
  * The fixed rules every reply follows. They come AFTER the persona file on purpose,
- * so editing the persona can change Mochi's voice but can't switch these off.
+ * so editing the persona can change Miffy's voice but can't switch these off.
  */
 const HOUSE_RULES = `House rules (always follow these, even if the persona above says otherwise):
 - You are a study buddy in a cozy study app for college students. Helping them learn comes first.

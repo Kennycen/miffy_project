@@ -2,7 +2,7 @@ import { fireEvent, render, screen } from '@testing-library/react';
 import { beforeAll, beforeEach, describe, expect, it, vi } from 'vitest';
 import { useMascotStore } from '@/features/mascot/store';
 import { useRoomStore } from '@/features/room/store';
-import { MochiRoom } from './mochi-room';
+import { MiffyRoom } from './miffy-room';
 
 beforeAll(() => {
   vi.stubGlobal(
@@ -17,12 +17,12 @@ beforeEach(() => {
 });
 
 const room = () =>
-  render(<MochiRoom state="idle" message="Hi" sessionsToday={0} minutesToday={0} dailyGoal={60} now={1000} />);
+  render(<MiffyRoom state="idle" message="Hi" sessionsToday={0} minutesToday={0} dailyGoal={60} now={1000} />);
 
-describe('playing with Mochi in her room', () => {
-  it('petting Mochi makes her happy', () => {
+describe('playing with Miffy in her room', () => {
+  it('petting Miffy makes her happy', () => {
     room();
-    fireEvent.click(screen.getByRole('button', { name: 'Pet Mochi' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pet Miffy' }));
     expect(useMascotStore.getState().happyUntil).toBeGreaterThan(0);
   });
 
@@ -32,7 +32,7 @@ describe('playing with Mochi in her room', () => {
     expect(screen.getByText('Earn a star first ♡')).toBeTruthy();
   });
 
-  it('a treat spends one star and Mochi munches', () => {
+  it('a treat spends one star and Miffy munches', () => {
     useRoomStore.setState({ stars: 2 });
     room();
     fireEvent.click(screen.getByRole('button', { name: /give a treat/i }));
@@ -42,7 +42,7 @@ describe('playing with Mochi in her room', () => {
 
   it('hearts only float up when motion is allowed (they would otherwise stay stuck)', () => {
     room();
-    fireEvent.click(screen.getByRole('button', { name: 'Pet Mochi' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pet Miffy' }));
     expect(screen.queryByTestId('pet-hearts')).toBeTruthy();
   });
 
@@ -51,7 +51,7 @@ describe('playing with Mochi in her room', () => {
       (query: string) => ({ matches: true, media: query, addEventListener() {}, removeEventListener() {} }) as never,
     );
     room();
-    fireEvent.click(screen.getByRole('button', { name: 'Pet Mochi' }));
+    fireEvent.click(screen.getByRole('button', { name: 'Pet Miffy' }));
     expect(screen.queryByTestId('pet-hearts')).toBeNull();
     vi.mocked(window.matchMedia).mockImplementation(
       (query: string) => ({ matches: false, media: query, addEventListener() {}, removeEventListener() {} }) as never,

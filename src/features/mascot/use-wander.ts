@@ -18,7 +18,7 @@ const FIRST_REST_MS = 3000;
 const CENTER: WanderPos = { x: 50, facing: 'right', walking: false, durationMs: 0, steps: 1 };
 
 /**
- * Mochi strolls around her room while `active` (timer idle, no reaction playing).
+ * Miffy strolls around her room while `active` (timer idle, no reaction playing).
  * When she stops being active mid-walk she freezes where she is. Off for reduced motion.
  */
 export function useWander(active: boolean, el: RefObject<HTMLElement | null>): WanderPos {

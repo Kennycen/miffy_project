@@ -9,9 +9,10 @@ Press Start 2P titles are 9–11px and blocky).
 B (rejected) DotGothic16 everywhere: clearer than Pixelify but still dot lettering, so only "better", not easy.
 
 **Design**
+
 - Reading text (body, buttons, tasks, speech bubbles, settings, small labels, kbd keys, course tags, slider values):
   **Zen Maru Gothic** (Google font via `next/font`, weights 400/500/700). New token `--font-round` → `font-round`.
-- Window titles (`PixelCard`, `PixelModal`, `mochi.exe`), the `mochi` logo, the loading line, style-guide headings:
+- Window titles (`PixelCard`, `PixelModal`, `miffy.exe`), the `miffy` logo, the loading line, style-guide headings:
   **Pixelify Sans**, enlarged to ≥ 16px.
 - **Press Start 2P is removed** (font + `--font-press` token).
 - Unchanged: pixel borders, sprites, custom pixel timer digits, colors.

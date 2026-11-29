@@ -72,7 +72,7 @@ export const useTasksStore = create<TasksStore>()(
     }),
     {
       ...persistOptions<TasksStore, TasksState>({
-        name: 'mochi-tasks',
+        name: 'miffy-tasks',
         version: 1,
         schema: tasksStateSchema,
         partialize: ({ tasks }) => ({ tasks }),

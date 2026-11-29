@@ -1,10 +1,11 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
+import { DEFAULT_COMPANION } from '@/lib/companion-ids';
 import { persistOptions, type MigrationMap } from '@/lib/storage/persist';
 import { settingsSchema, type Settings, type Theme } from '@/features/settings/schema';
 import type { Durations } from '@/features/timer/engine';
 
-export const SETTINGS_KEY = 'mochi-settings';
+export const SETTINGS_KEY = 'miffy-settings';
 
 export const PRESETS: { id: string; label: string; durations: Durations }[] = [
   { id: 'classic', label: '25 / 5 / 15', durations: { focus: 25, short: 5, long: 15 } },
@@ -22,9 +23,10 @@ export const defaultSettings: Settings = {
   dailyGoalMinutes: 120,
   surprises: 'sometimes',
   smartLines: true,
+  companion: DEFAULT_COMPANION,
 };
 
-export const SETTINGS_VERSION = 4;
+export const SETTINGS_VERSION = 5;
 
 /** Keyed by the version each step upgrades from. */
 export const SETTINGS_MIGRATIONS: MigrationMap = {
@@ -33,10 +35,12 @@ export const SETTINGS_MIGRATIONS: MigrationMap = {
     const state = s as Omit<Settings, 'sound'> & { sound: Partial<Settings['sound']> };
     return { ...state, sound: { chime: 'bell', ducking: true, ...state.sound } };
   },
-  // v2 → v3: surprise pop-ups (Mochi playtime)
+  // v2 → v3: surprise pop-ups (Miffy playtime)
   2: (s) => ({ surprises: 'sometimes', ...(s as object) }),
-  // v3 → v4: Gemini smart lines (Ask Mochi)
+  // v3 → v4: Gemini smart lines (Ask Miffy)
   3: (s) => ({ smartLines: true, ...(s as object) }),
+  // v4 → v5: pick a companion (existing saves keep the bunny)
+  4: (s) => ({ companion: DEFAULT_COMPANION, ...(s as object) }),
 };
 
 interface SettingsActions {
@@ -78,6 +82,7 @@ export const useSettingsStore = create<SettingsStore>()(
           dailyGoalMinutes,
           surprises,
           smartLines,
+          companion,
         }) => ({
           theme,
           durations,
@@ -88,6 +93,7 @@ export const useSettingsStore = create<SettingsStore>()(
           dailyGoalMinutes,
           surprises,
           smartLines,
+          companion,
         }),
       }),
       storage: createJSONStorage(() => localStorage),

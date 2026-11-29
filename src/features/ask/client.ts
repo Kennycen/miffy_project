@@ -1,7 +1,8 @@
+import type { CompanionId } from '@/lib/companion-ids';
 import type { ChatRequest, LineBatch, StudyContext } from '@/lib/gemini/api';
 import { ASK_ERRORS, type AskError } from './schema';
 
-/** Browser side of /api/mochi/*. The Gemini key never touches the browser; these just call our server. */
+/** Browser side of /api/miffy/*. The Gemini key never touches the browser; these just call our server. */
 
 export type ChatResult = { ok: true } | { ok: false; error: AskError };
 
@@ -18,14 +19,14 @@ async function readError(res: Response): Promise<AskError> {
 
 export async function fetchEnabled(): Promise<boolean> {
   try {
-    const res = await fetch('/api/mochi/status', { cache: 'no-store' });
+    const res = await fetch('/api/miffy/status', { cache: 'no-store' });
     return res.ok && ((await res.json()) as { enabled?: boolean }).enabled === true;
   } catch {
     return false;
   }
 }
 
-/** Streams Mochi's answer, calling `onChunk` with each new piece of text. Stopping (abort) counts as ok. */
+/** Streams the companion's answer, calling `onChunk` with each new piece of text. Stopping (abort) counts as ok. */
 export async function streamChat(
   body: ChatRequest,
   signal: AbortSignal,
@@ -33,7 +34,7 @@ export async function streamChat(
 ): Promise<ChatResult> {
   let res: Response;
   try {
-    res = await fetch('/api/mochi/chat', {
+    res = await fetch('/api/miffy/chat', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
@@ -58,12 +59,12 @@ export async function streamChat(
   return { ok: true };
 }
 
-export async function fetchLines(context: StudyContext): Promise<LineBatch | null> {
+export async function fetchLines(context: StudyContext, companion: CompanionId): Promise<LineBatch | null> {
   try {
-    const res = await fetch('/api/mochi/lines', {
+    const res = await fetch('/api/miffy/lines', {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
-      body: JSON.stringify({ context }),
+      body: JSON.stringify({ context, companion }),
     });
     if (!res.ok) return null;
     return ((await res.json()) as { lines?: LineBatch }).lines ?? null;
