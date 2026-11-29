@@ -40,6 +40,7 @@ Pages are statically prerendered (`cacheComponents`). Everything stateful is cli
 | `features/stats/store.ts` | `mochi-stats` | sessions, lastWaveDay, lastGoalDay |
 | `features/room/store.ts` | `mochi-room` | stars, owned, placed |
 | `features/exam/store.ts` | `mochi-exam` | exam (name, date, targetHours, createdAt) |
+| `features/music/store.ts` | `mochi-music` | source, focus/break playlists, youtubeUrl, autoSwitch, pauseWithTimer |
 
 `lib/storage/persist.ts` → `persistOptions()` gives every store: `skipHydration`, versioned
 `migrate`, and a `merge` that zod-validates and backs up corrupt blobs to `<key>:backup:<ts>`.
@@ -60,3 +61,9 @@ devicePixelRatio.
 ## Testing
 Unit/component tests sit next to the code (`*.test.ts(x)`, Vitest + jsdom, setup in
 `vitest.setup.ts`). E2E in `e2e/` runs against a production build on port 3100.
+
+## Music & PWA
+- Spotify tokens never touch localStorage: httpOnly cookies set by route handlers in `app/api/spotify/*`
+  (helpers in `lib/spotify/server.ts`, PKCE in `lib/spotify/pkce.ts`).
+- `features/music/spotify-sdk.ts` loads the Web Playback SDK on demand; embeds need no auth.
+- `public/sw.js` + `app/manifest.ts`; the worker is registered from `app-providers.tsx` in production.

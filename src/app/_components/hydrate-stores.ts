@@ -7,6 +7,7 @@ import { useTasksStore } from '@/features/tasks/store';
 import { useTimerStore } from '@/features/timer/store';
 import { useRoomStore } from '@/features/room/store';
 import { useExamStore } from '@/features/exam/store';
+import { useMusicStore } from '@/features/music/store';
 
 /** Flips to true once every persisted store has loaded from localStorage. */
 export const useAppReady = create<{ ready: boolean }>(() => ({ ready: false }));
@@ -22,6 +23,7 @@ export async function hydrateStores(): Promise<void> {
     useStatsStore.persist.rehydrate(),
     useRoomStore.persist.rehydrate(),
     useExamStore.persist.rehydrate(),
+    useMusicStore.persist.rehydrate(),
   ]);
   // timer last: completing a session on load needs settings, tasks and stats
   await useTimerStore.persist.rehydrate();

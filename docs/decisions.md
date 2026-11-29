@@ -24,3 +24,8 @@ Append new entries at the bottom. Format: date, decision, why.
 10. **2026-11-29: Mochi redesign: white fur, round head, upright ears.** Owner's request. These
     are generic bunny traits; Mochi stays original via the sage scarf, pink inner ears, blush,
     pink nose, "w" smile, and chubby body. No dress, bow, or "x" mouth.
+11. **2026-11-29: Generated WAV audio.** No encoder in the dev environment; WAV loops stay < 1.2MB.
+    Transcoding to mp3/ogg is a follow-up.
+12. **2026-11-29: Hand-written service worker instead of @serwist/next.** Serwist's main plugin targets
+    webpack; a 60-line `public/sw.js` covers offline shell + audio caching with Turbopack and no new dependency.
+13. **2026-11-29: `server-only` package** guards Spotify token helpers from client bundles (tiny, Next-recommended).

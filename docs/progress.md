@@ -10,8 +10,8 @@ _Last updated: 2026-11-29_
 | M2 Tasks + Mascot | ✅ Done (v1) | Tasks tied to sessions; Mochi idle/focus/break/celebrate/wave |
 | M3 Sound | ✅ Done | Howler mixer, 6 generated CC0 loops, presets, 3 chimes, ducking, autoplay prompt |
 | M4 Stats + Room | ✅ Done | /stats (today, streak, week bars, heatmap, per task/course), Cozy Room shop, goal bonus, exam mode |
-| M5 Spotify + PWA | ⏳ Next | Phase 4 |
-| M6 Polish | ⬜ Not started | Phase 5 |
+| M5 Spotify + PWA | ✅ Done | PKCE route handlers, Premium SDK player + free embed, YouTube embed, manifest, offline SW |
+| M6 Polish | ⏳ Next | Phase 5 |
 
 Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
 
@@ -42,7 +42,14 @@ Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
   so sessions finish correctly while you're on /stats.
 - Streak forgives one rest day between study days; two missed days in a row end it.
 
+## Phase 4 notes
+- Spotify: `/api/spotify/{login,callback,refresh,token,status,logout}`. PKCE (no secret), tokens in httpOnly
+  cookies; `/token` hands the access token to the Web Playback SDK. Free users and unconfigured servers get
+  the playlist embed. Mode-based playlist switching and pause-with-timer work in SDK mode.
+- PWA: `app/manifest.ts`, pixel icons in `public/icons/`, hand-written `public/sw.js` (network-first pages,
+  cache-first audio + static assets), registered in production only.
+
 ## Known gaps / follow-ups
 - `sleepy` mascot state (after 23:00) not drawn yet (Phase 1 didn't require it).
 - `/dev/components` is public in production; hide it before launch.
-- Notification icon uses `/icon.svg`; PWA icons come in Phase 4.
+- Spotify Premium playback is untested against a real account (needs `SPOTIFY_CLIENT_ID`; see `.env.example`).

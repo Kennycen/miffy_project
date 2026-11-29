@@ -18,6 +18,9 @@ export function AppProviders({ children }: { children: ReactNode }) {
 
   useEffect(() => {
     void hydrateStores();
+    if (process.env.NODE_ENV === 'production' && 'serviceWorker' in navigator) {
+      void navigator.serviceWorker.register('/sw.js', { scope: '/', updateViaCache: 'none' });
+    }
   }, []);
 
   useEffect(() => {

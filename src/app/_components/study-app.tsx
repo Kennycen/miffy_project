@@ -7,6 +7,7 @@ import { useMascotStore } from '@/features/mascot/store';
 import { MochiRoom } from './mochi-room';
 import { useSettingsStore } from '@/features/settings/store';
 import { AmbientMixer } from '@/features/sound/components/ambient-mixer';
+import { MusicPlayer } from '@/features/music/components/music-player';
 import { completedFocusToday, dayKey } from '@/features/stats/aggregate';
 import { useStatsStore } from '@/features/stats/store';
 import { TaskList } from '@/features/tasks/components/task-list';
@@ -147,6 +148,9 @@ export function StudyApp() {
           </PixelCard>
           <PixelCard title="sounds.mix" icon="♪" labelId="sounds-title">
             <AmbientMixer />
+          </PixelCard>
+          <PixelCard title="cassette.fm" icon="♫" labelId="music-title">
+            <MusicPlayer mode={timer.mode} status={timer.status} />
           </PixelCard>
         </div>
       </div>
