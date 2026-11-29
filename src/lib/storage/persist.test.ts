@@ -63,3 +63,14 @@ describe('persistence', () => {
     });
   });
 });
+
+describe('settings migrations', () => {
+  it('v1 settings gain chime + ducking defaults', async () => {
+    const v1 = { ...defaultSettings, theme: 'lemon', sound: { enabled: false, master: 0.3, channels: { rain: 0.4 } } };
+    localStorage.setItem(SETTINGS_KEY, JSON.stringify({ state: v1, version: 1 }));
+    await useSettingsStore.persist.rehydrate();
+    const s = useSettingsStore.getState();
+    expect(s.theme).toBe('lemon');
+    expect(s.sound).toEqual({ enabled: false, master: 0.3, channels: { rain: 0.4 }, chime: 'bell', ducking: true });
+  });
+});

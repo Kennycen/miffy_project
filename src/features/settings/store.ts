@@ -17,7 +17,7 @@ export const defaultSettings: Settings = {
   durations: { focus: 25, short: 5, long: 15 },
   longBreakEvery: 4,
   autoStartNext: false,
-  sound: { enabled: true, master: 0.6, channels: {} },
+  sound: { enabled: true, master: 0.6, channels: {}, chime: 'bell', ducking: true },
   notifications: false,
   dailyGoalMinutes: 120,
 };
@@ -26,6 +26,8 @@ interface SettingsActions {
   update: (patch: Partial<Settings>) => void;
   setTheme: (theme: Theme) => void;
   setDurations: (patch: Partial<Durations>) => void;
+  setChannel: (id: string, volume: number) => void;
+  setMix: (channels: Record<string, number>) => void;
 }
 
 export type SettingsStore = Settings & SettingsActions;
@@ -37,11 +39,23 @@ export const useSettingsStore = create<SettingsStore>()(
       update: (patch) => set(patch),
       setTheme: (theme) => set({ theme }),
       setDurations: (patch) => set((s) => ({ durations: { ...s.durations, ...patch } })),
+      setChannel: (id, volume) =>
+        set((s) => ({
+          sound: { ...s.sound, channels: { ...s.sound.channels, [id]: Math.min(1, Math.max(0, volume)) } },
+        })),
+      setMix: (channels) => set((s) => ({ sound: { ...s.sound, channels: { ...channels } } })),
     }),
     {
       ...persistOptions<SettingsStore, Settings>({
         name: SETTINGS_KEY,
-        version: 1,
+        version: 2,
+        migrations: {
+          // v1 → v2: chime choice + ducking (Phase 2)
+          1: (s) => {
+            const state = s as Omit<Settings, 'sound'> & { sound: Partial<Settings['sound']> };
+            return { ...state, sound: { chime: 'bell', ducking: true, ...state.sound } };
+          },
+        },
         schema: settingsSchema,
         partialize: ({ theme, durations, longBreakEvery, autoStartNext, sound, notifications, dailyGoalMinutes }) => ({
           theme,

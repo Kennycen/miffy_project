@@ -1,7 +1,8 @@
 'use client';
 
 import { useState } from 'react';
-import { playChime, unlockAudio } from '@/lib/audio/chime';
+import { playChime, unlockAudio } from '@/lib/audio/audio-manager';
+import { CHIMES, CHIME_LABEL } from '@/features/sound/channels';
 import { notificationsSupported, requestNotificationPermission } from '@/lib/notifications';
 import { PRESETS, useSettingsStore } from '@/features/settings/store';
 import type { Mode } from '@/features/timer/engine';
@@ -122,17 +123,34 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
             onChange={(v) => s.update({ sound: { ...s.sound, master: v / 100 } })}
             format={(v) => `${v}%`}
           />
-          <PixelButton
-            size="sm"
-            icon="bell"
-            className="self-start"
-            onClick={() => {
-              unlockAudio();
-              setTimeout(() => playChime(s.sound.master), 50);
-            }}
-          >
-            Test chime
-          </PixelButton>
+          <div className="flex flex-col gap-2">
+            <span>Chime</span>
+            <div role="radiogroup" aria-label="Chime sound" className="flex flex-wrap gap-3">
+              {CHIMES.map((c) => (
+                <PixelButton
+                  key={c}
+                  size="sm"
+                  role="radio"
+                  aria-checked={s.sound.chime === c}
+                  variant={s.sound.chime === c ? 'primary' : 'secondary'}
+                  icon={s.sound.chime === c ? 'bell' : undefined}
+                  onClick={() => {
+                    unlockAudio();
+                    s.update({ sound: { ...s.sound, chime: c } });
+                    playChime(c, s.sound.master, false);
+                  }}
+                >
+                  {CHIME_LABEL[c]}
+                </PixelButton>
+              ))}
+            </div>
+          </div>
+          <PixelToggle
+            id="ducking"
+            label="Lower ambience during the chime"
+            checked={s.sound.ducking}
+            onChange={(v) => s.update({ sound: { ...s.sound, ducking: v } })}
+          />
         </Section>
 
         <Section title="Notifications">

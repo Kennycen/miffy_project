@@ -16,7 +16,7 @@ test('completes a short custom session, logs it, and Mochi celebrates', async ({
   await page.getByRole('button', { name: 'Open settings' }).click();
   await page.getByTestId('minutes-focus').fill('0.1');
   await page.keyboard.press('Escape');
-  await expect(page.getByText('00:06')).toBeVisible();
+  await expect(page.getByTestId('clock')).toHaveAttribute('data-value', '00:06');
 
   await page.getByRole('button', { name: 'Start' }).click();
   await expect(page.getByRole('img', { name: 'Mochi reading a little book' })).toBeVisible();
@@ -37,10 +37,10 @@ test('completes a short custom session, logs it, and Mochi celebrates', async ({
 
 test('a running session resumes after a refresh', async ({ page }) => {
   await page.getByRole('button', { name: 'Start' }).click();
-  await expect(page.getByText('24:5', { exact: false })).toBeVisible({ timeout: 10_000 });
+  await expect(page.getByTestId('clock')).toHaveAttribute('data-value', /24:5\d/, { timeout: 10_000 });
   await page.reload();
   await expect(page.getByRole('button', { name: 'Pause' })).toBeVisible();
-  await expect(page.getByText(/24:[45]\d/)).toBeVisible();
+  await expect(page.getByTestId('clock')).toHaveAttribute('data-value', /24:[45]\d/);
 });
 
 test('theme switches and persists', async ({ page }) => {

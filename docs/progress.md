@@ -8,8 +8,8 @@ _Last updated: 2026-11-29_
 | M0 Scaffold | ✅ Done | pnpm, src/, fonts, pixel UI kit, `/dev/components` style guide |
 | M1 Timer | ✅ Done | Timestamp engine, presets + custom, survives background tabs and refresh |
 | M2 Tasks + Mascot | ✅ Done (v1) | Tasks tied to sessions; Mochi idle/focus/break/celebrate/wave |
-| M3 Sound | ⏳ Next | Phase 2: Howler ambient mixer |
-| M4 Stats + Room | ⬜ Not started | Phase 3 |
+| M3 Sound | ✅ Done | Howler mixer, 6 generated CC0 loops, presets, 3 chimes, ducking, autoplay prompt |
+| M4 Stats + Room | ⏳ Next | Phase 3 |
 | M5 Spotify + PWA | ⬜ Not started | Phase 4 |
 | M6 Polish | ⬜ Not started | Phase 5 |
 
@@ -29,12 +29,11 @@ Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
 - Tests: 34 unit/component (Vitest), 3 e2e (Playwright). CI workflow in `.github/workflows/ci.yml`.
 - Reorganized to feature folders; CSS moved into `src/app` as Tailwind v4 `@utility` classes.
 
-## Next up (Phase 2: sound & atmosphere)
-1. Add Howler (already in the approved stack).
-2. `lib/audio/audio-manager.ts` (preload, loop, fade, master + per-channel volume).
-3. CC0 loops in `public/audio/` + `public/audio/LICENSES.md`.
-4. `features/sound/` mixer UI, presets (Rainy library, Cozy cafe, Fireside), 3 alarm chimes.
-5. "Tap to enable sound" prompt for autoplay policy; optional ducking.
+## Phase 2 notes
+- Audio is generated in code (numpy) as 22kHz mono WAV, all < 1.2MB; credited in `public/audio/LICENSES.md`.
+  No encoder was available, so mp3/ogg transcoding is a follow-up.
+- Settings schema is now v2 (adds `sound.chime`, `sound.ducking`) with a tested v1 → v2 migration.
+- Timer digits are a custom 6x9 pixel numeral set (`components/ui/pixel-digits.tsx`) for legible curves.
 
 ## Known gaps / follow-ups
 - `sleepy` mascot state (after 23:00) not drawn yet (Phase 1 didn't require it).

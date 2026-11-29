@@ -2,7 +2,9 @@
 
 import { useEffect, useMemo, useRef, useState } from 'react';
 import { deriveMascotState, pickMessage } from '@/features/mascot/state';
-import { playChime, unlockAudio } from '@/lib/audio/chime';
+import { playChime, unlockAudio } from '@/lib/audio/audio-manager';
+import { AmbientMixer } from '@/features/sound/components/ambient-mixer';
+import { AudioSync } from '@/features/sound/components/audio-sync';
 import { notify } from '@/lib/notifications';
 import { MODE_LABEL } from '@/features/timer/engine';
 import { useTimer } from '@/features/timer/use-timer';
@@ -98,7 +100,7 @@ function Study() {
       const next = MODE_LABEL[useTimerStore.getState().mode];
       const title = event.mode === 'focus' ? 'Focus session complete! ♡' : 'Break’s over!';
       const body = event.mode === 'focus' ? `Time for a ${next.toLowerCase()}.` : 'Ready for another focus session?';
-      if (sound.enabled) playChime(sound.master);
+      if (sound.enabled) playChime(sound.chime, sound.master, sound.ducking);
       if (notificationsOn) notify(title, body);
       // eslint-disable-next-line react-hooks/set-state-in-effect -- reacting to an external timer event
       setAnnouncement(`${title} ${body}`);
@@ -214,9 +216,14 @@ function Study() {
           </PixelCard>
         </div>
 
-        <PixelCard title="to-do.txt" icon="✎" labelId="tasks-title" className="self-start lg:sticky lg:top-6">
-          <TaskList activeTaskId={timer.activeTaskId} onSetCurrent={actions.setActiveTask} />
-        </PixelCard>
+        <div className="flex flex-col gap-8">
+          <PixelCard title="to-do.txt" icon="✎" labelId="tasks-title">
+            <TaskList activeTaskId={timer.activeTaskId} onSetCurrent={actions.setActiveTask} />
+          </PixelCard>
+          <PixelCard title="sounds.mix" icon="♪" labelId="sounds-title">
+            <AmbientMixer />
+          </PixelCard>
+        </div>
       </div>
 
       <footer className="pb-4 text-center text-base text-text-soft">Space starts or pauses, S skips, R resets.</footer>
@@ -225,6 +232,7 @@ function Study() {
         {announcement}
       </p>
       <SettingsDrawer open={settingsOpen} onClose={() => setSettingsOpen(false)} />
+      <AudioSync />
     </div>
   );
 }
