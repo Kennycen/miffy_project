@@ -258,7 +258,8 @@ export function MusicPlayer({ mode, status }: { mode: Mode; status: Status }) {
       )}
 
       <p className="flex items-center gap-2 text-sm text-text-soft">
-        <PixelIcon name="note" size={12} /> Music plays through Spotify or YouTube. {CHARACTER.name} never stores your account.
+        <PixelIcon name="note" size={12} /> Music plays through Spotify or YouTube. {CHARACTER.name} never stores your
+        account.
       </p>
     </div>
   );

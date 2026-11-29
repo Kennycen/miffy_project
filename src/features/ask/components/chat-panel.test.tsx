@@ -58,7 +58,10 @@ describe('ChatPanel', () => {
   });
 
   it('shows a kind nap message on a rate limit and keeps the box usable', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: 'rate_limited' }, { status: 429 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json({ error: 'rate_limited' }, { status: 429 })),
+    );
     renderPanel();
     await userEvent.type(screen.getByRole('textbox', { name: /ask mochi/i }), 'hi{Enter}');
     expect(await screen.findByText(/little nap/i)).toBeTruthy();
@@ -66,7 +69,10 @@ describe('ChatPanel', () => {
   });
 
   it('says so when the connection drops', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Promise.reject(new TypeError('Failed to fetch'))),
+    );
     renderPanel();
     await userEvent.type(screen.getByRole('textbox', { name: /ask mochi/i }), 'hi{Enter}');
     expect(await screen.findByText(/can’t reach/i)).toBeTruthy();
@@ -131,7 +137,7 @@ describe('ChatPanel', () => {
     const fetchMock = vi.fn();
     vi.stubGlobal('fetch', fetchMock);
     renderPanel();
-    await userEvent.click(screen.getByRole('button', { name: /explain simply/i }));
+    await userEvent.click(screen.getByRole('button', { name: /explain it/i }));
     expect((screen.getByRole('textbox', { name: /ask mochi/i }) as HTMLTextAreaElement).value).toBe('Explain simply: ');
     expect(fetchMock).not.toHaveBeenCalled();
   });

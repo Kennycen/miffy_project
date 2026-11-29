@@ -1,7 +1,10 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 vi.mock('server-only', () => ({}));
-vi.mock('next/server', async (orig) => ({ ...(await orig<typeof import('next/server')>()), connection: async () => {} }));
+vi.mock('next/server', async (orig) => ({
+  ...(await orig<typeof import('next/server')>()),
+  connection: async () => {},
+}));
 
 const sdk = vi.hoisted(() => ({
   generateContentStream: vi.fn(),
@@ -100,7 +103,11 @@ describe('POST /api/mochi/chat', () => {
   it.each([
     ['not JSON', undefined, '{oops'],
     ['no messages', { messages: [], context }, undefined],
-    ['too many messages', { messages: Array.from({ length: 11 }, () => ({ role: 'user', text: 'x' })), context }, undefined],
+    [
+      'too many messages',
+      { messages: Array.from({ length: 11 }, () => ({ role: 'user', text: 'x' })), context },
+      undefined,
+    ],
     ['a message over 1000 chars', { messages: [{ role: 'user', text: 'x'.repeat(1001) }], context }, undefined],
     ['last turn not from the user', { messages: [{ role: 'mochi', text: 'hi' }], context }, undefined],
     ['missing context', { messages: chatBody.messages }, undefined],
@@ -144,7 +151,9 @@ describe('POST /api/mochi/lines', () => {
     });
     const res = await lines(req({ context }));
     expect(res.status).toBe(200);
-    expect(await res.json()).toEqual({ lines: { focus: ['Go go!', 'Ch. 4 is cozy'], break: ['Stretch~'], idle: ['Ready?'] } });
+    expect(await res.json()).toEqual({
+      lines: { focus: ['Go go!', 'Ch. 4 is cozy'], break: ['Stretch~'], idle: ['Ready?'] },
+    });
     expect(sdk.generateContent.mock.calls[0][0].config.responseMimeType).toBe('application/json');
   });
 

@@ -5,7 +5,6 @@ import { ANIMATIONS, type MascotState } from '../sprites';
 import { SpriteCanvas } from './sprite-canvas';
 import { useFrameTicker } from '../use-frame-ticker';
 
-
 export function Mascot({ state, scale = 4 }: { state: MascotState; scale?: number }) {
   const anim = ANIMATIONS[state];
   const frame = useFrameTicker(anim.frames.length, anim.fps, state);

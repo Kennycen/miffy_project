@@ -10,6 +10,7 @@ import { useAskStore } from '../store';
 import { RichText } from './rich-text';
 
 const name = CHARACTER.name;
+const They = CHARACTER.pronouns.subject.replace(/^./, (c) => c.toUpperCase());
 
 /** Kind words for every way an answer can fail. */
 export const ERROR_COPY: Record<AskError, string> = {
@@ -23,9 +24,9 @@ export const ERROR_COPY: Record<AskError, string> = {
 
 /** `send`: asks right away. `start`: puts the words in the box so you can finish the question. */
 const CHIPS: { label: string; text: string; kind: 'send' | 'start' }[] = [
-  { label: 'Explain simply', text: 'Explain simply: ', kind: 'start' },
+  { label: 'Explain it', text: 'Explain simply: ', kind: 'start' },
   { label: 'Quiz me', text: 'Quiz me on what I’m studying, one question at a time.', kind: 'send' },
-  { label: 'Plan my study', text: 'Help me make a small study plan for today.', kind: 'send' },
+  { label: 'Make a plan', text: 'Help me make a small study plan for today.', kind: 'send' },
   { label: 'Cheer me up', text: 'I’m feeling a bit stuck. Cheer me up?', kind: 'send' },
 ];
 
@@ -166,16 +167,9 @@ export function ChatPanel({ getContext, avatar, onThinkingChange }: ChatPanelPro
         <div className="flex min-w-0 flex-1 flex-col gap-0.5">
           <p className="font-pixel text-lg leading-tight">Ask {name} anything</p>
           <p className="text-sm text-text-soft">
-            {off
-              ? ERROR_COPY.not_configured
-              : 'Explanations, quick quizzes, and study plans that know what you’re working on.'}
+            {off ? ERROR_COPY.not_configured : `${They} explains, quizzes, and plans, and knows your current task.`}
           </p>
         </div>
-        {messages.length > 0 && (
-          <PixelButton size="sm" variant="ghost" onClick={() => useAskStore.getState().clear()} disabled={streaming}>
-            Clear chat
-          </PixelButton>
-        )}
       </div>
 
       <ol
@@ -224,7 +218,7 @@ export function ChatPanel({ getContext, avatar, onThinkingChange }: ChatPanelPro
           maxLength={MESSAGE_MAX_CHARS}
           value={draft}
           disabled={off}
-          placeholder={off ? 'Not switched on yet' : 'What is osmosis, simply?'}
+          placeholder={off ? 'Not switched on yet' : 'Ask me anything…'}
           onChange={(e) => setDraft(e.target.value)}
           onKeyDown={(e) => {
             if (e.key === 'Enter' && !e.shiftKey && !e.nativeEvent.isComposing) {
@@ -244,9 +238,19 @@ export function ChatPanel({ getContext, avatar, onThinkingChange }: ChatPanelPro
           </PixelButton>
         )}
       </form>
-      <p className="text-sm text-text-soft">
-        Answers come from Google Gemini and can be wrong. Skip anything private. Enter sends, Shift+Enter adds a line.
-      </p>
+      <div className="flex items-start justify-between gap-4 text-sm text-text-soft">
+        <p>Answers come from Google Gemini and can be wrong. Skip anything private.</p>
+        {messages.length > 0 && (
+          <button
+            type="button"
+            disabled={streaming}
+            onClick={() => useAskStore.getState().clear()}
+            className="shrink-0 cursor-pointer underline decoration-dotted underline-offset-4 disabled:cursor-not-allowed disabled:opacity-60"
+          >
+            Clear chat
+          </button>
+        )}
+      </div>
     </div>
   );
 }

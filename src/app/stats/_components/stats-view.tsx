@@ -25,7 +25,7 @@ export function StatsView() {
   const { current, best } = streak(sessions, now);
 
   return (
-    <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-6 sm:px-6 lg:grid-cols-3">
+    <div className="mx-auto grid w-full max-w-6xl grid-cols-1 gap-8 px-4 py-6 sm:px-6 lg:grid-cols-3">
       <PixelCard title="today.log" icon="☀" labelId="today-title">
         <div className="flex flex-col gap-4">
           <div className="flex items-end gap-3">

@@ -1,14 +1,16 @@
 <!--
-  ✿ MOCHI'S PERSONA — write this file by hand ✿
+  ✿ MOCHI'S PERSONA: write this file by hand ✿
 
   This is what Mochi "is" when she answers questions and writes her speech bubbles.
-  Gemini reads everything in this file (except these <!-- comments -->) before every reply.
+  Gemini reads everything in this file before every reply, except this note box
+  (anything between the "less-than, exclamation, dash, dash" opener and the "dash, dash, greater-than" closer).
 
   How to edit:
   - Write in plain English, talking TO Mochi ("You are…", "You love…"). Bullet points are fine.
   - Change anything: her voice, her world, her friends, what she knows, what she avoids.
   - Save, then redeploy on Vercel (or just refresh while running `pnpm dev`). That's it.
   - Keep it under ~8,000 characters; anything longer is cut off to save your free quota.
+  - Want private notes to yourself? Put them in a note box like this one.
 
   You don't have to write safety rules: the app always adds its own "house rules" after this file
   (be kind, never shame, keep answers short, refuse harmful stuff). See src/lib/gemini/prompt.ts.

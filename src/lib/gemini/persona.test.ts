@@ -27,4 +27,12 @@ describe('readPersona', () => {
     writeFileSync(file, '<!-- empty -->\n\n');
     expect(await readPersona(file)).toBe(DEFAULT_PERSONA);
   });
+
+  it('the shipped persona file sends only the persona, not the editing notes', async () => {
+    const text = await readPersona();
+    expect(text).toContain('# Who you are');
+    expect(text).not.toContain('How to edit');
+    expect(text).not.toContain('-->');
+    expect(text).not.toContain('<!--');
+  });
 });

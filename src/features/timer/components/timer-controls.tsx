@@ -16,7 +16,7 @@ export function TimerControls({
 }) {
   const running = status === 'running';
   return (
-    <div className="flex items-center justify-center gap-4">
+    <div className="flex items-center justify-center gap-3 sm:gap-4">
       <PixelButton
         icon="reset"
         onClick={onReset}
@@ -30,7 +30,7 @@ export function TimerControls({
         icon={running ? 'pause' : 'play'}
         onClick={onToggle}
         aria-keyshortcuts="Space"
-        className="min-w-44"
+        className="min-w-36 sm:min-w-44"
       >
         {running ? 'Pause' : status === 'paused' ? 'Resume' : 'Start'}
       </PixelButton>

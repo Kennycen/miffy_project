@@ -38,7 +38,12 @@ export function contextKey(ctx: StudyContext): string {
 }
 
 /** Ask for new lines only when the context changed or the batch is stale, and never more than every 10 min. */
-export function shouldFetchLines(cache: LinesCache | undefined, key: string, lastRequestAt: number, now: number): boolean {
+export function shouldFetchLines(
+  cache: LinesCache | undefined,
+  key: string,
+  lastRequestAt: number,
+  now: number,
+): boolean {
   if (now - lastRequestAt < LINES_MIN_GAP_MS) return false;
   if (!cache) return true;
   return cache.contextKey !== key || now - cache.createdAt > LINES_MAX_AGE_MS;

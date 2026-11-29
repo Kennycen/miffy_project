@@ -38,7 +38,10 @@ describe('useSmartLines', () => {
   });
 
   it('keeps built-in lines when the request fails', async () => {
-    vi.stubGlobal('fetch', vi.fn(async () => Response.json({ error: 'rate_limited' }, { status: 429 })));
+    vi.stubGlobal(
+      'fetch',
+      vi.fn(async () => Response.json({ error: 'rate_limited' }, { status: 429 })),
+    );
     renderHook(() => useSmartLines('focus|t1'));
     await waitFor(() => expect(useAskStore.getState().lastLinesRequestAt).toBeGreaterThan(0));
     expect(useAskStore.getState().lines).toBeUndefined();

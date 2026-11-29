@@ -27,7 +27,9 @@ describe('useAskStore', () => {
 
   it('clears the chat but keeps the cached lines', () => {
     useAskStore.getState().add({ role: 'user', text: 'hi' }, 1);
-    useAskStore.getState().setLines({ contextKey: 'k', createdAt: 1, lines: { focus: ['a'], break: ['b'], idle: ['c'] } });
+    useAskStore
+      .getState()
+      .setLines({ contextKey: 'k', createdAt: 1, lines: { focus: ['a'], break: ['b'], idle: ['c'] } });
     useAskStore.getState().clear();
     expect(useAskStore.getState().messages).toEqual([]);
     expect(useAskStore.getState().lines?.contextKey).toBe('k');

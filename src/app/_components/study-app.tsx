@@ -141,7 +141,7 @@ export function StudyApp() {
 
   return (
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">
-      <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
+      <div className="grid grid-cols-1 gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-8">
           <PixelCard title={`${CHARACTER.name.toLowerCase()}.room`} icon="✿" bodyClassName="p-0" labelId="room-title">
             <MochiRoom
@@ -178,14 +178,14 @@ export function StudyApp() {
               </div>
             </div>
           </PixelCard>
+          <PixelCard title="to-do.txt" icon="✎" labelId="tasks-title">
+            <TaskList activeTaskId={timer.activeTaskId} onSetCurrent={actions.setActiveTask} />
+          </PixelCard>
         </div>
 
         <div className="flex flex-col gap-8">
           <PixelCard title={ASK_TITLE} icon="?" labelId="ask-title">
             <AskMochi />
-          </PixelCard>
-          <PixelCard title="to-do.txt" icon="✎" labelId="tasks-title">
-            <TaskList activeTaskId={timer.activeTaskId} onSetCurrent={actions.setActiveTask} />
           </PixelCard>
           <PixelCard title="sounds.mix" icon="♪" labelId="sounds-title">
             <AmbientMixer />

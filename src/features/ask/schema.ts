@@ -1,6 +1,13 @@
 import { z } from 'zod';
 
-export const ASK_ERRORS = ['not_configured', 'rate_limited', 'bad_request', 'upstream', 'offline', 'interrupted'] as const;
+export const ASK_ERRORS = [
+  'not_configured',
+  'rate_limited',
+  'bad_request',
+  'upstream',
+  'offline',
+  'interrupted',
+] as const;
 export type AskError = (typeof ASK_ERRORS)[number];
 
 export const chatMessageSchema = z.object({

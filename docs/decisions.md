@@ -39,3 +39,17 @@ Append new entries at the bottom. Format: date, decision, why.
 18. **2026-11-29: Zen Maru Gothic for reading text.** Pixelify Sans stepped its curves (s, g hard to read) and
     Press Start 2P titles were 9–11px. Reading text is now Zen Maru Gothic (rounded, very legible, weight 500 on
     pastel); Pixelify Sans stays only for window titles and the logo at ≥ 16px. Press Start 2P removed.
+19. **2026-11-29: Gemini key lives on the server only.** Kenny deploys one site and shares his free quota with
+    friends; users aren't technical, so nobody pastes a key. `GEMINI_API_KEY` in Vercel env, route handlers call
+    Gemini via the official `@google/genai` SDK (Kenny approved the dependency).
+20. **2026-11-29: Bubble lines come in batches, not per bubble.** Free-tier quotas are small (Flash-Lite ≈ a few
+    hundred requests a day). One request writes 8 lines per task/course/exam, cached 3 h, ≥ 10 min apart.
+21. **2026-11-29: Persona is a hand-written Markdown file** (`prompts/mochi-persona.md`), read per request and shipped
+    via `outputFileTracingIncludes`. Fixed house rules are appended after it so edits can't remove kindness/safety.
+    The shipped starter is Mochi's original voice and an original world (Clover Hollow); Mochi stays original.
+22. **2026-11-29: One `CHARACTER` object** (`features/mascot/character.ts`) holds the mascot's name, labels and lines,
+    so a future redesign as another animal is one file + sprites + persona (guide in docs/mascot.md).
+23. **2026-11-29: Default model `gemini-flash-lite-latest`.** Most free daily requests; override with `GEMINI_MODEL`.
+24. **2026-11-29: Taste skill applied selectively.** It targets marketing sites (photos, rounded corners, no lavender)
+    and conflicts with the pixel rules; we used its app-relevant rules (plain copy, one system, balanced columns,
+    no overflow at 320px). Home columns rebalanced: to-do moved under the timer; ask.mochi tops the right column.

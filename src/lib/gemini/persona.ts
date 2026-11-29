@@ -18,7 +18,8 @@ const COMMENT = /<!--[\s\S]*?-->/g;
 
 export async function readPersona(file: string = PERSONA_PATH): Promise<string> {
   try {
-    const text = (await readFile(file, 'utf8')).replace(COMMENT, '').trim();
+    // prompts/ is shipped via outputFileTracingIncludes in next.config.ts, so skip Turbopack's whole-project trace
+    const text = (await readFile(/*turbopackIgnore: true*/ file, 'utf8')).replace(COMMENT, '').trim();
     return text || DEFAULT_PERSONA;
   } catch {
     return DEFAULT_PERSONA;

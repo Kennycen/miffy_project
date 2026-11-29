@@ -25,7 +25,13 @@ function describeContext(c: StudyContext): string {
   if (c.course) lines.push(`- Course: ${c.course}`);
   if (c.exam) {
     const when =
-      c.exam.daysLeft > 1 ? `in ${c.exam.daysLeft} days` : c.exam.daysLeft === 1 ? 'tomorrow (1 day)' : c.exam.daysLeft === 0 ? 'today' : 'already passed';
+      c.exam.daysLeft > 1
+        ? `in ${c.exam.daysLeft} days`
+        : c.exam.daysLeft === 1
+          ? 'tomorrow (1 day)'
+          : c.exam.daysLeft === 0
+            ? 'today'
+            : 'already passed';
     lines.push(`- Upcoming exam: ${c.exam.name}, ${when}`);
   }
   lines.push(`- Studied today: ${c.sessionsToday} sessions, ${Math.round(c.minutesToday)} minutes`);
@@ -58,6 +64,6 @@ export function buildSystemPrompt(persona: string, ctx: StudyContext, purpose: '
     who,
     `What you know about the student's session right now:\n${describeContext(ctx)}`,
     HOUSE_RULES,
-    purpose === 'lines' ? LINES_TASK : 'Now reply to the student\'s latest message.',
+    purpose === 'lines' ? LINES_TASK : "Now reply to the student's latest message.",
   ].join('\n\n');
 }
