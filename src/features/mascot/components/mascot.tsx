@@ -10,6 +10,7 @@ const LABEL: Record<MascotState, string> = {
   break: 'Mochi napping',
   celebrate: 'Mochi hopping with a heart',
   wave: 'Mochi waving hello',
+  sleepy: 'Mochi yawning sleepily',
 };
 
 export function Mascot({ state, scale = 4 }: { state: MascotState; scale?: number }) {

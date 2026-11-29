@@ -2,7 +2,10 @@ import { expect, test } from '@playwright/test';
 
 test.beforeEach(async ({ page }) => {
   await page.goto('/');
-  await page.evaluate(() => localStorage.clear());
+  await page.evaluate(() => {
+    localStorage.clear();
+    localStorage.setItem('mochi-onboarding', JSON.stringify({ state: { done: true }, version: 1 }));
+  });
   await page.reload();
 });
 

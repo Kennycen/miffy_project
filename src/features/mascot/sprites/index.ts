@@ -3,9 +3,10 @@ import { celebrate } from './celebrate';
 import { flower } from './flower';
 import { focus } from './focus';
 import { idle } from './idle';
+import { sleepy } from './sleepy';
 import { wave } from './wave';
 
-export type MascotState = 'idle' | 'focus' | 'break' | 'celebrate' | 'wave';
+export type MascotState = 'idle' | 'focus' | 'break' | 'celebrate' | 'wave' | 'sleepy';
 
 export interface Animation {
   frames: string[][];
@@ -19,6 +20,7 @@ export const ANIMATIONS: Record<MascotState, Animation> = {
   break: { frames: breakFrames, fps: 2 },
   celebrate: { frames: celebrate, fps: 6 },
   wave: { frames: wave, fps: 4 },
+  sleepy: { frames: sleepy, fps: 1 },
 };
 
 export const FLOWER_STAGES = flower;

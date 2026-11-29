@@ -89,7 +89,14 @@ export function StudyApp() {
   }, []);
 
   const now = Math.max(timer.now, wallNow, at);
-  const mascotState = deriveMascotState({ status: timer.status, mode: timer.mode, now, celebrateUntil, waveUntil });
+  const mascotState = deriveMascotState({
+    status: timer.status,
+    mode: timer.mode,
+    now,
+    celebrateUntil,
+    waveUntil,
+    hour: new Date(now).getHours(),
+  });
 
   const message = useMemo(() => {
     if (override && override.until > now) return override.text;
@@ -154,8 +161,6 @@ export function StudyApp() {
           </PixelCard>
         </div>
       </div>
-
-      <footer className="pb-4 text-center text-base text-text-soft">Space starts or pauses, S skips, R resets.</footer>
     </div>
   );
 }

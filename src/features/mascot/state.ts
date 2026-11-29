@@ -7,14 +7,20 @@ export interface MascotInputs {
   now: number;
   celebrateUntil: number;
   waveUntil: number;
+  /** local hour 0–23; idle Mochi gets sleepy late at night */
+  hour?: number;
+}
+
+export function isLateNight(hour: number): boolean {
+  return hour >= 23 || hour < 5;
 }
 
 /** Timer state → which animation Mochi plays. Pure so it can be unit tested. */
-export function deriveMascotState({ status, mode, now, celebrateUntil, waveUntil }: MascotInputs): MascotState {
+export function deriveMascotState({ status, mode, now, celebrateUntil, waveUntil, hour }: MascotInputs): MascotState {
   if (now < celebrateUntil) return 'celebrate';
   if (now < waveUntil) return 'wave';
   if (status === 'running') return mode === 'focus' ? 'focus' : 'break';
-  return 'idle';
+  return hour !== undefined && isLateNight(hour) ? 'sleepy' : 'idle';
 }
 
 /** Kind, never-shaming lines. */
@@ -30,6 +36,7 @@ export const MESSAGES: Record<MascotState | 'abandoned' | 'paused', readonly str
   break: ['Stretch those paws~', 'Zzz… rest is part of it.', 'Sip some tea ♡', 'Look out a window for a bit.'],
   celebrate: ['You did it!! ♡', 'Session complete! Yay!', 'So proud of you!', 'Another flower petal!'],
   wave: ['Hi hi! Welcome back ♡', 'Good to see you!'],
+  sleepy: ['*yawn* It’s getting late…', 'Sleep helps memory too ♡', 'One more, then bed?'],
   abandoned: ['That’s okay. Let’s try again when you’re ready.'],
   paused: ['Taking a breather? No rush.', 'I’ll wait right here ♡'],
 };

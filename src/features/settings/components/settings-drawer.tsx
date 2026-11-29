@@ -10,7 +10,8 @@ import { PixelButton } from '@/components/ui/pixel-button';
 import { PixelModal } from '@/components/ui/pixel-modal';
 import { PixelSlider } from '@/components/ui/pixel-slider';
 import { PixelToggle } from '@/components/ui/pixel-toggle';
-import { ThemePicker } from '@/features/settings/components/theme-picker';
+import { DataSection } from './data-section';
+import { ThemePicker } from './theme-picker';
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -183,21 +184,8 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
           />
         </Section>
 
-        <Section title="Keyboard shortcuts">
-          <ul className="grid grid-cols-[auto_1fr] gap-x-4 gap-y-1 text-base">
-            <li className="contents">
-              <kbd className="font-press text-[10px]">Space</kbd>
-              <span>start / pause</span>
-            </li>
-            <li className="contents">
-              <kbd className="font-press text-[10px]">S</kbd>
-              <span>skip</span>
-            </li>
-            <li className="contents">
-              <kbd className="font-press text-[10px]">R</kbd>
-              <span>reset</span>
-            </li>
-          </ul>
+        <Section title="Your data">
+          <DataSection />
         </Section>
       </div>
     </PixelModal>

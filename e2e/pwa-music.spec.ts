@@ -5,6 +5,10 @@ test('works without Spotify configured', async ({ request, page }) => {
   expect((await request.get('/api/spotify/login', { maxRedirects: 0 })).status()).toBe(503);
 
   await page.goto('/');
+  await page.evaluate(() =>
+    localStorage.setItem('mochi-onboarding', JSON.stringify({ state: { done: true }, version: 1 })),
+  );
+  await page.reload();
   await page.getByRole('radio', { name: 'Spotify' }).click();
   await expect(page.getByText('Spotify login isn’t set up on this server')).toBeVisible();
   await page.getByLabel('Focus playlist').fill('https://open.spotify.com/playlist/37i9dQZF1DWWQRwui0ExPn');

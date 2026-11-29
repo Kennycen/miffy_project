@@ -11,7 +11,7 @@ _Last updated: 2026-11-29_
 | M3 Sound | ✅ Done | Howler mixer, 6 generated CC0 loops, presets, 3 chimes, ducking, autoplay prompt |
 | M4 Stats + Room | ✅ Done | /stats (today, streak, week bars, heatmap, per task/course), Cozy Room shop, goal bonus, exam mode |
 | M5 Spotify + PWA | ✅ Done | PKCE route handlers, Premium SDK player + free embed, YouTube embed, manifest, offline SW |
-| M6 Polish | ⏳ Next | Phase 5 |
+| M6 Polish | ✅ Done | Onboarding, backup/restore/reset, shortcuts help, sleepy Mochi, contrast tests |
 
 Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
 
@@ -49,7 +49,15 @@ Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
 - PWA: `app/manifest.ts`, pixel icons in `public/icons/`, hand-written `public/sw.js` (network-first pages,
   cache-first audio + static assets), registered in production only.
 
+## Phase 5 notes
+- Onboarding: 3 steps from Mochi on first visit (`features/onboarding`), skippable.
+- Settings → Your data: download backup (JSON), restore (validated, known keys only), reset all.
+- `?` opens keyboard shortcuts anywhere; footer link too.
+- Mochi `sleepy` state when idle between 23:00 and 05:00.
+- Every theme passes WCAG AA for text, soft text, and accent buttons (`src/lib/theme-contrast.test.ts`).
+- `/dev/components` returns 404 in production (`src/proxy.ts`).
+
 ## Known gaps / follow-ups
-- `sleepy` mascot state (after 23:00) not drawn yet (Phase 1 didn't require it).
-- `/dev/components` is public in production; hide it before launch.
+- Lighthouse not run in this environment (no Lighthouse CLI); run it on a deploy and aim for ≥ 90.
+- Transcode WAV audio to mp3/ogg once an encoder is available (smaller downloads).
 - Spotify Premium playback is untested against a real account (needs `SPOTIFY_CLIENT_ID`; see `.env.example`).

@@ -31,13 +31,17 @@ src/
     globals.css           Tailwind import, @theme tokens, pixel @utility classes
     themes.css            per-theme CSS variables ([data-theme="…"])
     icon.svg              favicon (file convention)
-    _components/          app shell: study-app, app-providers, hydrate-stores
+    _components/          shell (app-providers, app-header, session-effects, hydrate-stores)
+                          + compositions across features (study-app, mochi-room)
+    stats/  api/spotify/  routes (stats page; PKCE route handlers)
     dev/components/       style guide route (+ private _components/)
   features/<name>/        one folder per feature, owns its UI + state + schema + tests
     timer/                engine.ts (pure), store.ts, use-timer.ts, schema.ts, components/
-    tasks/  settings/  stats/  mascot/ (sprites/, state.ts, components/)
+    mascot/               sprites/ (string-array frames), state.ts, store.ts (reactions)
+    tasks/ settings/ stats/ sound/ room/ exam/ music/ onboarding/
+  proxy.ts                404s /dev/* in production
   components/ui/          shared pixel UI kit (pixel-button, pixel-card, pixel-modal, …)
-  lib/                    framework-agnostic helpers: storage/persist, sprites/, audio/, hooks/
+  lib/                    helpers: storage/ (persist, backup), sprites/, audio/, spotify/, hooks/
 e2e/                      Playwright specs        docs/   project memory (see below)
 ```
 Rules: features may import `components/ui` and `lib`, never another feature's components
@@ -62,7 +66,9 @@ Rules: features may import `components/ui` and `lib`, never another feature's co
 - **Copy:** kind, never shaming; sentence case; plain verbs. A11y: real buttons, visible focus,
   live region for completion, keyboard Space/S/R.
 - **Dependencies:** only those in docs/roadmap.md "Stack". Ask before adding any other library.
-- App must work with no API keys until Phase 4 (Spotify).
+- App must work with no API keys: Spotify is optional (`.env.example`), embeds need no auth.
+- New persisted store → add its key to `STORAGE_KEYS` (`lib/storage/backup.ts`) and `hydrate-stores.ts`.
+- Audio files are generated in code and CC0; credit any new file in `public/audio/LICENSES.md`.
 
 ## Skills to use
 | When | Skill |

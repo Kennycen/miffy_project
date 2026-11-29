@@ -12,6 +12,13 @@ describe('mascot state machine', () => {
     expect(deriveMascotState({ ...base, status: 'paused' })).toBe('idle');
   });
 
+  it('gets sleepy late at night only when idle', () => {
+    expect(deriveMascotState({ ...base, hour: 23 })).toBe('sleepy');
+    expect(deriveMascotState({ ...base, hour: 2 })).toBe('sleepy');
+    expect(deriveMascotState({ ...base, hour: 5 })).toBe('idle');
+    expect(deriveMascotState({ ...base, hour: 23, status: 'running' })).toBe('focus');
+  });
+
   it('celebrate and wave take priority while active', () => {
     expect(deriveMascotState({ ...base, status: 'running', waveUntil: 2000 })).toBe('wave');
     expect(deriveMascotState({ ...base, waveUntil: 2000, celebrateUntil: 2000 })).toBe('celebrate');

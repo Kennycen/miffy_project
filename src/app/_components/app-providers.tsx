@@ -5,7 +5,9 @@ import { AudioSync } from '@/features/sound/components/audio-sync';
 import { useSettingsStore } from '@/features/settings/store';
 import { AppHeader } from './app-header';
 import { hydrateStores, useAppReady } from './hydrate-stores';
+import { Onboarding } from '@/features/onboarding/components/onboarding';
 import { SessionEffects } from './session-effects';
+import { ShortcutsHelp } from './shortcuts-help';
 
 /**
  * Loads persisted state after mount, then renders the app shell. Everything below
@@ -39,6 +41,11 @@ export function AppProviders({ children }: { children: ReactNode }) {
     <>
       <AppHeader />
       {children}
+      <footer className="mx-auto flex w-full max-w-6xl flex-wrap justify-center gap-x-4 gap-y-1 px-4 pb-8 text-base text-text-soft">
+        <span>Space starts or pauses, S skips, R resets.</span>
+        <ShortcutsHelp />
+      </footer>
+      <Onboarding />
       <SessionEffects />
       <AudioSync />
     </>
