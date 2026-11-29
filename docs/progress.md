@@ -83,7 +83,7 @@ Branch: `main` (PR #1 merged phases 0–5; Kenny asked for work directly on `mai
 
 ## Known gaps / follow-ups
 
-- Not yet tried against a real Gemini key: check `gemini-flash-lite-latest` resolves and the free limits in AI Studio.
+- Verified with a real key: `gemini-3.5-flash-lite` answers chat and line batches. Check free limits in AI Studio.
 - Per-visitor rate limits are in memory (best effort on Vercel). A shared store (e.g. Vercel KV) would make them exact.
 - Small pixel buttons (`size="sm"`) are ~30px tall, under the 44px tap-size guideline on phones.
 - Lighthouse not run in this environment (no Lighthouse CLI); run it on a deploy and aim for ≥ 90.

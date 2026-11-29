@@ -2,7 +2,11 @@ import 'server-only';
 import { ApiError, GoogleGenAI } from '@google/genai';
 import { NextResponse } from 'next/server';
 
-export const DEFAULT_MODEL = 'gemini-flash-lite-latest';
+/**
+ * Free tier: Flash-Lite gets the most requests a day. Model ids change over time; if Gemini answers
+ * "model not found", pick a current id from https://ai.google.dev/gemini-api/docs/models and set GEMINI_MODEL.
+ */
+export const DEFAULT_MODEL = 'gemini-3.5-flash-lite';
 
 /** Reads the Gemini key from the server environment. The key never reaches the browser. */
 export function geminiConfig(): { apiKey: string; model: string } | null {
@@ -26,8 +30,11 @@ export function errorResponse(error: MochiError) {
 
 /** Map an SDK error to ours. A Gemini 429 means the free quota is used up for now; we never retry it. */
 export function classifyError(err: unknown): MochiError {
-  if (err instanceof ApiError && err.status === 429) return 'rate_limited';
-  if (typeof err === 'object' && err && (err as { status?: number }).status === 429) return 'rate_limited';
+  const status = typeof err === 'object' && err ? (err as { status?: number }).status : undefined;
+  if ((err instanceof ApiError && err.status === 429) || status === 429) return 'rate_limited';
+  // the browser only sees "upstream"; log the real reason for the terminal / Vercel logs (never the key)
+  const message = err instanceof Error ? err.message : String(err);
+  console.error(`[ask-mochi] Gemini request failed (status ${status ?? 'none'}): ${message.slice(0, 500)}`);
   return 'upstream';
 }
 

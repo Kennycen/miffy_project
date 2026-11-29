@@ -11,8 +11,9 @@ switched on, and Mochi uses her built-in lines.
 2. **Vercel:** Project → Settings → Environment Variables → add `GEMINI_API_KEY` (Production, and Preview if you
    want it there too) → **Redeploy** (env changes only apply to new deployments).
 3. **Local:** put `GEMINI_API_KEY=...` in `.env.local` (git-ignored), restart `pnpm dev`.
-4. Optional: `GEMINI_MODEL` picks the model. Default `gemini-flash-lite-latest` (an alias Google keeps pointed at
-   the newest Flash-Lite). Model names change; the list is at <https://ai.google.dev/gemini-api/docs/models>.
+4. Optional: `GEMINI_MODEL` picks the model. Default `gemini-3.5-flash-lite` (most free requests a day). Model ids
+   change; the list is at <https://ai.google.dev/gemini-api/docs/models>. If chat fails, the server logs the reason
+   as `[ask-mochi] Gemini request failed …` (terminal in dev, Vercel → Logs in production).
 
 ## Free tier: what to expect
 

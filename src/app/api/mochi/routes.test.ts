@@ -77,7 +77,7 @@ describe('POST /api/mochi/chat', () => {
     expect(res.headers.get('content-type')).toContain('text/plain');
     expect(await res.text()).toBe('Osmosis is water moving ♡');
     const call = sdk.generateContentStream.mock.calls[0][0];
-    expect(call.model).toBe('gemini-flash-lite-latest');
+    expect(call.model).toBe('gemini-3.5-flash-lite');
     expect(call.contents).toEqual([{ role: 'user', parts: [{ text: 'What is osmosis?' }] }]);
     expect(call.config.systemInstruction).toContain('Read ch. 4');
   });
@@ -138,9 +138,15 @@ describe('POST /api/mochi/chat', () => {
     expect(sdk.generateContentStream).toHaveBeenCalledTimes(1);
   });
 
-  it('turns other Gemini failures into upstream', async () => {
-    sdk.generateContentStream.mockRejectedValue(new Error('boom'));
+  it('turns other Gemini failures into upstream and logs why (without the key)', async () => {
+    const log = vi.spyOn(console, 'error').mockImplementation(() => {});
+    sdk.generateContentStream.mockRejectedValue(new ApiError({ message: 'model not found', status: 404 }));
     expect((await chat(req(chatBody))).status).toBe(502);
+    const logged = log.mock.calls.flat().join(' ');
+    expect(logged).toContain('model not found');
+    expect(logged).toContain('404');
+    expect(logged).not.toContain('test-key');
+    log.mockRestore();
   });
 });
 

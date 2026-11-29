@@ -53,3 +53,7 @@ Append new entries at the bottom. Format: date, decision, why.
 24. **2026-11-29: Taste skill applied selectively.** It targets marketing sites (photos, rounded corners, no lavender)
     and conflicts with the pixel rules; we used its app-relevant rules (plain copy, one system, balanced columns,
     no overflow at 320px). Home columns rebalanced: to-do moved under the timer; ask.mochi tops the right column.
+25. **2026-11-29: Default model is a pinned id, `gemini-3.5-flash-lite`.** The `gemini-flash-lite-latest` alias returned
+    404 for Kenny's key (v1 API). Checked against the key's model list. Upstream failures are now logged server-side.
+26. **2026-11-29: `export const instant = false` on `/` and `/stats`.** The UI renders only after localStorage hydration,
+    so Next 16's dev-only instant-navigation validation can't render these pages; we opt them out (docs' documented path).
