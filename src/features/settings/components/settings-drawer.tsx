@@ -13,6 +13,7 @@ import { PixelToggle } from '@/components/ui/pixel-toggle';
 import { SURPRISE_FREQUENCIES, type SurpriseFrequency } from '@/features/mascot/surprise';
 import { DataSection } from './data-section';
 import { ThemePicker } from './theme-picker';
+import { CHARACTER } from '@/features/mascot/character';
 
 const SURPRISE_LABEL: Record<SurpriseFrequency, string> = { off: 'Off', sometimes: 'Sometimes', often: 'Often' };
 
@@ -161,7 +162,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
           <PixelToggle
             id="notifs"
             label="Notify when a session ends"
-            description="Handy when Mochi is in a background tab."
+            description={`Handy when ${CHARACTER.name} is in a background tab.`}
             checked={s.notifications}
             onChange={async (v) => {
               setNotifNote(null);
@@ -187,7 +188,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
           />
         </Section>
 
-        <Section title="Mochi">
+        <Section title={CHARACTER.name}>
           <div className="flex flex-col gap-2">
             <span id="surprises-label">Surprise pop-ups</span>
             <div role="radiogroup" aria-labelledby="surprises-label" className="flex flex-wrap gap-3">
@@ -204,7 +205,7 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
                 </PixelButton>
               ))}
             </div>
-            <p className="text-sm text-text-soft">Mochi pops in to play now and then, even during focus.</p>
+            <p className="text-sm text-text-soft">{CHARACTER.name} pops in to play now and then, even during focus.</p>
           </div>
         </Section>
 

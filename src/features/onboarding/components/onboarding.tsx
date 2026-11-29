@@ -6,9 +6,10 @@ import { PixelModal } from '@/components/ui/pixel-modal';
 import { Mascot, SpeechBubble } from '@/features/mascot/components/mascot';
 import type { MascotState } from '@/features/mascot/sprites';
 import { useOnboardingStore } from '../store';
+import { CHARACTER } from '@/features/mascot/character';
 
 const STEPS: { state: MascotState; text: string }[] = [
-  { state: 'wave', text: 'Hi, I’m Mochi! I’ll keep you company while you study.' },
+  { state: 'wave', text: `Hi, I’m ${CHARACTER.name}! I’ll keep you company while you study.` },
   { state: 'focus', text: 'Add a task, press Start, and focus until the chime. Then we take a little break.' },
   { state: 'celebrate', text: 'Every finished session earns a star for our room. Rest days are okay too ♡' },
 ];

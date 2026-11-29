@@ -1,5 +1,7 @@
-// Mochi — original pixel bunny. One char per pixel; see LEGEND in @/lib/sprites/palette.ts.
-// Authored by hand (pixel coordinates); keep frames 32x32 (flower: 16x16).
+// Mochi (original pixel bunny). One char per pixel; legend + colors in @/lib/sprites/palette.ts.
+// Frames are 32x32. Row map of the standing pose (0 = top row):
+//   0-1 empty · 2-8 ears · 9-18 head (eyes 12-13, cheeks + nose 14, mouth 15-16) · 19-21 scarf
+//   22-29 body + paws · 30-31 feet. Redrawing as another animal? See docs/mascot.md → "Make it a different animal".
 
 export const idle: string[][] = [
   [

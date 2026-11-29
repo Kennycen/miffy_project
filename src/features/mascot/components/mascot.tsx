@@ -1,26 +1,15 @@
 'use client';
 
+import { CHARACTER } from '../character';
 import { ANIMATIONS, type MascotState } from '../sprites';
 import { SpriteCanvas } from './sprite-canvas';
 import { useFrameTicker } from '../use-frame-ticker';
 
-const LABEL: Record<MascotState, string> = {
-  idle: 'Mochi the bunny, idling and blinking',
-  focus: 'Mochi reading a little book',
-  break: 'Mochi napping',
-  celebrate: 'Mochi hopping with a heart',
-  wave: 'Mochi waving hello',
-  sleepy: 'Mochi yawning sleepily',
-  walk: 'Mochi waddling around',
-  happy: 'Mochi smiling happily',
-  munch: 'Mochi munching a strawberry',
-  peek: 'Mochi peeking out',
-};
 
 export function Mascot({ state, scale = 4 }: { state: MascotState; scale?: number }) {
   const anim = ANIMATIONS[state];
   const frame = useFrameTicker(anim.frames.length, anim.fps, state);
-  return <SpriteCanvas frame={anim.frames[frame]} scale={scale} label={LABEL[state]} />;
+  return <SpriteCanvas frame={anim.frames[frame]} scale={scale} label={CHARACTER.labels[state]} />;
 }
 
 /** Comic speech bubble in pixel style; announced politely to screen readers. */

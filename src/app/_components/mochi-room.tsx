@@ -13,6 +13,7 @@ import { useReducedMotion } from '@/lib/hooks/use-reduced-motion';
 import { RoomDecor } from '@/features/room/components/room-decor';
 import { RoomShop } from '@/features/room/components/room-shop';
 import { useRoomStore } from '@/features/room/store';
+import { CHARACTER } from '@/features/mascot/character';
 
 const SPARKLES = [
   { left: '18%', top: '18%', delay: '0s' },
@@ -58,7 +59,7 @@ export function MochiRoom({
 
   return (
     <div className="flex flex-col">
-      <div className="relative h-72 overflow-hidden" aria-label="Mochi's room">
+      <div className="relative h-72 overflow-hidden" aria-label={`${CHARACTER.name}’s room`}>
         {/* wallpaper bands */}
         <div aria-hidden className="absolute inset-0 flex flex-col">
           <div className="h-1/3" style={{ background: 'var(--sky-1)' }} />
@@ -82,7 +83,7 @@ export function MochiRoom({
         <button
           ref={mochiRef}
           type="button"
-          aria-label="Pet Mochi"
+          aria-label={`Pet ${CHARACTER.name}`}
           onClick={pet}
           className="absolute bottom-9 -translate-x-1/2 cursor-pointer"
           style={{

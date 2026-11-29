@@ -4,6 +4,7 @@ import { useEffect, useMemo, useState } from 'react';
 import { PixelCard } from '@/components/ui/pixel-card';
 import { deriveMascotState, pickMessage } from '@/features/mascot/state';
 import { useMascotStore } from '@/features/mascot/store';
+import { CHARACTER } from '@/features/mascot/character';
 import { MochiRoom } from './mochi-room';
 import { useSettingsStore } from '@/features/settings/store';
 import { AmbientMixer } from '@/features/sound/components/ambient-mixer';
@@ -114,7 +115,7 @@ export function StudyApp() {
     <div className="mx-auto flex w-full max-w-6xl flex-col gap-6 px-4 py-6 sm:px-6">
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1.35fr)_minmax(0,1fr)]">
         <div className="flex flex-col gap-8">
-          <PixelCard title="mochi.room" icon="✿" bodyClassName="p-0" labelId="room-title">
+          <PixelCard title={`${CHARACTER.name.toLowerCase()}.room`} icon="✿" bodyClassName="p-0" labelId="room-title">
             <MochiRoom
               state={mascotState}
               message={message}

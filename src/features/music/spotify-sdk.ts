@@ -1,5 +1,7 @@
 'use client';
 
+import { CHARACTER } from '@/features/mascot/character';
+
 /**
  * Minimal Spotify Web Playback SDK wrapper (Premium only). The SDK script is loaded on
  * demand; tokens come from /api/spotify/token (httpOnly cookies stay on the server).
@@ -66,7 +68,7 @@ export async function createSpotifyPlayer(handlers: {
   const Spotify = await loadSdk();
   let deviceId = '';
   const player = new Spotify.Player({
-    name: 'Mochi Study',
+    name: CHARACTER.appName,
     volume: 0.6,
     getOAuthToken: (cb) => void fetchToken().then((t) => t && cb(t)),
   });

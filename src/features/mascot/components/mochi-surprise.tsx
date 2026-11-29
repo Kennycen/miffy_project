@@ -21,6 +21,7 @@ import {
 } from '../surprise';
 import { useSurpriseStore } from '../surprise-store';
 import { Mascot, SpeechBubble } from './mascot';
+import { CHARACTER } from '../character';
 
 const CHECK_EVERY_MS = 5000;
 const RETRY_BLOCKED_MS = 30_000;
@@ -135,7 +136,7 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
   return (
     <div className="pointer-events-none fixed inset-0 z-40 grid place-items-center p-4">
       <p className="sr-only" aria-live="polite">
-        Mochi popped in!
+        {CHARACTER.name} popped in!
       </p>
       <div
         role="dialog"
@@ -145,7 +146,7 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
       >
         <header className="flex items-center justify-between border-b-4 border-line bg-accent px-3 py-1.5 text-accent-text">
           <h2 id="surprise-title" className="font-pixel text-base leading-none">
-            mochi.exe
+            {CHARACTER.name.toLowerCase()}.exe
           </h2>
           <button
             type="button"
@@ -175,7 +176,7 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
                   <button
                     key={i}
                     type="button"
-                    aria-label={i === slot ? 'Catch Mochi' : 'Empty burrow'}
+                    aria-label={i === slot ? `Catch ${CHARACTER.name}` : 'Empty burrow'}
                     onClick={i === slot ? catchMochi : undefined}
                     className="absolute bottom-3 h-32 w-20 -translate-x-1/2 cursor-pointer sm:w-24"
                     style={{ left }}

@@ -5,6 +5,7 @@ import { useShallow } from 'zustand/react/shallow';
 import { useSettingsStore } from '@/features/settings/store';
 import { useTimerStore } from './store';
 import { formatClock, getProgress, getRemaining, MODE_LABEL } from './engine';
+import { CHARACTER } from '@/features/mascot/character';
 
 const TICK_MS = 250;
 
@@ -57,7 +58,7 @@ export function useTimerTicker(): void {
   useEffect(() => {
     document.title =
       timer.status === 'idle'
-        ? 'Mochi Study ♡'
+        ? `${CHARACTER.appName} ♡`
         : `🐰 ${clock} ${MODE_LABEL[timer.mode]}${timer.status === 'paused' ? ' (paused)' : ''}`;
   }, [clock, timer.mode, timer.status]);
 }

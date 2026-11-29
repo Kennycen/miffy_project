@@ -8,6 +8,7 @@ import type { Mode, Status } from '@/features/timer/engine';
 import { spotifyPlaylistId, youtubeEmbedUrl } from '../links';
 import { createSpotifyPlayer, type SpotifyHandle, type TrackInfo } from '../spotify-sdk';
 import { useMusicStore } from '../store';
+import { CHARACTER } from '@/features/mascot/character';
 
 type SpotifyStatus = { configured: boolean; connected: boolean } | null;
 
@@ -257,7 +258,7 @@ export function MusicPlayer({ mode, status }: { mode: Mode; status: Status }) {
       )}
 
       <p className="flex items-center gap-2 text-sm text-text-soft">
-        <PixelIcon name="note" size={12} /> Music plays through Spotify or YouTube. Mochi never stores your account.
+        <PixelIcon name="note" size={12} /> Music plays through Spotify or YouTube. {CHARACTER.name} never stores your account.
       </p>
     </div>
   );

@@ -4,14 +4,15 @@ import { AppProviders } from '@/app/_components/app-providers';
 import { THEMES } from '@/features/settings/schema';
 import { SETTINGS_KEY } from '@/features/settings/store';
 import './globals.css';
+import { CHARACTER } from '@/features/mascot/character';
 
 const pixelify = Pixelify_Sans({ variable: '--font-pixelify', subsets: ['latin'] });
 // Zen Maru Gothic: rounded and very legible for reading text; Pixelify Sans stays for titles only.
 const zenMaru = Zen_Maru_Gothic({ variable: '--font-zen-maru', subsets: ['latin'], weight: ['400', '500', '700'] });
 
 export const metadata: Metadata = {
-  title: 'Mochi Study ♡',
-  description: 'A cozy pixel study timer with Mochi the bunny: pomodoro, tasks, and gentle encouragement.',
+  title: `${CHARACTER.appName} ♡`,
+  description: `A cozy pixel study timer with ${CHARACTER.name} the ${CHARACTER.species}: pomodoro, tasks, an AI study buddy, and gentle encouragement.`,
 };
 
 export const viewport: Viewport = {

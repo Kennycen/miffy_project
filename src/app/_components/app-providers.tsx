@@ -9,6 +9,7 @@ import { MochiSurprise } from '@/features/mascot/components/mochi-surprise';
 import { Onboarding } from '@/features/onboarding/components/onboarding';
 import { SessionEffects } from './session-effects';
 import { ShortcutsHelp } from './shortcuts-help';
+import { CHARACTER } from '@/features/mascot/character';
 
 /**
  * Loads persisted state after mount, then renders the app shell. Everything below
@@ -34,7 +35,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   if (!ready) {
     return (
       <div className="grid min-h-dvh place-items-center">
-        <p className="animate-float font-pixel text-lg text-text-soft">mochi is waking up…</p>
+        <p className="animate-float font-pixel text-lg text-text-soft">{CHARACTER.name.toLowerCase()} is waking up…</p>
       </div>
     );
   }
