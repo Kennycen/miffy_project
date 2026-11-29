@@ -34,13 +34,15 @@ Pages are statically prerendered (`cacheComponents`). Everything stateful is cli
 ## Stores (localStorage keys)
 | Store | Key | Persisted |
 |---|---|---|
-| `features/settings/store.ts` | `mochi-settings` | theme, durations, longBreakEvery, autoStartNext, sound, notifications, dailyGoalMinutes |
+| `features/settings/store.ts` | `mochi-settings` (v3) | theme, durations, longBreakEvery, autoStartNext, sound, notifications, dailyGoalMinutes, surprises |
 | `features/timer/store.ts` | `mochi-timer` | TimerState |
 | `features/tasks/store.ts` | `mochi-tasks` | tasks |
 | `features/stats/store.ts` | `mochi-stats` | sessions, lastWaveDay, lastGoalDay |
 | `features/room/store.ts` | `mochi-room` | stars, owned, placed |
 | `features/exam/store.ts` | `mochi-exam` | exam (name, date, targetHours, createdAt) |
 | `features/music/store.ts` | `mochi-music` | source, focus/break playlists, youtubeUrl, autoSwitch, pauseWithTimer |
+| `features/onboarding/store.ts` | `mochi-onboarding` | done |
+| `features/mascot/play-store.ts` | `mochi-play` | catchDay, catchesToday (peekaboo star cap) |
 
 `lib/storage/persist.ts` → `persistOptions()` gives every store: `skipHydration`, versioned
 `migrate`, and a `merge` that zod-validates and backs up corrupt blobs to `<key>:backup:<ts>`.
@@ -48,6 +50,11 @@ Pages are statically prerendered (`cacheComponents`). Everything stateful is cli
 ## Mascot
 `features/mascot/state.ts` → `deriveMascotState()` maps timer status + temporary windows
 (celebrate 4.5s after a focus completes, wave on first visit of the day) to an animation.
+Priority: celebrate > munch > happy > wave > running states > sleepy/idle; the room swaps `idle` for `walk`
+while she wanders. Pet/treat windows live in the non-persisted `useMascotStore` (`pet`, `feed`).
+Surprise pop-ups: `MochiSurprise` (in `AppProviders`) checks every 5 s against `nextSurpriseAt()`; when blocked
+(onboarding, `dialog[open]`, hidden tab) it retries every 30 s. `useSurpriseStore` holds the open kind;
+`/dev/components` can trigger each kind.
 `use-frame-ticker.ts` runs requestAnimationFrame capped at the state's fps (≤ 6), frozen on
 frame 0 for reduced motion. `sprite-canvas.tsx` draws parsed frames at an integer scale × rounded
 devicePixelRatio.

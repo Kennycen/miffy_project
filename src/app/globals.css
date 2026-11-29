@@ -44,6 +44,7 @@
   --animate-twinkle: twinkle 1.2s steps(3) infinite;
   --animate-drift: drift 60s steps(120) infinite;
   --animate-pop: pop 0.3s steps(3) both;
+  --animate-rise: rise 0.9s steps(4) both;
 
   @keyframes float {
     0%,
@@ -71,6 +72,16 @@
     }
     to {
       transform: translateX(110%);
+    }
+  }
+  @keyframes rise {
+    from {
+      transform: translateY(0);
+      opacity: 1;
+    }
+    to {
+      transform: translateY(-28px);
+      opacity: 0;
     }
   }
   @keyframes pop {

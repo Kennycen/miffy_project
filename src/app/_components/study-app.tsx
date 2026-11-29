@@ -35,7 +35,7 @@ export function StudyApp() {
   const sessions = useStatsStore((s) => s.sessions);
   const dailyGoal = useSettingsStore((s) => s.dailyGoalMinutes);
   const tasks = useTasksStore((s) => s.tasks);
-  const { celebrateUntil, waveUntil, override, at } = useMascotStore();
+  const { celebrateUntil, waveUntil, happyUntil, munchUntil, override, at } = useMascotStore();
   const [rotate, setRotate] = useState(0);
   const [wallNow, setWallNow] = useState(() => Date.now());
 
@@ -60,12 +60,12 @@ export function StudyApp() {
 
   // re-render when a temporary mascot state (celebrate / wave / message) expires
   useEffect(() => {
-    const until = Math.max(celebrateUntil, waveUntil, override?.until ?? 0);
+    const until = Math.max(celebrateUntil, waveUntil, happyUntil, munchUntil, override?.until ?? 0);
     const delay = until - Date.now();
     if (delay <= 0) return;
     const id = window.setTimeout(() => setWallNow(Date.now()), delay + 20);
     return () => window.clearTimeout(id);
-  }, [celebrateUntil, waveUntil, override]);
+  }, [celebrateUntil, waveUntil, happyUntil, munchUntil, override]);
 
   // keyboard: Space start/pause, S skip, R reset
   useEffect(() => {
@@ -95,6 +95,8 @@ export function StudyApp() {
     now,
     celebrateUntil,
     waveUntil,
+    happyUntil,
+    munchUntil,
     hour: new Date(now).getHours(),
   });
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest';
-import { ANIMATIONS, FLOWER_STAGES } from '@/features/mascot/sprites';
+import { ANIMATIONS, FLOWER_STAGES, STRAWBERRY } from '@/features/mascot/sprites';
 import { LEGEND } from '@/lib/sprites/palette';
 import { parseFrame, SpriteError, validateFrame } from '@/lib/sprites/parse';
 import { backingScale } from '@/lib/sprites/render';
@@ -16,6 +16,14 @@ describe('Mochi sprites', () => {
   it('flower stages are 16x16', () => {
     expect(FLOWER_STAGES).toHaveLength(5);
     for (const f of FLOWER_STAGES) validateFrame(f, LEGEND, 16);
+  });
+
+  it('strawberry treat is 16x16 and uses the legend', () => {
+    validateFrame(STRAWBERRY, LEGEND, 16);
+  });
+
+  it('has the playtime animations', () => {
+    for (const s of ['walk', 'happy', 'munch', 'peek']) expect(ANIMATIONS).toHaveProperty(s);
   });
 
   it('uses at most 6 colors per sprite', () => {

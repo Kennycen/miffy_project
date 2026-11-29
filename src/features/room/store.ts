@@ -6,6 +6,8 @@ import { roomStateSchema, type RoomState } from './schema';
 
 interface RoomActions {
   earn: (stars: number) => void;
+  /** Spend stars (treats). Returns false and changes nothing if there aren't enough. */
+  spend: (stars: number) => boolean;
   /** Spend stars on an item; it's placed in its slot right away. Returns false if not affordable. */
   buy: (itemId: string) => boolean;
   togglePlaced: (itemId: string) => void;
@@ -20,6 +22,12 @@ export const useRoomStore = create<RoomStore>()(
       owned: [],
       placed: [],
       earn: (n) => set((s) => ({ stars: s.stars + Math.max(0, Math.floor(n)) })),
+      spend: (n) => {
+        const cost = Math.floor(n);
+        if (cost <= 0 || get().stars < cost) return false;
+        set((s) => ({ stars: s.stars - cost }));
+        return true;
+      },
       buy: (itemId) => {
         const item = ITEM_BY_ID.get(itemId);
         const s = get();

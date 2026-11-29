@@ -3,6 +3,8 @@
 import { useState } from 'react';
 import { ANIMATIONS, FLOWER_STAGES, type MascotState } from '@/features/mascot/sprites';
 import { Mascot, SpeechBubble } from '@/features/mascot/components/mascot';
+import { useSurpriseStore } from '@/features/mascot/surprise-store';
+import type { SurpriseKind } from '@/features/mascot/surprise';
 import { SpriteCanvas } from '@/features/mascot/components/sprite-canvas';
 import { PixelButton } from '@/components/ui/pixel-button';
 import { PixelCard } from '@/components/ui/pixel-card';
@@ -48,6 +50,16 @@ export function StyleGuide() {
         <h1 className="font-press text-sm">♡ mochi style guide</h1>
         <ThemePicker />
       </header>
+
+      <PixelCard title="mochi.surprises" icon="★" labelId="surprises">
+        <div className="flex flex-wrap gap-3">
+          {(['peekaboo', 'boop', 'stretch', 'water'] as SurpriseKind[]).map((k) => (
+            <PixelButton key={k} size="sm" onClick={() => useSurpriseStore.getState().show(k)}>
+              Show {k}
+            </PixelButton>
+          ))}
+        </div>
+      </PixelCard>
 
       <PixelCard title="mochi.sprites" icon="✿" labelId="sprites">
         <div className="flex flex-col gap-8">

@@ -27,6 +27,18 @@ describe('room sprites', () => {
 });
 
 describe('room store', () => {
+  it('spend never goes below zero', () => {
+    const { earn, spend } = useRoomStore.getState();
+    expect(spend(1)).toBe(false);
+    expect(useRoomStore.getState().stars).toBe(0);
+    earn(2);
+    expect(spend(1)).toBe(true);
+    expect(spend(1)).toBe(true);
+    expect(spend(1)).toBe(false);
+    expect(spend(0)).toBe(false);
+    expect(useRoomStore.getState().stars).toBe(0);
+  });
+
   it('buys with stars and places in the fixed slot', () => {
     const { earn, buy } = useRoomStore.getState();
     expect(buy('plant')).toBe(false); // 0 stars

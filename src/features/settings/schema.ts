@@ -1,4 +1,5 @@
 import { z } from 'zod';
+import { SURPRISE_FREQUENCIES } from '@/features/mascot/surprise';
 import { CHIMES } from '@/features/sound/channels';
 import { durationsSchema } from '@/features/timer/schema';
 
@@ -19,5 +20,7 @@ export const settingsSchema = z.object({
   }),
   notifications: z.boolean(),
   dailyGoalMinutes: z.number().int().min(0).max(1440),
+  /** how often Mochi pops up by surprise */
+  surprises: z.enum(SURPRISE_FREQUENCIES),
 });
 export type Settings = z.infer<typeof settingsSchema>;

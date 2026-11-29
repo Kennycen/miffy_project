@@ -12,8 +12,9 @@ _Last updated: 2026-11-29_
 | M4 Stats + Room | ✅ Done | /stats (today, streak, week bars, heatmap, per task/course), Cozy Room shop, goal bonus, exam mode |
 | M5 Spotify + PWA | ✅ Done | PKCE route handlers, Premium SDK player + free embed, YouTube embed, manifest, offline SW |
 | M6 Polish | ✅ Done | Onboarding, backup/restore/reset, shortcuts help, sleepy Mochi, contrast tests |
+| M7 Playtime | ✅ Done | Wandering, petting, strawberry treats, surprise pop-ups (peekaboo/boop/stretch/water) |
 
-Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
+Branch: `main` (PR #1 merged phases 0–5; Kenny asked for work directly on `main` from Phase 6).
 
 ## Done so far
 - Pixel UI kit: button, window card, progress, modal (native `<dialog>`), toggle, slider, 8x8 icons.
@@ -57,7 +58,13 @@ Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
 - Every theme passes WCAG AA for text, soft text, and accent buttons (`src/lib/theme-contrast.test.ts`).
 - `/dev/components` returns 404 in production (`src/proxy.ts`).
 
+## Phase 6 notes (Mochi playtime)
+- Spec: `docs/superpowers/specs/2026-11-29-mochi-playtime-design.md`; plan: `docs/superpowers/plans/2026-11-29-mochi-playtime.md`.
+- New sprites walk/happy/munch/peek + 16x16 strawberry. Settings v3 adds `surprises` (migration tested).
+- New persisted store `mochi-play` (in backups). Room `spend()` for treats.
+
 ## Known gaps / follow-ups
+- On a 375px phone the header nav is wider than the screen (pre-existing; app-header).
 - Lighthouse not run in this environment (no Lighthouse CLI); run it on a deploy and aim for ≥ 90.
 - Transcode WAV audio to mp3/ogg once an encoder is available (smaller downloads).
 - Spotify Premium playback is untested against a real account (needs `SPOTIFY_CLIENT_ID`; see `.env.example`).

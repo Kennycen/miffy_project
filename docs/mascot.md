@@ -24,9 +24,22 @@ Each file exports `string[][]` (frames → 32 rows of 32 chars). Flower stages a
 | break | break running | 4 @ 2fps: napping, floating z's |
 | celebrate | focus completed (4.5s) | 4 @ 6fps: hop + heart, sparkles in scene |
 | wave | first visit of the day (4s) | 2 @ 4fps: waving paw |
-| sleepy | TODO: after 23:00 | — |
+| sleepy | idle between 23:00 and 05:00 | 1 fps |
+| walk | wandering the room while idle | 4 @ 4fps: waddle, body bob, feet alternate (flipped for left) |
+| happy | petting, boops, catches (1.5 s) | 3 @ 4fps: `^ ^` eyes, little hop |
+| munch | treat (3 s) | 4 @ 4fps: holding a strawberry, bites, all gone |
+| peek | peekaboo pop-up | 2 @ 2fps: ears + face only (bottom 14 rows), blink |
+
+`STRAWBERRY` (16x16) is the treat sprite. All playtime frames are derived from the idle pose so proportions match.
 
 Registry and fps: `sprites/index.ts`. Speech lines: `features/mascot/state.ts` (always kind).
+
+## Playtime
+- Room (`app/_components/mochi-room.tsx`): Mochi is a real "Pet Mochi" button; 5 pets within 4 s tickle her into a
+  celebration. "Give a treat (1★)" spends a star and she munches. While idle she wanders (`wander.ts` +
+  `use-wander.ts`), never with reduced motion.
+- Surprises (`components/mochi-surprise.tsx`, mounted in `AppProviders`): peekaboo (+1★, max 5/day via
+  `play-store.ts`), boop, stretch, water. Scheduler in `surprise.ts`. Try them at `/dev/components`.
 
 ## Editing workflow
 1. Edit the string arrays directly (one char per pixel, legend above).

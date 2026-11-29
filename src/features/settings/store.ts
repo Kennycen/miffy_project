@@ -1,6 +1,6 @@
 import { create } from 'zustand';
 import { createJSONStorage, persist } from 'zustand/middleware';
-import { persistOptions } from '@/lib/storage/persist';
+import { persistOptions, type MigrationMap } from '@/lib/storage/persist';
 import { settingsSchema, type Settings, type Theme } from '@/features/settings/schema';
 import type { Durations } from '@/features/timer/engine';
 
@@ -20,6 +20,20 @@ export const defaultSettings: Settings = {
   sound: { enabled: true, master: 0.6, channels: {}, chime: 'bell', ducking: true },
   notifications: false,
   dailyGoalMinutes: 120,
+  surprises: 'sometimes',
+};
+
+export const SETTINGS_VERSION = 3;
+
+/** Keyed by the version each step upgrades from. */
+export const SETTINGS_MIGRATIONS: MigrationMap = {
+  // v1 → v2: chime choice + ducking (Phase 2)
+  1: (s) => {
+    const state = s as Omit<Settings, 'sound'> & { sound: Partial<Settings['sound']> };
+    return { ...state, sound: { chime: 'bell', ducking: true, ...state.sound } };
+  },
+  // v2 → v3: surprise pop-ups (Mochi playtime)
+  2: (s) => ({ surprises: 'sometimes', ...(s as object) }),
 };
 
 interface SettingsActions {
@@ -48,16 +62,10 @@ export const useSettingsStore = create<SettingsStore>()(
     {
       ...persistOptions<SettingsStore, Settings>({
         name: SETTINGS_KEY,
-        version: 2,
-        migrations: {
-          // v1 → v2: chime choice + ducking (Phase 2)
-          1: (s) => {
-            const state = s as Omit<Settings, 'sound'> & { sound: Partial<Settings['sound']> };
-            return { ...state, sound: { chime: 'bell', ducking: true, ...state.sound } };
-          },
-        },
+        version: SETTINGS_VERSION,
+        migrations: SETTINGS_MIGRATIONS,
         schema: settingsSchema,
-        partialize: ({ theme, durations, longBreakEvery, autoStartNext, sound, notifications, dailyGoalMinutes }) => ({
+        partialize: ({
           theme,
           durations,
           longBreakEvery,
@@ -65,6 +73,16 @@ export const useSettingsStore = create<SettingsStore>()(
           sound,
           notifications,
           dailyGoalMinutes,
+          surprises,
+        }) => ({
+          theme,
+          durations,
+          longBreakEvery,
+          autoStartNext,
+          sound,
+          notifications,
+          dailyGoalMinutes,
+          surprises,
         }),
       }),
       storage: createJSONStorage(() => localStorage),

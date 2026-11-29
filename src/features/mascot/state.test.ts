@@ -25,6 +25,22 @@ describe('mascot state machine', () => {
     expect(deriveMascotState({ ...base, celebrateUntil: 999 })).toBe('idle');
   });
 
+  it('munch beats happy and wave; celebrate beats munch', () => {
+    expect(deriveMascotState({ ...base, munchUntil: 2000, happyUntil: 2000, waveUntil: 2000 })).toBe('munch');
+    expect(deriveMascotState({ ...base, happyUntil: 2000, waveUntil: 2000 })).toBe('happy');
+    expect(deriveMascotState({ ...base, celebrateUntil: 2000, munchUntil: 2000 })).toBe('celebrate');
+  });
+
+  it('petting shows happy even during focus, then returns', () => {
+    expect(deriveMascotState({ ...base, status: 'running', happyUntil: 2000 })).toBe('happy');
+    expect(deriveMascotState({ ...base, status: 'running', happyUntil: 999 })).toBe('focus');
+  });
+
+  it('has kind lines for petting, tickles, treats and surprises', () => {
+    for (const k of ['pet', 'tickle', 'treat', 'surprise'] as const) expect(MESSAGES[k].length).toBeGreaterThan(0);
+    expect(MESSAGES.tickle).toContain('Hehe, that tickles!! ♡');
+  });
+
   it('messages are kind (no shaming words)', () => {
     const all = Object.values(MESSAGES).flat().join(' ').toLowerCase();
     for (const bad of ['lazy', 'fail', 'shame', 'disappoint', 'should have']) expect(all).not.toContain(bad);

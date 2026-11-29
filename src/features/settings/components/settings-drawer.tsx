@@ -10,8 +10,11 @@ import { PixelButton } from '@/components/ui/pixel-button';
 import { PixelModal } from '@/components/ui/pixel-modal';
 import { PixelSlider } from '@/components/ui/pixel-slider';
 import { PixelToggle } from '@/components/ui/pixel-toggle';
+import { SURPRISE_FREQUENCIES, type SurpriseFrequency } from '@/features/mascot/surprise';
 import { DataSection } from './data-section';
 import { ThemePicker } from './theme-picker';
+
+const SURPRISE_LABEL: Record<SurpriseFrequency, string> = { off: 'Off', sometimes: 'Sometimes', often: 'Often' };
 
 function Section({ title, children }: { title: string; children: React.ReactNode }) {
   return (
@@ -182,6 +185,27 @@ export function SettingsDrawer({ open, onClose }: { open: boolean; onClose: () =
             onChange={(v) => s.update({ dailyGoalMinutes: v })}
             format={(v) => (v === 0 ? 'off' : `${v} min`)}
           />
+        </Section>
+
+        <Section title="Mochi">
+          <div className="flex flex-col gap-2">
+            <span id="surprises-label">Surprise pop-ups</span>
+            <div role="radiogroup" aria-labelledby="surprises-label" className="flex flex-wrap gap-3">
+              {SURPRISE_FREQUENCIES.map((f) => (
+                <PixelButton
+                  key={f}
+                  size="sm"
+                  role="radio"
+                  aria-checked={s.surprises === f}
+                  variant={s.surprises === f ? 'primary' : 'secondary'}
+                  onClick={() => s.update({ surprises: f })}
+                >
+                  {SURPRISE_LABEL[f]}
+                </PixelButton>
+              ))}
+            </div>
+            <p className="text-sm text-text-soft">Mochi pops in to play now and then, even during focus.</p>
+          </div>
         </Section>
 
         <Section title="Your data">

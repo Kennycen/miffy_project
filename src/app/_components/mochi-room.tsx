@@ -1,11 +1,15 @@
 'use client';
 
-import { useState } from 'react';
+import { useRef, useState } from 'react';
 import { PixelButton } from '@/components/ui/pixel-button';
+import { PixelIcon } from '@/components/ui/pixel-icon';
 import { PixelProgress } from '@/components/ui/pixel-progress';
 import { Mascot, SpeechBubble } from '@/features/mascot/components/mascot';
 import { SpriteCanvas } from '@/features/mascot/components/sprite-canvas';
 import { FLOWER_STAGES, type MascotState } from '@/features/mascot/sprites';
+import { useMascotStore } from '@/features/mascot/store';
+import { useWander } from '@/features/mascot/use-wander';
+import { useReducedMotion } from '@/lib/hooks/use-reduced-motion';
 import { RoomDecor } from '@/features/room/components/room-decor';
 import { RoomShop } from '@/features/room/components/room-shop';
 import { useRoomStore } from '@/features/room/store';
@@ -37,6 +41,21 @@ export function MochiRoom({
   const stage = Math.min(FLOWER_STAGES.length - 1, sessionsToday);
   const stars = useRoomStore((s) => s.stars);
   const [shopOpen, setShopOpen] = useState(false);
+  const [hearts, setHearts] = useState(0);
+  // hearts float away with a CSS animation; without motion they'd stay stuck, so skip them
+  const reduced = useReducedMotion();
+  const mochiRef = useRef<HTMLButtonElement>(null);
+  const wander = useWander(state === 'idle', mochiRef);
+  const shown: MascotState = wander.walking && state === 'idle' ? 'walk' : state;
+
+  const pet = () => {
+    useMascotStore.getState().pet(Date.now());
+    setHearts((h) => h + 1);
+  };
+  const giveTreat = () => {
+    if (useRoomStore.getState().spend(1)) useMascotStore.getState().feed(Date.now());
+  };
+
   return (
     <div className="flex flex-col">
       <div className="relative h-72 overflow-hidden" aria-label="Mochi's room">
@@ -60,9 +79,32 @@ export function MochiRoom({
           <SpriteCanvas frame={FLOWER_STAGES[stage]} scale={4} label={`Flower at growth stage ${stage} of 4`} />
         </div>
         <RoomDecor layer="floor" now={now} />
-        <div className="absolute bottom-9 left-1/2 -translate-x-1/2">
-          <Mascot state={state} scale={5} />
-        </div>
+        <button
+          ref={mochiRef}
+          type="button"
+          aria-label="Pet Mochi"
+          onClick={pet}
+          className="absolute bottom-9 -translate-x-1/2 cursor-pointer"
+          style={{
+            left: `${wander.x}%`,
+            transition: wander.durationMs ? `left ${wander.durationMs}ms steps(${wander.steps})` : undefined,
+          }}
+        >
+          <span className="block" style={wander.facing === 'left' ? { transform: 'scaleX(-1)' } : undefined}>
+            <Mascot state={shown} scale={5} />
+          </span>
+          {hearts > 0 && !reduced && (
+            <span
+              key={hearts}
+              data-testid="pet-hearts"
+              aria-hidden
+              className="pointer-events-none absolute -top-2 left-1/2 flex gap-3 text-berry"
+            >
+              <PixelIcon name="heart" size={16} className="animate-rise" />
+              <PixelIcon name="heart" size={12} className="animate-rise [animation-delay:150ms]" />
+            </span>
+          )}
+        </button>
         <div className="absolute top-3 left-1/2 ml-10">
           <SpeechBubble text={message} />
         </div>
@@ -88,10 +130,20 @@ export function MochiRoom({
               ({sessionsToday} {sessionsToday === 1 ? 'session' : 'sessions'})
             </span>
           </span>
-          <PixelButton size="sm" icon="star" onClick={() => setShopOpen(true)}>
-            Decorate ({stars} ★)
-          </PixelButton>
+          <div className="flex flex-wrap items-center gap-2">
+            <PixelButton size="sm" icon="heart" onClick={giveTreat} disabled={stars < 1} aria-describedby="treat-note">
+              Give a treat (1★)
+            </PixelButton>
+            <PixelButton size="sm" icon="star" onClick={() => setShopOpen(true)}>
+              Decorate ({stars} ★)
+            </PixelButton>
+          </div>
         </div>
+        {stars < 1 && (
+          <p id="treat-note" className="text-sm text-text-soft sm:text-right">
+            Earn a star first ♡
+          </p>
+        )}
         {dailyGoal > 0 && <PixelProgress value={minutesToday / dailyGoal} label="Daily goal progress" />}
       </div>
       <RoomShop open={shopOpen} onClose={() => setShopOpen(false)} />

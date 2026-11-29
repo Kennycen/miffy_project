@@ -10,6 +10,7 @@ export const STORAGE_KEYS = [
   'mochi-exam',
   'mochi-music',
   'mochi-onboarding',
+  'mochi-play',
 ] as const;
 
 const envelopeSchema = z.object({

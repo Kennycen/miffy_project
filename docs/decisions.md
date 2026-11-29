@@ -29,3 +29,10 @@ Append new entries at the bottom. Format: date, decision, why.
 12. **2026-11-29: Hand-written service worker instead of @serwist/next.** Serwist's main plugin targets
     webpack; a 60-line `public/sw.js` covers offline shell + audio caching with Turbopack and no new dependency.
 13. **2026-11-29: `server-only` package** guards Spotify token helpers from client bundles (tiny, Next-recommended).
+14. **2026-11-29: Surprise pop-ups can appear during focus.** Kenny chose "anytime, with an off switch" knowing it can
+    break concentration. Settings → Mochi → Off / Sometimes (15–30 min) / Often (5–12 min); default Sometimes.
+    The pop-up never takes focus and never shows over onboarding or an open dialog.
+15. **2026-11-29: Strawberry treat, not a carrot.** Mochi's 6-color palette has no orange; a strawberry fits it.
+16. **2026-11-29: Only peekaboo catches give stars (max 5/day).** Pets and boops are just for fun, so stars can't be
+    farmed by clicking.
+17. **2026-11-29: Work happens on `main`.** Kenny asked for no milestone branches from Phase 6 on.

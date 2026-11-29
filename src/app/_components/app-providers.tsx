@@ -5,6 +5,7 @@ import { AudioSync } from '@/features/sound/components/audio-sync';
 import { useSettingsStore } from '@/features/settings/store';
 import { AppHeader } from './app-header';
 import { hydrateStores, useAppReady } from './hydrate-stores';
+import { MochiSurprise } from '@/features/mascot/components/mochi-surprise';
 import { Onboarding } from '@/features/onboarding/components/onboarding';
 import { SessionEffects } from './session-effects';
 import { ShortcutsHelp } from './shortcuts-help';
@@ -47,6 +48,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
       </footer>
       <Onboarding />
       <SessionEffects />
+      <MochiSurprise />
       <AudioSync />
     </>
   );
