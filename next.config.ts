@@ -7,6 +7,10 @@ const nextConfig: NextConfig = {
     agentFeedback: true,
   },
   cacheComponents: true,
+  // Mochi's hand-written persona is read with fs at request time; make sure Vercel ships it
+  outputFileTracingIncludes: {
+    '/api/mochi/*': ['./prompts/**/*'],
+  },
   async headers() {
     return [
       {

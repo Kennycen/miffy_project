@@ -1,0 +1,30 @@
+import { mkdtempSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { describe, expect, it, vi } from 'vitest';
+
+vi.mock('server-only', () => ({}));
+const { DEFAULT_PERSONA, readPersona } = await import('./persona');
+
+describe('readPersona', () => {
+  it('reads the file and strips <!-- comments --> meant for the editor', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'persona-'));
+    const file = join(dir, 'p.md');
+    writeFileSync(file, '<!-- note for Kenny -->\n# Who you are\nYou love radishes.\n<!--\nmulti\nline\n-->');
+    const text = await readPersona(file);
+    expect(text).toContain('You love radishes.');
+    expect(text).not.toContain('note for Kenny');
+    expect(text).not.toContain('multi');
+  });
+
+  it('falls back to the built-in persona when the file is missing', async () => {
+    expect(await readPersona('/nope/missing.md')).toBe(DEFAULT_PERSONA);
+  });
+
+  it('falls back when the file is only comments', async () => {
+    const dir = mkdtempSync(join(tmpdir(), 'persona-'));
+    const file = join(dir, 'p.md');
+    writeFileSync(file, '<!-- empty -->\n\n');
+    expect(await readPersona(file)).toBe(DEFAULT_PERSONA);
+  });
+});
