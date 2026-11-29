@@ -7,6 +7,8 @@ import type { Mode, SessionEvent, TimerState } from '@/features/timer/engine';
 import { timerConfig, useSettingsStore } from '@/features/settings/store';
 import { useStatsStore } from '@/features/stats/store';
 import { useTasksStore } from '@/features/tasks/store';
+import { STARS_PER_SESSION } from '@/features/room/items';
+import { useRoomStore } from '@/features/room/store';
 
 /** The most recent session event, for UI side effects (chime, mascot, messages). */
 export interface TimerSignal {
@@ -39,8 +41,9 @@ export const useTimerStore = create<TimerStore>()(
         const { event } = result;
         if (event) {
           useStatsStore.getState().log(event);
-          if (event.kind === 'completed' && event.mode === 'focus' && event.taskId) {
-            useTasksStore.getState().logSession(event.taskId);
+          if (event.kind === 'completed' && event.mode === 'focus') {
+            useRoomStore.getState().earn(STARS_PER_SESSION);
+            if (event.taskId) useTasksStore.getState().logSession(event.taskId);
           }
         }
         set({

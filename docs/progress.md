@@ -9,8 +9,8 @@ _Last updated: 2026-11-29_
 | M1 Timer | ✅ Done | Timestamp engine, presets + custom, survives background tabs and refresh |
 | M2 Tasks + Mascot | ✅ Done (v1) | Tasks tied to sessions; Mochi idle/focus/break/celebrate/wave |
 | M3 Sound | ✅ Done | Howler mixer, 6 generated CC0 loops, presets, 3 chimes, ducking, autoplay prompt |
-| M4 Stats + Room | ⏳ Next | Phase 3 |
-| M5 Spotify + PWA | ⬜ Not started | Phase 4 |
+| M4 Stats + Room | ✅ Done | /stats (today, streak, week bars, heatmap, per task/course), Cozy Room shop, goal bonus, exam mode |
+| M5 Spotify + PWA | ⏳ Next | Phase 4 |
 | M6 Polish | ⬜ Not started | Phase 5 |
 
 Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
@@ -35,8 +35,14 @@ Branch: `phase-0-1-core-mvp` (not merged to `main` yet).
 - Settings schema is now v2 (adds `sound.chime`, `sound.ducking`) with a tested v1 → v2 migration.
 - Timer digits are a custom 6x9 pixel numeral set (`components/ui/pixel-digits.tsx`) for legible curves.
 
+## Phase 3 notes
+- Stars: +1 per completed focus session (timer store), +3 when the daily goal is reached (once per day,
+  `session-effects.tsx`). Decor has fixed slots (`features/room/items.ts`); the window follows the clock.
+- Timer ticking, chime, notifications and goal checks now run app-wide (`app/_components/session-effects.tsx`)
+  so sessions finish correctly while you're on /stats.
+- Streak forgives one rest day between study days; two missed days in a row end it.
+
 ## Known gaps / follow-ups
 - `sleepy` mascot state (after 23:00) not drawn yet (Phase 1 didn't require it).
-- `/stats` page not built (Phase 3); session logs are already recorded.
 - `/dev/components` is public in production; hide it before launch.
 - Notification icon uses `/icon.svg`; PWA icons come in Phase 4.

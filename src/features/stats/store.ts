@@ -8,11 +8,14 @@ interface StatsState {
   sessions: SessionLog[];
   /** local yyyy-mm-dd of the last "hello" wave from Mochi */
   lastWaveDay?: string;
+  /** local yyyy-mm-dd when the daily goal was last reached */
+  lastGoalDay?: string;
 }
 
 interface StatsActions {
   log: (event: SessionEvent) => void;
   markWaved: (day: string) => void;
+  markGoal: (day: string) => void;
 }
 
 export type StatsStore = StatsState & StatsActions;
@@ -20,16 +23,7 @@ export type StatsStore = StatsState & StatsActions;
 /** Sessions shorter than this are not worth recording when abandoned or skipped. */
 const MIN_LOGGED_MS = 5_000;
 
-export function dayKey(ts: number): string {
-  const d = new Date(ts);
-  return `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, '0')}-${String(d.getDate()).padStart(2, '0')}`;
-}
-
-/** Completed focus sessions that started on the same local day as `now`. */
-export function completedFocusToday(sessions: SessionLog[], now: number): SessionLog[] {
-  const today = dayKey(now);
-  return sessions.filter((s) => s.mode === 'focus' && s.completed && dayKey(s.startedAt) === today);
-}
+export { completedFocusToday, dayKey } from './aggregate';
 
 export const useStatsStore = create<StatsStore>()(
   persist(
@@ -49,13 +43,14 @@ export const useStatsStore = create<StatsStore>()(
         set((s) => ({ sessions: [...s.sessions, entry] }));
       },
       markWaved: (day) => set({ lastWaveDay: day }),
+      markGoal: (day) => set({ lastGoalDay: day }),
     }),
     {
       ...persistOptions<StatsStore, StatsState>({
         name: 'mochi-stats',
         version: 1,
         schema: statsStateSchema,
-        partialize: ({ sessions, lastWaveDay }) => ({ sessions, lastWaveDay }),
+        partialize: ({ sessions, lastWaveDay, lastGoalDay }) => ({ sessions, lastWaveDay, lastGoalDay }),
       }),
       storage: createJSONStorage(() => localStorage),
     },

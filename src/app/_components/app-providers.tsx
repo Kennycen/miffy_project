@@ -1,10 +1,17 @@
 'use client';
 
 import { useEffect, type ReactNode } from 'react';
-import { hydrateStores, useAppReady } from '@/app/_components/hydrate-stores';
+import { AudioSync } from '@/features/sound/components/audio-sync';
 import { useSettingsStore } from '@/features/settings/store';
+import { AppHeader } from './app-header';
+import { hydrateStores, useAppReady } from './hydrate-stores';
+import { SessionEffects } from './session-effects';
 
-/** Loads persisted state after mount and keeps <html data-theme> in sync. */
+/**
+ * Loads persisted state after mount, then renders the app shell. Everything below
+ * depends on localStorage, so nothing stateful renders until hydration finishes
+ * (server and first client render show the same loading line).
+ */
 export function AppProviders({ children }: { children: ReactNode }) {
   const ready = useAppReady((s) => s.ready);
   const theme = useSettingsStore((s) => s.theme);
@@ -18,5 +25,19 @@ export function AppProviders({ children }: { children: ReactNode }) {
     if (ready) document.documentElement.dataset.theme = theme;
   }, [ready, theme]);
 
-  return children;
+  if (!ready) {
+    return (
+      <div className="grid min-h-dvh place-items-center">
+        <p className="animate-float font-press text-xs text-text-soft">mochi is waking up…</p>
+      </div>
+    );
+  }
+  return (
+    <>
+      <AppHeader />
+      {children}
+      <SessionEffects />
+      <AudioSync />
+    </>
+  );
 }

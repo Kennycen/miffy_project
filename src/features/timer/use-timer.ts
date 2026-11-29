@@ -3,18 +3,13 @@
 import { useEffect, useState } from 'react';
 import { useShallow } from 'zustand/react/shallow';
 import { useSettingsStore } from '@/features/settings/store';
-import { useTimerStore } from '@/features/timer/store';
+import { useTimerStore } from './store';
 import { formatClock, getProgress, getRemaining, MODE_LABEL } from './engine';
 
 const TICK_MS = 250;
 
-/**
- * Drives the timer: ticks the store while running (and immediately when the
- * tab becomes visible again), keeps the document title in sync, and returns
- * derived display values. Mount once.
- */
-export function useTimer() {
-  const timer = useTimerStore(
+function useTimerState() {
+  return useTimerStore(
     useShallow((s) => ({
       mode: s.mode,
       status: s.status,
@@ -25,17 +20,15 @@ export function useTimer() {
       activeTaskId: s.activeTaskId,
     })),
   );
-  const config = useSettingsStore(useShallow((s) => ({ durations: s.durations, longBreakEvery: s.longBreakEvery })));
-  const [now, setNow] = useState(() => Date.now());
+}
 
+/** Re-renders every 250ms while running (and on tab focus); returns the current time. */
+function useNow(running: boolean, endsAt: number | undefined): number {
+  const [now, setNow] = useState(() => Date.now());
   useEffect(() => {
-    const step = () => {
-      const t = Date.now();
-      useTimerStore.getState().tick(t);
-      setNow(t);
-    };
+    const step = () => setNow(Date.now());
     step();
-    if (timer.status !== 'running') return;
+    if (!running) return;
     const id = window.setInterval(step, TICK_MS);
     const onVisible = () => document.visibilityState === 'visible' && step();
     document.addEventListener('visibilitychange', onVisible);
@@ -43,18 +36,44 @@ export function useTimer() {
       window.clearInterval(id);
       document.removeEventListener('visibilitychange', onVisible);
     };
-  }, [timer.status, timer.endsAt]);
+  }, [running, endsAt]);
+  return now;
+}
 
-  const remaining = getRemaining(timer, now, config);
-  const progress = getProgress(timer, now, config);
-  const clock = formatClock(remaining);
+/**
+ * App-wide driver. Mount ONCE (in app providers): advances the store so sessions complete
+ * on any page, and keeps the document title in sync.
+ */
+export function useTimerTicker(): void {
+  const timer = useTimerState();
+  const config = useSettingsStore(useShallow((s) => ({ durations: s.durations, longBreakEvery: s.longBreakEvery })));
+  const now = useNow(timer.status === 'running', timer.endsAt);
 
+  useEffect(() => {
+    useTimerStore.getState().tick(now);
+  }, [now]);
+
+  const clock = formatClock(getRemaining(timer, now, config));
   useEffect(() => {
     document.title =
       timer.status === 'idle'
         ? 'Mochi Study ♡'
         : `🐰 ${clock} ${MODE_LABEL[timer.mode]}${timer.status === 'paused' ? ' (paused)' : ''}`;
   }, [clock, timer.mode, timer.status]);
+}
 
-  return { ...timer, now, remaining, progress, clock, config };
+/** Display values for timer UI. Safe to use in many components. */
+export function useTimer() {
+  const timer = useTimerState();
+  const config = useSettingsStore(useShallow((s) => ({ durations: s.durations, longBreakEvery: s.longBreakEvery })));
+  const now = useNow(timer.status === 'running', timer.endsAt);
+  const remaining = getRemaining(timer, now, config);
+  return {
+    ...timer,
+    now,
+    remaining,
+    progress: getProgress(timer, now, config),
+    clock: formatClock(remaining),
+    config,
+  };
 }

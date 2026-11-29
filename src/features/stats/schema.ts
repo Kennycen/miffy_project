@@ -16,4 +16,5 @@ export type SessionLog = z.infer<typeof sessionLogSchema>;
 export const statsStateSchema = z.object({
   sessions: z.array(sessionLogSchema),
   lastWaveDay: z.string().optional(),
+  lastGoalDay: z.string().optional(),
 });

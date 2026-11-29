@@ -4,7 +4,8 @@
 ```
 app/ (routes, shell)  →  features/* (UI + state per feature)  →  components/ui + lib (shared)
 ```
-- `app/` holds routes and the shell only. `app/_components/study-app.tsx` composes features.
+- `app/` holds routes and the shell only. `app/_components/` has the shell (`app-providers`, `app-header`,
+  `session-effects`) and compositions that combine features (`study-app`, `mochi-room`).
 - `features/<name>/` owns components, zustand store, zod schema, and tests for one domain.
 - `components/ui/` is the pixel UI kit; it knows nothing about features.
 - `lib/` is framework-agnostic: storage helpers, sprite parser/renderer, audio, hooks.
@@ -24,9 +25,11 @@ Pages are statically prerendered (`cacheComponents`). Everything stateful is cli
 - `features/timer/store.ts`: wraps the engine with `Date.now()`, logs events to the stats store,
   increments the active task's `doneSessions` on completed focus, and exposes `signal` (latest
   event + sequence number) for UI side effects.
-- `features/timer/use-timer.ts`: mounted once in StudyApp. Ticks every 250ms while running and
-  on `visibilitychange`, updates the document title, returns derived clock/progress.
-- StudyApp reacts to `signal`: chime, notification, celebrate animation, live-region text.
+- `features/timer/use-timer.ts`: `useTimerTicker()` is mounted once (via `SessionEffects`) and ticks
+  every 250ms while running and on `visibilitychange`, updating the document title. `useTimer()` only
+  returns display values (clock, progress) and is safe to use anywhere.
+- `SessionEffects` reacts to `signal` on every page: chime, notification, live-region text, daily-goal
+  bonus, and mascot reactions via `features/mascot/store.ts` (short-lived, not persisted).
 
 ## Stores (localStorage keys)
 | Store | Key | Persisted |
@@ -34,7 +37,9 @@ Pages are statically prerendered (`cacheComponents`). Everything stateful is cli
 | `features/settings/store.ts` | `mochi-settings` | theme, durations, longBreakEvery, autoStartNext, sound, notifications, dailyGoalMinutes |
 | `features/timer/store.ts` | `mochi-timer` | TimerState |
 | `features/tasks/store.ts` | `mochi-tasks` | tasks |
-| `features/stats/store.ts` | `mochi-stats` | sessions, lastWaveDay |
+| `features/stats/store.ts` | `mochi-stats` | sessions, lastWaveDay, lastGoalDay |
+| `features/room/store.ts` | `mochi-room` | stars, owned, placed |
+| `features/exam/store.ts` | `mochi-exam` | exam (name, date, targetHours, createdAt) |
 
 `lib/storage/persist.ts` → `persistOptions()` gives every store: `skipHydration`, versioned
 `migrate`, and a `merge` that zod-validates and backs up corrupt blobs to `<key>:backup:<ts>`.
