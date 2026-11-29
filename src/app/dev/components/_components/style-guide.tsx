@@ -47,7 +47,7 @@ export function StyleGuide() {
   return (
     <div className="mx-auto flex max-w-6xl flex-col gap-8 px-4 py-8">
       <header className="flex flex-wrap items-center justify-between gap-4">
-        <h1 className="font-press text-sm">♡ mochi style guide</h1>
+        <h1 className="font-pixel text-2xl">♡ mochi style guide</h1>
         <ThemePicker />
       </header>
 
@@ -69,13 +69,13 @@ export function StyleGuide() {
                 <div className="pixel-inset bg-paper-2 p-2">
                   <Mascot state={s} scale={4} />
                 </div>
-                <figcaption className="font-press text-[10px]">{s}</figcaption>
+                <figcaption className="text-sm">{s}</figcaption>
               </figure>
             ))}
           </div>
           {STATES.map((s) => (
             <div key={s} className="flex flex-col gap-2">
-              <h3 className="font-press text-[10px] text-text-soft">
+              <h3 className="text-sm font-bold text-text-soft">
                 {s.toUpperCase()}: {ANIMATIONS[s].frames.length} FRAMES @ {ANIMATIONS[s].fps} FPS
               </h3>
               <div className="flex flex-wrap gap-3">
@@ -88,7 +88,7 @@ export function StyleGuide() {
             </div>
           ))}
           <div className="flex flex-col gap-2">
-            <h3 className="font-press text-[10px] text-text-soft">FLOWER (GROWS WITH TODAY&apos;S SESSIONS)</h3>
+            <h3 className="text-sm font-bold text-text-soft">FLOWER (GROWS WITH TODAY&apos;S SESSIONS)</h3>
             <div className="flex flex-wrap items-end gap-4">
               {FLOWER_STAGES.map((f, i) => (
                 <div key={i} className="pixel-inset bg-paper-2 p-1">

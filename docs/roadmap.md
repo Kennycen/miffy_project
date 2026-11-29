@@ -11,7 +11,7 @@ Condensed from the owner's original build plan. Build phases in order; stop and 
 Next.js (App Router) + TypeScript strict · Tailwind CSS · Zustand (+persist) · Howler.js (Phase 2) ·
 zod · date-fns (Phase 3) · @dnd-kit/core + sortable (+ utilities) · Vitest + React Testing Library
 (+ user-event) · Playwright · ESLint + Prettier (+ tailwind plugin) · @serwist/next (Phase 4) · Vercel.
-Fonts: Pixelify Sans (UI) + Press Start 2P (tiny accents). Icons are hand-made pixel art.
+Fonts: Zen Maru Gothic (reading text) + Pixelify Sans (window titles, logo). Icons are hand-made pixel art.
 
 ## Phases and acceptance
 | Phase | Scope | Done when |

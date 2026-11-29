@@ -144,7 +144,7 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
         className="pointer-events-auto pixel-box flex w-[min(92vw,26rem)] animate-pop flex-col bg-paper"
       >
         <header className="flex items-center justify-between border-b-4 border-line bg-accent px-3 py-1.5 text-accent-text">
-          <h2 id="surprise-title" className="font-press text-[11px] leading-none">
+          <h2 id="surprise-title" className="font-pixel text-base leading-none">
             mochi.exe
           </h2>
           <button
@@ -177,7 +177,7 @@ function SurpriseWindow({ kind, rand }: { kind: SurpriseKind; rand: () => number
                     type="button"
                     aria-label={i === slot ? 'Catch Mochi' : 'Empty burrow'}
                     onClick={i === slot ? catchMochi : undefined}
-                    className="absolute bottom-3 h-32 w-20 -translate-x-1/2 sm:w-24 cursor-pointer"
+                    className="absolute bottom-3 h-32 w-20 -translate-x-1/2 cursor-pointer sm:w-24"
                     style={{ left }}
                   >
                     {i === slot && (

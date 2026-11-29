@@ -34,7 +34,7 @@ export function PixelButton({
   return (
     <button
       type={type}
-      className={`${size === 'sm' ? 'pixel-box-sm' : 'pixel-box'} inline-flex pixel-press items-center justify-center font-pixel leading-none select-none ${VARIANT[variant]} ${SIZE[size]} ${className}`}
+      className={`${size === 'sm' ? 'pixel-box-sm' : 'pixel-box'} inline-flex pixel-press items-center justify-center leading-none font-medium select-none ${VARIANT[variant]} ${SIZE[size]} ${className}`}
       {...rest}
     >
       {icon && <PixelIcon name={icon} size={size === 'lg' ? 20 : size === 'md' ? 16 : 12} />}

@@ -109,7 +109,7 @@ export function TaskItem({
         <div className="mt-1 flex flex-wrap items-center gap-2">
           {task.tag && (
             <span
-              className={`px-1.5 font-press text-[9px] leading-4 text-ink shadow-[0_0_0_2px_var(--line)] ${TAG_BG[task.tag.color]}`}
+              className={`px-1.5 text-xs leading-5 font-bold text-ink shadow-[0_0_0_2px_var(--line)] ${TAG_BG[task.tag.color]}`}
             >
               {task.tag.name}
             </span>

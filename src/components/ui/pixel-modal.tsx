@@ -46,7 +46,7 @@ export function PixelModal({
     >
       <div className={`pixel-box m-2 flex flex-col bg-paper ${variant === 'drawer' ? 'h-[calc(100dvh-1rem)]' : ''}`}>
         <header className="flex items-center justify-between border-b-4 border-line bg-accent px-3 py-2 text-accent-text">
-          <h2 id="modal-title" className="font-press text-xs">
+          <h2 id="modal-title" className="font-pixel text-lg leading-none">
             ♡ {title}
           </h2>
           <button

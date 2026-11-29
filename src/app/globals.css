@@ -1,7 +1,7 @@
 @import 'tailwindcss';
 @import './themes.css';
 
-/* ───────────── Design tokens → Tailwind utilities (bg-paper, text-text-soft, font-pixel, …) */
+/* ───────────── Design tokens → Tailwind utilities (bg-paper, text-text-soft, font-round, font-pixel, …) */
 @theme inline {
   --color-bg: var(--bg);
   --color-bg-2: var(--bg-2);
@@ -21,7 +21,7 @@
   --color-ground-2: var(--ground-2);
 
   --font-pixel: var(--font-pixelify), ui-monospace, monospace;
-  --font-press: var(--font-press-start), ui-monospace, monospace;
+  --font-round: var(--font-zen-maru), ui-rounded, system-ui, sans-serif;
 }
 
 @theme {
@@ -244,6 +244,8 @@
       linear-gradient(color-mix(in srgb, var(--bg-2) 70%, transparent) 50%, transparent 50%);
     background-size: 48px 48px;
     font-size: 18px;
+    /* Zen Maru Gothic reads best a touch heavier on pastel backgrounds */
+    font-weight: 500;
     line-height: 1.4;
   }
   canvas {

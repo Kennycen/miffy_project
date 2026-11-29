@@ -24,7 +24,7 @@ export function PixelCard({
     <Tag className={`pixel-box flex flex-col bg-paper ${className}`} aria-labelledby={title ? labelId : undefined}>
       {title && (
         <header className="flex items-center justify-between gap-2 border-b-4 border-line bg-accent px-3 py-1.5 text-accent-text">
-          <h2 id={labelId} className="flex items-center gap-2 font-press text-[11px] leading-none tracking-wide">
+          <h2 id={labelId} className="flex items-center gap-2 font-pixel text-base leading-none">
             <span aria-hidden>{icon}</span>
             {title}
           </h2>

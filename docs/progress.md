@@ -12,6 +12,7 @@ _Last updated: 2026-11-29_
 | M4 Stats + Room | ✅ Done | /stats (today, streak, week bars, heatmap, per task/course), Cozy Room shop, goal bonus, exam mode |
 | M5 Spotify + PWA | ✅ Done | PKCE route handlers, Premium SDK player + free embed, YouTube embed, manifest, offline SW |
 | M6 Polish | ✅ Done | Onboarding, backup/restore/reset, shortcuts help, sleepy Mochi, contrast tests |
+| Readable font | ✅ Done | Zen Maru Gothic for reading text, Pixelify Sans for titles; Press Start 2P removed |
 | M7 Playtime | ✅ Done | Wandering, petting, strawberry treats, surprise pop-ups (peekaboo/boop/stretch/water) |
 
 Branch: `main` (PR #1 merged phases 0–5; Kenny asked for work directly on `main` from Phase 6).

@@ -24,7 +24,7 @@ export function PixelSlider({
     <div className="flex flex-col gap-1">
       <div className="flex items-baseline justify-between">
         <label htmlFor={id}>{label}</label>
-        <output htmlFor={id} className="font-press text-[11px]">
+        <output htmlFor={id} className="text-sm font-bold">
           {format(value)}
         </output>
       </div>

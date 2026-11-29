@@ -34,7 +34,7 @@ export function AppProviders({ children }: { children: ReactNode }) {
   if (!ready) {
     return (
       <div className="grid min-h-dvh place-items-center">
-        <p className="animate-float font-press text-xs text-text-soft">mochi is waking up…</p>
+        <p className="animate-float font-pixel text-lg text-text-soft">mochi is waking up…</p>
       </div>
     );
   }

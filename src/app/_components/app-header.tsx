@@ -20,7 +20,7 @@ export function AppHeader() {
     <header className="mx-auto flex w-full max-w-6xl flex-wrap items-center justify-between gap-4 px-4 pt-6 sm:px-6">
       <div className="flex items-center gap-6">
         <Link href="/" className="flex items-center gap-3">
-          <span className="pixel-border-sm bg-accent px-2 py-1 font-press text-sm text-accent-text">mochi</span>
+          <span className="pixel-border-sm bg-accent px-2 py-0.5 font-pixel text-xl text-accent-text">mochi</span>
           <span className="font-pixel text-3xl">study ♡</span>
         </Link>
         <nav aria-label="Main" className="flex gap-3">

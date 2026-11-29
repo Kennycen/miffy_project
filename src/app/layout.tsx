@@ -1,12 +1,13 @@
 import type { Metadata, Viewport } from 'next';
-import { Pixelify_Sans, Press_Start_2P } from 'next/font/google';
+import { Pixelify_Sans, Zen_Maru_Gothic } from 'next/font/google';
 import { AppProviders } from '@/app/_components/app-providers';
 import { THEMES } from '@/features/settings/schema';
 import { SETTINGS_KEY } from '@/features/settings/store';
 import './globals.css';
 
 const pixelify = Pixelify_Sans({ variable: '--font-pixelify', subsets: ['latin'] });
-const pressStart = Press_Start_2P({ variable: '--font-press-start', subsets: ['latin'], weight: '400' });
+// Zen Maru Gothic: rounded and very legible for reading text; Pixelify Sans stays for titles only.
+const zenMaru = Zen_Maru_Gothic({ variable: '--font-zen-maru', subsets: ['latin'], weight: ['400', '500', '700'] });
 
 export const metadata: Metadata = {
   title: 'Mochi Study ♡',
@@ -26,12 +27,12 @@ export default function RootLayout({ children }: { children: React.ReactNode }) 
       lang="en"
       data-theme="strawberry"
       suppressHydrationWarning
-      className={`${pixelify.variable} ${pressStart.variable}`}
+      className={`${pixelify.variable} ${zenMaru.variable}`}
     >
       <head>
         <script dangerouslySetInnerHTML={{ __html: themeScript }} />
       </head>
-      <body className="min-h-dvh font-pixel antialiased">
+      <body className="min-h-dvh font-round antialiased">
         <AppProviders>{children}</AppProviders>
       </body>
     </html>

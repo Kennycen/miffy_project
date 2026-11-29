@@ -36,3 +36,6 @@ Append new entries at the bottom. Format: date, decision, why.
 16. **2026-11-29: Only peekaboo catches give stars (max 5/day).** Pets and boops are just for fun, so stars can't be
     farmed by clicking.
 17. **2026-11-29: Work happens on `main`.** Kenny asked for no milestone branches from Phase 6 on.
+18. **2026-11-29: Zen Maru Gothic for reading text.** Pixelify Sans stepped its curves (s, g hard to read) and
+    Press Start 2P titles were 9–11px. Reading text is now Zen Maru Gothic (rounded, very legible, weight 500 on
+    pastel); Pixelify Sans stays only for window titles and the logo at ≥ 16px. Press Start 2P removed.

@@ -37,7 +37,7 @@ export function ShortcutsHelp() {
           {SHORTCUTS.map(([key, what]) => (
             <div key={key} className="contents">
               <dt>
-                <kbd className="pixel-border-sm inline-block min-w-12 bg-paper-2 px-2 py-1 text-center font-press text-[10px]">
+                <kbd className="pixel-border-sm inline-block min-w-12 bg-paper-2 px-2 py-1 text-center text-sm font-bold">
                   {key}
                 </kbd>
               </dt>
